@@ -27,7 +27,7 @@ export function AppHeader() {
         <Link to="/" aria-label="Onward, overview" className="flex text-[#191919]">
           <Logo height={24} />
         </Link>
-        <span className="border-l border-line pl-3.5 text-sm text-muted">Ward 4B · Concept</span>
+        <span className="border-l border-line pl-3.5 text-sm text-muted">Ward 4B</span>
       </div>
       <nav aria-label="Main" className="flex gap-0.5">
         {nav.map((item) => (
@@ -43,13 +43,24 @@ export function AppHeader() {
         ))}
       </nav>
       <div className="flex items-center gap-3">
-        <button
-          type="button"
-          onClick={() => void resetDemo()}
-          className="rounded-md px-1.5 py-1 text-[13px] text-muted underline-offset-2 hover:text-ink hover:underline"
-        >
-          Reset demo
-        </button>
+        {/* On every page: this is a concept with fictional data, and the demo can be reset. */}
+        <p className="flex items-center gap-1 text-[13px] whitespace-nowrap text-muted">
+          Concept by{' '}
+          <a
+            href="https://tylerhagan.co.uk"
+            className="rounded-md text-muted underline decoration-line-strong underline-offset-2 hover:text-ink hover:decoration-ink"
+          >
+            Tyler Hagan
+          </a>{' '}
+          · fictional data ·
+          <button
+            type="button"
+            onClick={() => void resetDemo()}
+            className="rounded-md px-1 py-1 text-muted underline-offset-2 hover:text-ink hover:underline"
+          >
+            Reset demo
+          </button>
+        </p>
         <span aria-hidden className="h-4 border-l border-line" />
         <span className="tabular text-sm text-muted">Tue 15 Dec · 14:06</span>
         <span

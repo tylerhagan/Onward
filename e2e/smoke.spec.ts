@@ -18,3 +18,16 @@ test('starting with the most urgent case opens its placement problem', async ({ 
   await page.getByRole('link', { name: /Start with Wagner/ }).click()
   await expect(page).toHaveURL(/\/cases\/wagner\/placement/)
 })
+
+test('deep links load on their own, and the page carries its social preview', async ({ page, request }) => {
+  await page.goto('/cases/muster/review')
+  await expect(page.getByRole('heading', { name: 'Needs your check' })).toBeVisible()
+  await expect(page.getByText('Concept by Tyler Hagan · fictional data ·')).toBeVisible()
+
+  const image = await page.locator('meta[property="og:image"]').getAttribute('content')
+  expect(image).toMatch(/\/og\.png$/)
+  await expect(page.locator('meta[name="twitter:card"]')).toHaveAttribute('content', 'summary_large_image')
+  const res = await request.get('/og.png')
+  expect(res.status()).toBe(200)
+  expect(res.headers()['content-type']).toBe('image/png')
+})

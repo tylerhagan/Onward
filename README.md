@@ -4,6 +4,14 @@ A concept for AI-assisted discharge referrals. An agent reads the hospital disch
 
 Designed and built by [Tyler Hagan](https://tylerhagan.co.uk) as a portfolio piece. Not affiliated with a HealthTech company or any hospital. All patients, providers and documents are fictional.
 
+**Live:** [onward-concept.vercel.app](https://onward-concept.vercel.app) _(placeholder until the first deploy)_
+
+## How to try it
+
+1. On the overview, **Start with Wagner**: the agent found a 2-day gap and ranked four ways to close it. Review one, or press **Simulate: offer withdrawn** to watch it replan.
+2. Open **H. Muster** and decide the 3 open fields, by keyboard in focus mode or in the full review with the letter beside you.
+3. **Continue to final review**, check the recipients and **Send referral**. **Reset demo** in the header starts over.
+
 ## What it explores
 
 - **Field with source.** Every extracted value links to the exact passage in the letter it came from.
@@ -49,3 +57,7 @@ npm run dev
 ```
 
 Checks: `npm run typecheck`, `npm run lint`, `npm run test:run`, `npm run test:e2e` (after `npx playwright install chromium`).
+
+## Deploying
+
+A static single-page app on Vercel. `vercel.json` sends every route to `index.html`, so deep links such as `/timeline` or `/cases/muster/review` work on refresh, and caches the hashed assets for a year. Social preview tags use absolute URLs from `SITE_URL`, or Vercel's production domain when that isn't set. `npm run og` rebuilds and re-renders the preview image (`public/og.png`, 1200×630) from the overview.
