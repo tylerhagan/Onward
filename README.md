@@ -12,6 +12,8 @@ Designed and built by [Tyler Hagan](https://tylerhagan.co.uk) as a portfolio pie
 2. Open **H. Muster** and decide the 3 open fields, by keyboard in focus mode or in the full review with the letter beside you.
 3. **Continue to final review**, check the recipients and **Send referral**. **Reset demo** in the header starts over.
 
+It is built for a desktop: every screen fits 1280×800 without page scroll. Below 900px wide it shows a short phone page instead (what it is, the core idea, a "Copy link" button to open it later on a bigger screen).
+
 ## What it explores
 
 - **Field with source.** Every extracted value links to the exact passage in the letter it came from.
@@ -57,6 +59,10 @@ npm run dev
 ```
 
 Checks: `npm run typecheck`, `npm run lint`, `npm run test:run`, `npm run test:e2e` (after `npx playwright install chromium`).
+
+## Demo video
+
+The phone page has a slot for a short screen recording. Put an MP4 at `public/demo.mp4` and it appears; without the file the slot stays hidden. There is none in the repo.
 
 ## Deploying
 
