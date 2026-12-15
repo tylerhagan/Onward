@@ -134,8 +134,7 @@ function Review({ c }: { c: Case }) {
   )
 
   return (
-    // Bound to the viewport (header 58 + frame padding and gap 54), so both columns scroll inside and the page never does.
-    <div className="flex h-[calc(100dvh-112px)] min-h-[640px] flex-col gap-3.5">
+    <div className="flex min-h-0 flex-1 flex-col gap-3.5">
       <CaseBar c={c} />
       <p role="status" className="sr-only">
         {announcement}
@@ -216,7 +215,7 @@ function FieldsView({ c, selectedId, cardFor, registerRow, onSelectRow, onShowPr
   return (
     <Tile className="flex min-h-0 flex-col overflow-hidden">
       <h1 className="sr-only">Full review of {c.patient.name}’s letter</h1>
-      <div className="flex min-h-0 flex-1 flex-col gap-6 overflow-y-auto px-9 pt-7 pb-6">
+      <div className="flex min-h-0 flex-1 flex-col gap-6 relative overflow-y-auto px-9 pt-7 pb-6">
         {failed !== undefined && onShowProblem && (
           <div className="flex items-center justify-between gap-4 rounded-card bg-red-tint px-5 py-3.5">
             <p className="text-[15px] text-ink">
@@ -402,13 +401,13 @@ function ProblemView({ c, page, onReviewReady, onRead, onSkipped }: ProblemViewP
   const error = retry.error ?? skip.error
 
   return (
-    <Tile className="flex min-h-0 flex-col gap-5 px-9 pt-7 pb-6">
-      <div className="flex flex-col gap-3.5 rounded-tile bg-red-tint px-8 py-6">
+    <Tile className="flex min-h-0 flex-col gap-5 relative overflow-y-auto px-9 pt-7 pb-6 short:gap-4 short:pt-6">
+      <div className="flex flex-col gap-3.5 rounded-tile bg-red-tint px-8 py-6 short:gap-3 short:py-5">
         <div className="flex items-start justify-between gap-4">
           <h1
             ref={headingRef}
             tabIndex={-1}
-            className="text-[44px] leading-[1.02] font-bold tracking-[-0.045em] focus:outline-none"
+            className="text-[44px] leading-[1.02] font-bold tracking-[-0.045em] focus:outline-none short:text-[38px]"
           >
             Page {page} couldn’t be read.
           </h1>

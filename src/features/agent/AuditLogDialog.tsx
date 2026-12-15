@@ -52,7 +52,7 @@ export function AuditLogDialog({ open, events, cases, onClose }: AuditLogDialogP
             </Button>
           </div>
 
-          <div tabIndex={0} aria-label="Audit log entries" className="min-h-0 overflow-y-auto rounded-card">
+          <div tabIndex={0} aria-label="Audit log entries" className="relative min-h-0 overflow-y-auto rounded-card">
             <table className="w-full border-collapse text-left text-[14.5px]">
               <thead className="sticky top-0 bg-surface text-[13px] text-muted">
                 <tr>

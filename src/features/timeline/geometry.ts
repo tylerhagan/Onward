@@ -46,7 +46,7 @@ export interface RowGeometry {
   offer: { pct: number; admitOn: ISODate; gapDays: number } | null
   /** Days between discharge and the offer with nowhere to go, as a dashed red line. */
   gap: { fromPct: number; toPct: number; days: number } | null
-  /** The node is in the last column, so its label goes on the left. */
+  /** The node is in the last two columns, so its label goes on the left and never runs off the chart. */
   labelBefore: boolean
 }
 
@@ -70,7 +70,7 @@ export function rowGeometry(c: Case, range: TimelineRange, now: Date): RowGeomet
     clipped: admit < 0,
     offer,
     gap: offer && offer.gapDays > 0 ? { fromPct: toPct(end, range), toPct: offer.pct, days: offer.gapDays } : null,
-    labelBefore: discharge >= range.days.length - 1,
+    labelBefore: discharge >= range.days.length - 2,
   }
 }
 

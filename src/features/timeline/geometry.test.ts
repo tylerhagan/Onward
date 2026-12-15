@@ -54,8 +54,9 @@ describe('timeline geometry', () => {
     expect(g.nowPct).toBeCloseTo(toPct(1 + (14 * 60 + 6) / 1440, range))
   })
 
-  it('puts the label before the node when discharge is in the last column', () => {
+  it('puts the label before the node when discharge is in the last two columns', () => {
     expect(rowGeometry(get('becker'), range, NOW).labelBefore).toBe(true)
-    expect(rowGeometry(get('muster'), range, NOW).labelBefore).toBe(false)
+    expect(rowGeometry(get('muster'), range, NOW).labelBefore).toBe(true)
+    expect(rowGeometry(get('nowak'), range, NOW).labelBefore).toBe(false)
   })
 })

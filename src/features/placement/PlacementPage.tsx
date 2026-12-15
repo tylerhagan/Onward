@@ -110,8 +110,8 @@ function Placement({ c, plan }: { c: Case; plan: PlacementPlan }) {
       </p>
       <CaseBar c={{ ...c, steps: placementSteps(c) }} />
 
-      <div className="grid min-h-0 flex-1 grid-cols-[minmax(0,1fr)_430px] gap-3.5">
-        <Tile className="flex min-h-0 flex-col px-9 pt-7 pb-6">
+      <div className="grid min-h-0 flex-1 grid-cols-[minmax(0,1fr)_430px] grid-rows-[minmax(0,1fr)] gap-3.5">
+        <Tile className="flex min-h-0 flex-col relative overflow-y-auto px-9 pt-7 pb-6">
           {plan.state === 'gap' && <GapHeader c={c} plan={plan} headingRef={headingRef} optionCount={options.length} />}
           {plan.state === 'withdrawn' && <WithdrawnHeader c={c} plan={plan} headingRef={headingRef} />}
           {plan.state === 'decided' && decided && (
@@ -340,7 +340,7 @@ function AgentColumn({
   const daysLeft = daysUntil(c.dischargeOn, NOW)
 
   return (
-    <Tile className="flex min-h-0 flex-col px-7 pt-7 pb-6">
+    <Tile className="flex min-h-0 flex-col relative overflow-y-auto px-7 pt-7 pb-6">
       <h2 className="text-[24px] font-bold tracking-[-0.03em]">What the agent did</h2>
       {earlier.length > 0 && (
         <details className="pt-2 text-[14px] text-muted">

@@ -82,7 +82,7 @@ export function LetterPanel({ c, page, passages, selected, onPage, onSelectPassa
         tabIndex={onPageNow.length === 0 ? 0 : undefined}
         aria-label={`Page ${page} of the letter`}
         role="region"
-        className="min-h-0 flex-1 overflow-y-auto rounded-card bg-surface-2 p-5"
+        className="min-h-0 flex-1 relative overflow-y-auto rounded-card bg-surface-2 p-5"
       >
         <div className="relative flex min-h-full flex-col gap-2.5 rounded-[12px] bg-surface px-9 py-8 shadow-[0_1px_2px_rgba(11,11,12,0.06)]">
           {page === 1 && !unreadable && (

@@ -86,13 +86,13 @@ export function TimelinePage() {
   const rangeLabel = first && last ? scheduleRange(first, last) : ''
 
   return (
-    <Tile className="flex min-h-0 flex-1 flex-col px-7 pt-6 pb-5">
-      <header className="flex items-start justify-between gap-8 pb-5">
+    <Tile className="flex min-h-0 flex-1 flex-col px-7 pt-6 pb-5 short:pt-5 short:pb-4">
+      <header className="flex items-start justify-between gap-8 pb-5 short:pb-3">
         <div className="flex flex-col gap-1">
           <span className="text-[15px] text-muted">
             {rangeLabel} · {cases.length} patients
           </span>
-          <h1 className="text-[72px] leading-[0.95] font-bold tracking-[-0.055em]">
+          <h1 className="text-[72px] leading-[0.95] font-bold tracking-[-0.055em] short:text-[60px]">
             Who leaves when<span className="text-blue">.</span>
           </h1>
         </div>
@@ -114,7 +114,7 @@ function CountTile({ label, value, className }: { label: string; value: number; 
   return (
     <div className={cn('flex min-w-[128px] flex-col gap-1 rounded-tile px-4 pt-3 pb-3.5', className)}>
       <dt className="text-[14px] font-medium">{label}</dt>
-      <dd className="text-[44px] leading-none font-bold tracking-[-0.04em]">{value}</dd>
+      <dd className="text-[44px] leading-none font-bold tracking-[-0.04em] short:text-[36px]">{value}</dd>
     </div>
   )
 }
@@ -127,12 +127,15 @@ function Chart({ cases, range }: { cases: Case[]; range: TimelineRange }) {
     <div className="flex min-h-0 flex-1 flex-col">
       {/* Day header */}
       <div className={cn('grid rounded-card bg-surface-2', PATIENT_COL)}>
-        <span className="px-6 pt-3.5 text-[14px] text-muted">Patient</span>
+        <span className="px-6 pt-3.5 text-[14px] text-muted short:pt-2.5">Patient</span>
         <div className="relative flex">
           {range.days.map((d) => {
             const isToday = d.toDateString() === today
             return (
-              <div key={d.toISOString()} className={cn('flex-1 px-2.5 pt-3.5 pb-3', isToday ? 'text-blue' : '')}>
+              <div
+                key={d.toISOString()}
+                className={cn('flex-1 px-2.5 pt-3.5 pb-3 short:pt-2.5 short:pb-2', isToday ? 'text-blue' : '')}
+              >
                 <div className={cn('text-[14px]', isToday ? 'font-medium' : 'text-muted')}>{weekdayShort(d)}</div>
                 <div className="text-[22px] leading-tight font-medium tracking-[-0.02em]">{dayOfMonth(d)}</div>
               </div>
@@ -147,8 +150,8 @@ function Chart({ cases, range }: { cases: Case[]; range: TimelineRange }) {
         </div>
       </div>
 
-      {/* Rows over the day grid */}
-      <div className="relative min-h-0 flex-1">
+      {/* Rows over the day grid. The days run down to a firm rule, so spare height reads as open calendar. */}
+      <div className="relative flex-1 border-b-2 border-ink">
         <div aria-hidden className="pointer-events-none absolute inset-y-0 right-0 left-[250px] flex">
           {range.days.map((d) => (
             <div key={d.toISOString()} className={cn('flex-1 border-l border-line', isWeekend(d) && 'bg-[#f3f4f6]')} />
@@ -175,7 +178,7 @@ function Row({ c, range }: { c: Case; range: TimelineRange }) {
   return (
     <li
       data-testid={`row-${c.id}`}
-      className={cn('relative grid h-[67px] items-center border-b border-line', PATIENT_COL)}
+      className={cn('relative grid h-[67px] items-center border-b border-line short:h-[60px]', PATIENT_COL)}
     >
       <div className="flex min-w-0 flex-col">
         <Link
@@ -261,8 +264,8 @@ function Footer({ cases }: { cases: Case[] }) {
   const offers = urgent?.providers?.offers.filter((o) => !o.confirmed).length ?? 0
 
   return (
-    <footer className="flex items-center justify-between gap-5 border-t border-line pt-4 text-[15px] whitespace-nowrap text-body">
-      <ul aria-label="Key" className="flex shrink-0 items-center gap-5">
+    <footer className="flex flex-wrap items-center justify-between gap-x-5 gap-y-2 pt-4 text-[15px] text-body">
+      <ul aria-label="Key" className="flex shrink-0 items-center gap-5 whitespace-nowrap">
         <li className="flex shrink-0 items-center gap-2">
           <span aria-hidden className="h-2.5 w-7 rounded-full bg-ink" />
           Time in hospital so far

@@ -81,7 +81,7 @@ export function FocusPage() {
   }
 
   return (
-    <div className="grid min-h-0 flex-1 grid-cols-[266px_minmax(0,1fr)] gap-5 pt-1">
+    <div className="grid min-h-0 flex-1 grid-cols-[266px_minmax(0,1fr)] grid-rows-[minmax(0,1fr)] gap-5 pt-1">
       {/* Dims everything but the case. */}
       <div aria-hidden className="fixed inset-0 -z-10 bg-canvas-dim" />
       <p role="status" aria-live="polite" className="sr-only">
@@ -254,8 +254,8 @@ function FocusCase({ c, next, stackDepth, announce, onMoveCase, onApprove }: Foc
   const source = currentSource(active, active ? (actions.get(active.id) ?? []) : [], preview)
 
   return (
-    <div className="flex min-w-0 flex-col gap-3">
-      <div className="flex items-center justify-between gap-6 px-1 text-[15px] text-muted">
+    <div className="flex min-h-0 min-w-0 flex-col gap-3">
+      <div className="flex shrink-0 items-center justify-between gap-6 px-1 text-[15px] text-muted">
         <div className="flex items-center gap-4">
           <span id="decided-count">
             Field decisions · {decided} of {fields.length} decided
@@ -273,7 +273,8 @@ function FocusCase({ c, next, stackDepth, announce, onMoveCase, onApprove }: Foc
         </span>
       </div>
 
-      <div className="relative pb-6">
+      {/* Clip only the slide-in, not the shadow: the margin stays inside the page padding. */}
+      <div className="relative flex min-h-0 flex-col overflow-x-clip pb-6 [overflow-clip-margin:20px]">
         {/* The next cases, stacked behind this one. */}
         {stackDepth >= 2 && (
           <div aria-hidden className="absolute inset-x-10 bottom-0 h-16 rounded-b-tile bg-surface/45" />
@@ -287,15 +288,18 @@ function FocusCase({ c, next, stackDepth, announce, onMoveCase, onApprove }: Foc
           initial={{ opacity: 0, x: reduceMotion ? 0 : 32 }}
           animate={{ opacity: 1, x: 0 }}
           transition={{ duration: 0.24, ease: 'easeOut' }}
-          className="relative grid grid-cols-[minmax(0,1fr)_340px] overflow-hidden rounded-[28px] bg-surface shadow-[0_24px_60px_-28px_rgba(11,11,12,.28)]"
+          className="relative grid min-h-0 grid-cols-[minmax(0,1fr)_340px] grid-rows-[minmax(0,1fr)] overflow-hidden rounded-[28px] bg-surface shadow-[0_24px_60px_-28px_rgba(11,11,12,.28)]"
         >
-          <div className="flex min-w-0 flex-col gap-3 px-7 pt-6 pb-5">
-            <header className="flex items-start justify-between gap-6">
+          <div className="flex min-h-0 min-w-0 flex-col gap-3 px-7 pt-6 pb-5 short:pt-5 short:pb-4">
+            <header className="flex shrink-0 items-start justify-between gap-6">
               <div className="flex flex-col gap-1.5">
                 <span className="text-[15px] text-muted">
                   {c.aftercare} · Case {c.reference}
                 </span>
-                <h1 id="focus-case-title" className="text-[60px] leading-[0.95] font-bold tracking-[-0.055em]">
+                <h1
+                  id="focus-case-title"
+                  className="text-[60px] leading-[0.95] font-bold tracking-[-0.055em] short:text-[52px]"
+                >
                   {c.patient.name}
                   <span className="font-normal text-muted">, {c.patient.age}</span>
                 </h1>
@@ -308,7 +312,8 @@ function FocusCase({ c, next, stackDepth, announce, onMoveCase, onApprove }: Foc
               </div>
             </header>
 
-            <div className="flex flex-col gap-2">
+            {/* Scrolls on short screens; header and approve stay put. */}
+            <div className="-mx-1 flex min-h-0 flex-col gap-2 relative overflow-y-auto p-1">
               {fields.map((f) => (
                 <FieldCard
                   key={f.id}
@@ -332,7 +337,7 @@ function FocusCase({ c, next, stackDepth, announce, onMoveCase, onApprove }: Foc
               ))}
             </div>
 
-            <footer className="flex items-center justify-between gap-6 pt-1">
+            <footer className="flex shrink-0 items-center justify-between gap-6 pt-1">
               <div className="flex min-w-0 flex-1 flex-col gap-1">
                 {/* The count lives in the progress line above; this says why Approve is locked. Wraps, never runs under the buttons. */}
                 <p id="approve-reason" className="text-[15px] leading-snug text-body">

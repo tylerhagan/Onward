@@ -1,6 +1,9 @@
 @import '@fontsource-variable/schibsted-grotesk';
 @import 'tailwindcss';
 
+/* Laptop screens (1280×800 and similar): tighten vertical rhythm so each screen fits one view. */
+@custom-variant short (@media (max-height: 880px));
+
 /*
  * Onward design tokens. Source of truth for colour, type and shape.
  * Mirrors the "Final flow" canvas. Fonts are self-hosted (no Google Fonts
