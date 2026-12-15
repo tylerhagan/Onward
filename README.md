@@ -1,0 +1,46 @@
+# Onward
+
+A concept for AI-assisted discharge referrals. An agent reads the hospital discharge letter and prepares the referral; the discharge coordinator checks what matters and approves. **The agent proposes, people decide.**
+
+Designed and built by [Tyler Hagan](https://tylerhagan.co.uk) as a portfolio piece. Not affiliated with a HealthTech company or any hospital. All patients, providers and documents are fictional.
+
+## What it explores
+
+- **Field with source.** Every extracted value links to the exact passage in the letter it came from.
+- **Review states, not scores.** Fields are confident, need a check, missing or on hold, each with a plain reason. No confidence percentages.
+- **Time-to-discharge risk.** A timeline of who leaves when. An offer is not a place: if the earliest offer starts after discharge, the gap shows up in red.
+- **Focus mode.** One case at a time, every choice on a key, the source following whatever you are looking at.
+- **Approval gate.** Sending stays locked until everything is resolved, then shows exactly what the coordinator changed.
+- **Graceful failure.** An unreadable page puts only the fields that depend on it on hold.
+- **An agent that acts, within limits.** It spots a discharge gap on its own, prepares ranked options, and replans when an offer is withdrawn. It can search and draft alone; sending, booking and wider searches always need the coordinator; clinical decisions never move to the agent.
+
+## Status
+
+| Screen                      | State   |
+| --------------------------- | ------- |
+| Overview                    | Built   |
+| Focus mode                  | Next    |
+| Timeline                    | Planned |
+| Approval gate               | Planned |
+| Full review                 | Planned |
+| Placement and replanning    | Planned |
+| Agent permissions           | Planned |
+| Pattern library (Storybook) | Planned |
+
+## What is real and what is mocked
+
+- The UI, routing, state, keyboard handling and rules (approval gate, at-risk logic) are real.
+- The AI extraction is **not** live. Extracted fields come from scripted example data, served through a mock API with realistic latency so loading, polling and failure states are exercised honestly.
+
+## Stack
+
+React 19, TypeScript, Vite, TanStack Router and Query, Tailwind v4, Radix primitives, Motion. Vitest, Playwright and axe for tests. Fonts are self-hosted.
+
+## Running it
+
+```bash
+npm install
+npm run dev
+```
+
+Checks: `npm run typecheck`, `npm run lint`, `npm run test:run`, `npm run test:e2e` (after `npx playwright install chromium`).

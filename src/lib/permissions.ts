@@ -1,0 +1,23 @@
+/**
+ * What the agent may do. The single source of truth for the permissions screen
+ * and for any guard in the UI. Rule of thumb: it acts alone only where a
+ * mistake is cheap to undo and no patient data leaves the hospital.
+ */
+export type Permission = 'own' | 'ask' | 'never'
+
+export const AGENT_PERMISSIONS: { action: string; why: string; level: Permission }[] = [
+  { action: 'Read discharge letters', why: 'Including re-reading pages after a new upload.', level: 'own' },
+  { action: 'Extract and check fields', why: 'Flags conflicts and gaps with a plain reason.', level: 'own' },
+  { action: 'Search providers within 30 km', why: 'Checks availability against discharge day.', level: 'own' },
+  { action: 'Draft referrals and questions', why: 'Drafts are never sent without you.', level: 'own' },
+  { action: 'Watch for changes', why: 'Replies, withdrawals and new risks.', level: 'own' },
+  { action: 'Send a referral', why: 'You see recipients and exactly what they will receive.', level: 'ask' },
+  { action: 'Accept or decline an offer', why: 'Including bridging places.', level: 'ask' },
+  { action: 'Search beyond 30 km', why: 'Wider searches mean longer trips for family.', level: 'ask' },
+  { action: 'Contact the ward or family', why: 'The agent drafts, you send.', level: 'ask' },
+  { action: 'Defer a missing field', why: 'With a reminder, so it cannot be forgotten.', level: 'ask' },
+  { action: 'Change a discharge date', why: 'Only a doctor can. The agent can ask.', level: 'never' },
+  { action: 'Decide care level or diagnosis', why: 'It only reports what the letter says.', level: 'never' },
+  { action: 'Share the full letter', why: 'Providers get the fields they need, nothing more.', level: 'never' },
+  { action: 'Cancel a confirmed place', why: 'Even when a better one appears.', level: 'never' },
+]

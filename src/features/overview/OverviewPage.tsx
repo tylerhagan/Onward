@@ -1,0 +1,220 @@
+import { useSuspenseQuery } from '@tanstack/react-query'
+import { Link } from '@tanstack/react-router'
+import { casesQuery, eventsQuery } from '../../api/queries'
+import { Button } from '../../components/ui/Button'
+import { Tag } from '../../components/ui/Tag'
+import { Tile } from '../../components/ui/Tile'
+import { NOW } from '../../data/cases'
+import type { Case } from '../../data/types'
+import { currentStepLabel, nextActionRoute } from '../../lib/caseLinks'
+import { daysUntil, formatDayMonth, parseISODate, weekdayShort } from '../../lib/dates'
+import { placementOf } from '../../lib/placement'
+import { byUrgency, caseStatusMeta } from '../../lib/status'
+
+const placementTag = (c: Case) => {
+  const p = placementOf(c)
+  if (p.kind === 'confirmed')
+    return (
+      <Tag className="py-0.5 text-[12.5px]" tone="green">
+        Confirmed
+      </Tag>
+    )
+  if (p.kind === 'offer' && p.gapDays > 0)
+    return (
+      <Tag className="py-0.5 text-[12.5px]" tone="red">
+        {p.gapDays}-day gap
+      </Tag>
+    )
+  if (p.kind === 'offer')
+    return (
+      <Tag className="py-0.5 text-[12.5px]" tone="grey">
+        Offer
+      </Tag>
+    )
+  return (
+    <Tag className="py-0.5 text-[12.5px]" tone="grey">
+      Not sent
+    </Tag>
+  )
+}
+
+const leavesIn = (c: Case) => {
+  const d = daysUntil(c.dischargeOn, NOW)
+  return d === 1 ? '1 day' : `${d} days`
+}
+
+const weekdayLong = (iso: string) =>
+  daysUntil(iso, NOW) <= 6 ? parseISODate(iso).toLocaleDateString('en-GB', { weekday: 'long' }) : formatDayMonth(iso)
+
+export function OverviewPage() {
+  const { data: cases } = useSuspenseQuery(casesQuery())
+  const { data: events } = useSuspenseQuery(eventsQuery())
+
+  const queue = [...cases].sort(byUrgency)
+  const needsYou = queue.filter((c) => caseStatusMeta[c.status].needsYou)
+  const working = queue.filter((c) => c.status === 'agent')
+  const [first] = needsYou
+
+  const byDischarge = [...cases].sort((a, b) => a.dischargeOn.localeCompare(b.dischargeOn))
+  const confirmed = cases.filter((c) => placementOf(c).kind === 'confirmed').length
+
+  return (
+    <div className="grid min-h-0 flex-1 grid-cols-12 grid-rows-[292px_minmax(0,1fr)] gap-3.5">
+      {/* Hero: what needs the coordinator, in one glance */}
+      <Tile className="col-span-6 flex flex-col justify-between !bg-blue p-7 text-white">
+        <div className="flex items-center justify-between">
+          <span className="text-[15px] font-medium text-white">Good afternoon, Sandra</span>
+          <span className="rounded-tag border border-white/50 px-2.5 py-1 text-sm font-semibold">Needs you</span>
+        </div>
+        <div className="flex items-end gap-7">
+          <span
+            className="text-[184px] leading-[0.76] font-bold tracking-[-0.07em]"
+            aria-label={`${needsYou.length} cases need you`}
+          >
+            {needsYou.length}
+          </span>
+          <div className="flex min-w-0 flex-1 flex-col gap-3 pb-0.5">
+            <ol className="text-[15.5px] leading-snug text-white">
+              {needsYou.map((c, i) => (
+                <li key={c.id} className="grid grid-cols-[22px_1fr] gap-2 py-1">
+                  <span className="font-bold opacity-70">{i + 1}</span>
+                  <span>
+                    <b>{c.patient.name}</b> · leaves {weekdayLong(c.dischargeOn)}, {c.summary.toLowerCase()}
+                  </span>
+                </li>
+              ))}
+            </ol>
+            {first && (
+              <div className="flex items-center gap-3.5">
+                <Button
+                  size="md"
+                  className="border-white bg-white text-ink hover:border-ink hover:bg-ink hover:text-white"
+                  asChild
+                >
+                  <Link to={nextActionRoute(first)} params={{ caseId: first.id }}>
+                    Start with {first.patient.name.split(' ').at(-1)} →
+                  </Link>
+                </Button>
+                <span className="text-[13px] text-white">Ordered by discharge risk, then date</span>
+              </div>
+            )}
+          </div>
+        </div>
+      </Tile>
+
+      <Tile className="col-span-3 flex flex-col justify-between px-6 py-7">
+        <div className="flex items-center justify-between">
+          <span className="text-[13px] font-medium text-muted">Agent working</span>
+          <span aria-hidden className="size-2 rounded-full bg-blue shadow-[0_0_0_4px_rgba(31,92,255,.18)]" />
+        </div>
+        <span className="text-[96px] leading-[0.8] font-bold tracking-[-0.06em]">{working.length}</span>
+        <ul className="border-t border-line pt-3 text-[15px] leading-snug">
+          {working.map((c) => (
+            <li key={c.id}>
+              {c.summary.replace('Agent ', '').replace(/^./, (m) => m.toUpperCase())} · {c.patient.name}
+            </li>
+          ))}
+        </ul>
+      </Tile>
+
+      <Tile className="col-span-3 flex flex-col overflow-hidden px-[22px] pt-5 pb-2">
+        <div className="flex items-baseline justify-between pb-2">
+          <span className="text-[13px] font-medium text-muted">Places by discharge day</span>
+          <span className="text-sm text-muted">
+            <b className="text-[22px] tracking-[-0.03em] text-ink">{confirmed}</b> of {cases.length} confirmed
+          </span>
+        </div>
+        <ul>
+          {byDischarge.map((c) => (
+            <li
+              key={c.id}
+              className="grid grid-cols-[52px_1fr_auto] items-center gap-2.5 border-t border-line py-[5px] text-sm"
+            >
+              <span className="text-muted">
+                {weekdayShort(parseISODate(c.dischargeOn))} {parseISODate(c.dischargeOn).getDate()}
+              </span>
+              <span className="font-semibold">{c.patient.name}</span>
+              {placementTag(c)}
+            </li>
+          ))}
+        </ul>
+      </Tile>
+
+      {/* Queue */}
+      <Tile className="col-span-9 flex flex-col overflow-hidden px-7 py-6">
+        <div className="flex items-center justify-between pb-3">
+          <h1 className="text-heading font-bold">Discharge queue</h1>
+          <span className="text-[13px] text-muted">Most urgent first · needs you highlighted</span>
+        </div>
+        <table className="w-full border-separate border-spacing-y-1.5 text-left">
+          <thead>
+            <tr className="text-[13px] text-muted">
+              <th className="w-10 px-3 py-2 font-medium">No.</th>
+              <th className="px-3 py-2 font-medium">Patient</th>
+              <th className="w-24 px-3 py-2 font-medium">Discharge</th>
+              <th className="w-24 px-3 py-2 font-medium whitespace-nowrap">Leaves in</th>
+              <th className="px-3 py-2 font-medium">Aftercare</th>
+              <th className="w-28 px-3 py-2 font-medium">Step</th>
+              <th className="px-3 py-2 font-medium">Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            {queue.map((c, i) => {
+              const meta = caseStatusMeta[c.status]
+              return (
+                <tr key={c.id} className={meta.needsYou ? '[&>td]:bg-surface-2' : ''}>
+                  <td className="tabular rounded-l-card px-3 py-[15px] text-[13px] text-subtle">
+                    {String(i + 1).padStart(2, '0')}
+                  </td>
+                  <td className="px-3 py-[15px] text-lg font-semibold tracking-[-0.02em]">
+                    {meta.needsYou ? (
+                      <Link to={nextActionRoute(c)} params={{ caseId: c.id }} className="hover:text-blue">
+                        {c.patient.name}
+                      </Link>
+                    ) : (
+                      c.patient.name
+                    )}{' '}
+                    <span className="font-normal text-muted">{c.patient.age}</span>
+                  </td>
+                  <td className="tabular px-3 py-[15px] text-lg tracking-[-0.02em]">{formatDayMonth(c.dischargeOn)}</td>
+                  <td
+                    className={`px-3 py-[15px] text-sm ${c.status === 'atRisk' ? 'font-semibold text-red' : 'text-body'}`}
+                  >
+                    {leavesIn(c)}
+                  </td>
+                  <td className="px-3 py-[15px] text-[15px]">{c.aftercare}</td>
+                  <td className="px-3 py-[15px] text-sm text-body">{currentStepLabel(c)}</td>
+                  <td className="rounded-r-card px-3 py-[15px]">
+                    <Tag tone={meta.tone} live={c.status === 'agent'}>
+                      {c.summary}
+                      {meta.needsYou && ' →'}
+                    </Tag>
+                  </td>
+                </tr>
+              )
+            })}
+          </tbody>
+        </table>
+      </Tile>
+
+      {/* Agent log */}
+      <Tile className="col-span-3 flex flex-col overflow-hidden !bg-ink p-6 text-white" aria-live="polite">
+        <div className="flex items-baseline justify-between pb-3">
+          <h2 className="text-[22px] font-bold tracking-[-0.03em]">Agent log</h2>
+          <span className="rounded-tag bg-[#8fb2ff]/15 px-2.5 py-1 text-[13px] font-semibold text-[#a9c3ff]">Live</span>
+        </div>
+        <ol>
+          {events.map((e) => (
+            <li key={e.id} className="grid grid-cols-[46px_1fr] gap-2.5 border-t border-white/15 py-3">
+              <span className="tabular text-[13px] text-[#9a9ca3]">{e.at}</span>
+              <span className="text-sm leading-snug text-[#eceef1]">{e.text}</span>
+            </li>
+          ))}
+        </ol>
+        <p className="mt-auto border-t border-white/15 pt-3 text-[13px] leading-normal text-[#9a9ca3]">
+          Nothing reaches a provider without your approval.
+        </p>
+      </Tile>
+    </div>
+  )
+}
