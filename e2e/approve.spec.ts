@@ -82,6 +82,7 @@ test('final review: opened with decisions still open, it shows why and links bac
   page,
 }) => {
   await page.goto('/cases/muster/approve')
+  await expect(page.getByRole('heading', { level: 1, name: '3 decisions still open.' })).toBeVisible()
   const panel = page.getByRole('region', { name: 'Recipients' })
   await expect(panel.getByText('Sending is locked. Decide the 3 open fields first.')).toBeVisible()
   await expect(panel.getByRole('button', { name: /Send referral/ })).toHaveCount(0)

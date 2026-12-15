@@ -78,7 +78,9 @@ function DecisionsTile({ c }: { c: Case }) {
         {sent ? `sent to ${c.providers?.contacted ?? 0} providers` : 'nothing has been sent'}
       </span>
       <h1 className="pt-2 text-[60px] leading-[0.95] font-bold tracking-[-0.05em]">
-        {sent ? 'Your' : 'Check your'} {decidedByYou === 1 ? 'decision' : `${decidedByYou} decisions`}.
+        {open > 0
+          ? `${open} ${open === 1 ? 'decision' : 'decisions'} still open.`
+          : `${sent ? 'Your' : 'Check your'} ${decidedByYou === 1 ? 'decision' : `${decidedByYou} decisions`}.`}
       </h1>
       <p className="max-w-[60ch] pt-3 text-[17px] leading-snug text-body">
         {c.fields.length} fields extracted: {asSuggested.length} approved as suggested, {decidedByYou} decided by
