@@ -21,15 +21,16 @@ Designed and built by [Tyler Hagan](https://tylerhagan.co.uk) as a portfolio pie
 | Overview                    | Built   |
 | Focus mode                  | Built   |
 | Timeline                    | Built   |
-| Approval gate               | Next    |
+| Approval gate               | Built   |
 | Full review                 | Planned |
-| Placement and replanning    | Planned |
+| Placement and replanning    | Next    |
 | Agent permissions           | Planned |
 | Pattern library (Storybook) | Planned |
 
 ## What is real and what is mocked
 
 - The UI, routing, state, keyboard handling and rules (approval gate, at-risk logic) are real.
+- Sending is mocked: "Send referral" records the chosen providers on the case in memory and nothing leaves the browser. Provider matches are fictional example data. Withdrawing a referral is described but not built yet.
 - The AI extraction is **not** live. Extracted fields come from scripted example data, served through a mock API with realistic latency so loading, polling and failure states are exercised honestly.
 
 ## Stack
