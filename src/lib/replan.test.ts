@@ -2,7 +2,7 @@ import { cases, NOW } from '../data/cases'
 import type { Case, PlacementOption } from '../data/types'
 import { AGENT_PERMISSIONS, permissionFor } from './permissions'
 import { isAtRisk, placementOf } from './placement'
-import { approveOption, rankOptions, withdrawOffer } from './replan'
+import { approveOption, optionOutcome, rankOptions, withdrawOffer } from './replan'
 
 const wagner = (): Case => {
   const c = cases.find((x) => x.id === 'wagner')
@@ -129,5 +129,17 @@ describe('approving an option', () => {
     expect(c.status).toBe('atRisk')
     expect(c.placement?.done.map((d) => d.optionId)).toEqual(['search-40'])
     expect(c.placement?.trail.at(-1)?.text).toBe('Searching up to 40 km. Nothing is sent.')
+  })
+})
+
+describe('outcome tags', () => {
+  it('lead each option with the facts the ranking uses', () => {
+    const labels = (wagner().placement?.options ?? []).map((o) => [o.title, optionOutcome(o).map((t) => t.label)])
+    expect(Object.fromEntries(labels)).toMatchObject({
+      'Switch to a rehab free from 17.12.': ['No gap', '0 moves', '28 km'],
+      'Bridge with short-term care': ['No gap', '1 move', '9 km'],
+      'Search up to 40 km': ['Not known yet', '34 km'],
+      'Ask the ward about moving discharge': ['Not known yet'],
+    })
   })
 })

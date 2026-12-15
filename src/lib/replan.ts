@@ -24,6 +24,28 @@ export const rankOptions = <T extends Rankable>(options: T[]): T[] =>
       distance(a.distanceKm) - distance(b.distanceKm),
   )
 
+/**
+ * What an option means for the patient, as short tags that lead its card:
+ * "No gap · 0 moves · 28 km". The same three facts the ranking uses, so the
+ * tags and the order can't disagree.
+ */
+export function optionOutcome(o: Rankable): { tone: 'green' | 'red' | 'grey'; label: string }[] {
+  const cover =
+    o.coversDischarge === true
+      ? ({ tone: 'green', label: 'No gap' } as const)
+      : o.coversDischarge === false
+        ? ({ tone: 'red', label: 'Leaves a gap' } as const)
+        : ({ tone: 'grey', label: 'Not known yet' } as const)
+  return [
+    cover,
+    // Moves only mean something once the outcome is known.
+    ...(o.coversDischarge === null
+      ? []
+      : [{ tone: 'grey' as const, label: o.moves === 1 ? '1 move' : `${o.moves} moves` }]),
+    ...(o.distanceKm === null ? [] : [{ tone: 'grey' as const, label: `${o.distanceKm} km` }]),
+  ]
+}
+
 const joinAnd = (items: string[]) =>
   items.length <= 1 ? (items[0] ?? '') : `${items.slice(0, -1).join(', ')} and ${items.at(-1)}`
 

@@ -2,6 +2,7 @@ import { useId } from 'react'
 import { Button } from '../../components/ui/Button'
 import { Tag } from '../../components/ui/Tag'
 import type { PlacementOption } from '../../data/types'
+import { optionOutcome } from '../../lib/replan'
 import { cn } from '../../lib/cn'
 
 interface OptionCardProps {
@@ -47,8 +48,17 @@ export function OptionCard({ option, rank, suggested, approvedAt, compact, onOpe
             </span>
           )}
         </h3>
-        <p className="text-[15px] text-ink">{option.detail}</p>
-        <p className="text-[14.5px] text-muted">
+        <ul aria-label="Outcome" className="flex flex-wrap gap-1.5 pt-0.5">
+          {optionOutcome(option).map((t) => (
+            <li key={t.label}>
+              <Tag tone={t.tone} className="py-0.5 text-[13px]">
+                {t.label}
+              </Tag>
+            </li>
+          ))}
+        </ul>
+        <p className="pt-0.5 text-[14px] leading-snug text-body">{option.detail}</p>
+        <p className="text-[13.5px] leading-snug text-muted">
           {option.cost} <b className="font-semibold text-ink">{option.needs}</b>
         </p>
       </div>
