@@ -1,6 +1,7 @@
 import { agentEvents, cases as seed } from '../data/cases'
 import type { AgentEvent, Case, Decision } from '../data/types'
 import { sendBlocker } from '../lib/decisions'
+import { approveOption, withdrawOffer } from '../lib/replan'
 
 /**
  * A mock API with realistic latency, so the UI has to handle loading,
@@ -112,4 +113,26 @@ export const api = {
     save()
     return structuredClone(c)
   },
+
+  /** Carry out a placement option the coordinator approved. Checked against AGENT_PERMISSIONS. */
+  async approvePlacementOption(caseId: string, optionId: string): Promise<Case> {
+    await wait()
+    return replace(caseId, (c) => approveOption(c, optionId))
+  },
+
+  /** Demo only: what happens later that day when the offer is withdrawn. The agent replans on its own. */
+  async simulateOfferWithdrawn(caseId: string): Promise<Case> {
+    await wait()
+    return replace(caseId, withdrawOffer)
+  },
+}
+
+function replace(caseId: string, change: (c: Case) => Case): Case {
+  const i = store.findIndex((x) => x.id === caseId)
+  const c = store[i]
+  if (!c) throw new NotFoundError(`Case ${caseId} not found`)
+  const next = change(c)
+  store[i] = next
+  save()
+  return structuredClone(next)
 }

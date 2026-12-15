@@ -1,3 +1,4 @@
+import { wagnerPlacement } from './placement'
 import type { AgentEvent, Case, ExtractedField, Step } from './types'
 
 /**
@@ -278,8 +279,9 @@ export const cases: Case[] = [
           why: ['Cardiac rehab'],
         },
       ],
-      offers: [{ provider: 'Herzreha Ost (example)', admitOn: '2026-12-19', confirmed: false }],
+      offers: [{ provider: 'Herzreha Ost', admitOn: '2026-12-19', confirmed: false }],
     },
+    placement: wagnerPlacement,
   },
   {
     id: 'yilmaz',

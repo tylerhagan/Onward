@@ -1,5 +1,5 @@
 import type { Case, ISODate } from '../../data/types'
-import { addDays, daysUntil, parseISODate } from '../../lib/dates'
+import { addDays, daysUntil } from '../../lib/dates'
 import { placementOf } from '../../lib/placement'
 
 /**
@@ -76,4 +76,4 @@ export function rowGeometry(c: Case, range: TimelineRange, now: Date): RowGeomet
 
 export const isWeekend = (d: Date) => d.getDay() === 0 || d.getDay() === 6
 
-export const weekdayLong = (iso: ISODate) => parseISODate(iso).toLocaleDateString('en-GB', { weekday: 'long' })
+export { weekdayLong } from '../../lib/dates'

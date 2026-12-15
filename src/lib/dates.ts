@@ -21,6 +21,9 @@ export const formatDayMonth = (date: ISODate) => {
 
 export const weekdayShort = (date: Date) => date.toLocaleDateString('en-GB', { weekday: 'short' })
 
+/** "Thursday". */
+export const weekdayLong = (iso: ISODate) => parseISODate(iso).toLocaleDateString('en-GB', { weekday: 'long' })
+
 export const addDays = (date: Date, n: number) => new Date(date.getFullYear(), date.getMonth(), date.getDate() + n)
 
 export const toISODate = (d: Date): ISODate =>

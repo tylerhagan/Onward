@@ -1,5 +1,5 @@
 import { queryOptions, useMutation, useQueryClient } from '@tanstack/react-query'
-import type { Decision } from '../data/types'
+import type { Case, Decision } from '../data/types'
 import { api } from './client'
 
 export const casesQuery = () => queryOptions({ queryKey: ['cases'], queryFn: api.listCases })
@@ -21,6 +21,24 @@ export const useDecideField = (caseId: string) => {
     },
   })
 }
+
+/** Shared by every mutation that returns the updated case. */
+const useCaseMutation = <TArgs>(caseId: string, fn: (args: TArgs) => Promise<Case>) => {
+  const qc = useQueryClient()
+  return useMutation({
+    mutationFn: fn,
+    onSuccess: (updated: Case) => {
+      qc.setQueryData(caseQuery(caseId).queryKey, updated)
+      void qc.invalidateQueries({ queryKey: ['cases'], exact: true })
+    },
+  })
+}
+
+export const useApprovePlacementOption = (caseId: string) =>
+  useCaseMutation(caseId, (optionId: string) => api.approvePlacementOption(caseId, optionId))
+
+export const useSimulateOfferWithdrawn = (caseId: string) =>
+  useCaseMutation(caseId, () => api.simulateOfferWithdrawn(caseId))
 
 export const useApproveCase = (caseId: string) => {
   const qc = useQueryClient()

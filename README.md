@@ -23,7 +23,7 @@ Designed and built by [Tyler Hagan](https://tylerhagan.co.uk) as a portfolio pie
 | Timeline                    | Built   |
 | Approval gate               | Built   |
 | Full review                 | Planned |
-| Placement and replanning    | Next    |
+| Placement and replanning    | Built   |
 | Agent permissions           | Planned |
 | Pattern library (Storybook) | Planned |
 
@@ -32,6 +32,7 @@ Designed and built by [Tyler Hagan](https://tylerhagan.co.uk) as a portfolio pie
 - The UI, routing, state, keyboard handling and rules (approval gate, at-risk logic) are real.
 - Demo state (decisions, sent referrals) is kept in the browser's sessionStorage, so a refresh keeps it and a new tab starts clean. "Reset demo" in the header goes back to the example data.
 - Sending is mocked: "Send referral" records the chosen providers on the case in memory and nothing leaves the browser. Provider matches are fictional example data. Withdrawing a referral is described but not built yet.
+- Placement replanning is scripted. M. Wagner's options, the agent's trail and the providers it "re-checks" are example data in `src/data/placement.ts`; ranking and the replan itself are real functions in `src/lib/replan.ts`, checked against the agent's permissions. "Simulate: offer withdrawn" is a demo control, and providers confirm a place the moment you approve, so the overview and timeline update straight away.
 - The AI extraction is **not** live. Extracted fields come from scripted example data, served through a mock API with realistic latency so loading, polling and failure states are exercised honestly.
 
 ## Stack

@@ -5,7 +5,7 @@
  */
 export type Permission = 'own' | 'ask' | 'never'
 
-export const AGENT_PERMISSIONS: { action: string; why: string; level: Permission }[] = [
+export const AGENT_PERMISSIONS = [
   { action: 'Read discharge letters', why: 'Including re-reading pages after a new upload.', level: 'own' },
   { action: 'Extract and check fields', why: 'Flags conflicts and gaps with a plain reason.', level: 'own' },
   { action: 'Search providers within 30 km', why: 'Checks availability against discharge day.', level: 'own' },
@@ -20,4 +20,16 @@ export const AGENT_PERMISSIONS: { action: string; why: string; level: Permission
   { action: 'Decide care level or diagnosis', why: 'It only reports what the letter says.', level: 'never' },
   { action: 'Share the full letter', why: 'Providers get the fields they need, nothing more.', level: 'never' },
   { action: 'Cancel a confirmed place', why: 'Even when a better one appears.', level: 'never' },
-]
+] as const satisfies readonly { action: string; why: string; level: Permission }[]
+
+/** Every action the agent knows about, by name. */
+export type AgentAction = (typeof AGENT_PERMISSIONS)[number]['action']
+
+export const permissionFor = (action: AgentAction): Permission => {
+  const found = AGENT_PERMISSIONS.find((p) => p.action === action)
+  if (!found) throw new Error(`Unknown agent action: ${action}`)
+  return found.level
+}
+
+/** Plain words for each level, as tags show them. */
+export const permissionLabel: Record<Permission, string> = { own: 'On its own', ask: 'Asks you', never: 'Never' }
