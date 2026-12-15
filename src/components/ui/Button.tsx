@@ -1,5 +1,5 @@
 import { Slot } from '@radix-ui/react-slot'
-import type { ButtonHTMLAttributes } from 'react'
+import type { ComponentProps } from 'react'
 import { cn } from '../../lib/cn'
 
 type Variant = 'primary' | 'secondary' | 'ghost' | 'quiet'
@@ -19,7 +19,7 @@ const sizes: Record<Size, string> = {
   lg: 'px-5 py-3.5 text-[15px]',
 }
 
-interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
+interface ButtonProps extends ComponentProps<'button'> {
   variant?: Variant
   size?: Size
   /** Render the child (e.g. a router Link) with button styles. */

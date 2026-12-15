@@ -51,7 +51,12 @@ const caseRoute = createRoute({
   loader: ({ context: { queryClient }, params }) => queryClient.ensureQueryData(caseQuery(params.caseId)),
 })
 
-const focusRoute = createRoute({ getParentRoute: () => caseRoute, path: '/', component: FocusPage })
+const focusRoute = createRoute({
+  getParentRoute: () => caseRoute,
+  path: '/',
+  loader: ({ context: { queryClient } }) => queryClient.ensureQueryData(casesQuery()),
+  component: FocusPage,
+})
 const reviewRoute = createRoute({ getParentRoute: () => caseRoute, path: '/review', component: ReviewPage })
 const approveRoute = createRoute({ getParentRoute: () => caseRoute, path: '/approve', component: ApprovePage })
 /** Placement problems (gaps, withdrawn offers) and the agent's replanning. */

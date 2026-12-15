@@ -1,4 +1,28 @@
-import type { Case, ExtractedField } from '../data/types'
+import type { Case, Decision, ExtractedField } from '../data/types'
+
+/** Fields that were not confident: the ones a person reviews, decided or not. */
+export const reviewFields = (c: Case) => c.fields.filter((f) => f.state !== 'confident')
+
+/** What the coordinator decided, in words. */
+export const decisionLabel = (d: Decision) => {
+  switch (d.kind) {
+    case 'accepted':
+      return `Accepted ${d.value}`
+    case 'chose':
+      return `Using ${d.value}`
+    case 'edited':
+      return `Edited to ${d.value}`
+    case 'added':
+      return `Added ${d.value}`
+    case 'noneNeeded':
+      return 'None needed'
+    case 'deferred':
+      return `Deferred: ${d.note}, reminder at ${d.remindAt}`
+  }
+}
+
+export const decisionsLeftText = (n: number) =>
+  n === 0 ? 'All decided' : n === 1 ? '1 decision left' : `${n} decisions left`
 
 /** A field needs the coordinator until it has a final decision. Deferred is not final. */
 export const needsDecision = (f: ExtractedField) =>

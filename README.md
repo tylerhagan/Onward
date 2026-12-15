@@ -19,8 +19,8 @@ Designed and built by [Tyler Hagan](https://tylerhagan.co.uk) as a portfolio pie
 | Screen                      | State   |
 | --------------------------- | ------- |
 | Overview                    | Built   |
-| Focus mode                  | Next    |
-| Timeline                    | Planned |
+| Focus mode                  | Built   |
+| Timeline                    | Next    |
 | Approval gate               | Planned |
 | Full review                 | Planned |
 | Placement and replanning    | Planned |
