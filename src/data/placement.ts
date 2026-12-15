@@ -132,7 +132,7 @@ export const wagnerPlacement: PlacementPlan = {
       tone: 'blue',
       text: 'Checked 12 providers within 30 km: 1 rehab and 1 short-term care can cover 17.12.',
     },
-    { at: '14:05', tone: 'blue', text: 'Drafted referrals for both. Sent nothing.' },
+    { at: '14:05', tone: 'blue', text: 'Ranked them: covers discharge day, fewest moves, distance. Sent nothing.' },
   ],
   changes: [],
   done: [],

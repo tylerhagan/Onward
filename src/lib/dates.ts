@@ -28,3 +28,7 @@ export const addDays = (date: Date, n: number) => new Date(date.getFullYear(), d
 
 export const toISODate = (d: Date): ISODate =>
   `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`
+
+/** "14:06" */
+export const formatTime = (d: Date) =>
+  `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`

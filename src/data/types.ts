@@ -226,9 +226,13 @@ export interface PlacementOffer {
   confirmed: boolean
 }
 
+/** One entry in the audit log: something the agent did, on which case, under which permission. */
 export interface AgentEvent {
   id: string
   at: string // HH:MM
   caseId: string
+  /** What it did, by name, so the log can show the permission it acted under. */
+  action: AgentAction
+  /** One sentence in the agent's voice, starting with the verb: "Ranked 4 options for M. Wagner." */
   text: string
 }

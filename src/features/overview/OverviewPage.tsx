@@ -204,7 +204,7 @@ export function OverviewPage() {
           <span className="rounded-tag bg-[#8fb2ff]/15 px-2.5 py-1 text-[13px] font-semibold text-[#a9c3ff]">Live</span>
         </div>
         <ol>
-          {events.map((e) => (
+          {events.slice(0, 5).map((e) => (
             <li key={e.id} className="grid grid-cols-[46px_1fr] gap-2.5 border-t border-white/15 py-3">
               <span className="tabular text-[13px] text-[#9a9ca3]">{e.at}</span>
               <span className="text-sm leading-snug text-[#eceef1]">{e.text}</span>

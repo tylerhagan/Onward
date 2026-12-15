@@ -1,7 +1,7 @@
 import { NOW } from '../data/cases'
-import type { Case, PlacementOption, PlacementPlan, TrailEntry } from '../data/types'
+import type { AgentEvent, Case, PlacementOption, PlacementPlan, TrailEntry } from '../data/types'
 import { formatDayMonth } from './dates'
-import { permissionFor } from './permissions'
+import { permissionFor, type AgentAction, type Permission } from './permissions'
 import { isAtRisk, placementOf } from './placement'
 
 /**
@@ -34,6 +34,101 @@ const planOf = (c: Case): PlacementPlan => {
   return c.placement
 }
 
+/** An audit-log entry before the store gives it an id. */
+export type NewAgentEvent = Omit<AgentEvent, 'id'>
+
+/** Refuse anything the agent may not do at this level, so the code can't drift from AGENT_PERMISSIONS. */
+function assertLevel(action: AgentAction, level: Permission) {
+  const actual = permissionFor(action)
+  if (actual === 'never') throw new Error(`The agent may never: ${action.toLowerCase()}.`)
+  if (actual !== level)
+    throw new Error(
+      level === 'own' ? `"${action}" needs your approval first.` : `"${action}" does not need your approval.`,
+    )
+}
+
+/** What the placement screen shows the agent may do on its own and must never do, next to what it asks. */
+export const PLACEMENT_OWN_ACTIONS = [
+  'Search providers within 30 km',
+  'Draft referrals and questions',
+] as const satisfies readonly AgentAction[]
+export const PLACEMENT_NEVER_ACTIONS = ['Change a discharge date'] as const satisfies readonly AgentAction[]
+
+/** The permission box on the placement screen: one row per level, every action checked against AGENT_PERMISSIONS. */
+export function casePermissions(plan: PlacementPlan): { level: Permission; actions: AgentAction[] }[] {
+  const asked = [...new Set(plan.options.flatMap((o) => o.steps.map((s) => s.action)))]
+  const rows: { level: Permission; actions: AgentAction[] }[] = [
+    { level: 'own', actions: [...PLACEMENT_OWN_ACTIONS] },
+    { level: 'ask', actions: asked },
+    { level: 'never', actions: [...PLACEMENT_NEVER_ACTIONS] },
+  ]
+  for (const row of rows) for (const a of row.actions) if (row.level !== 'never') assertLevel(a, row.level)
+  for (const a of PLACEMENT_NEVER_ACTIONS) if (permissionFor(a) !== 'never') throw new Error(`"${a}" is not forbidden.`)
+  return rows
+}
+
+/**
+ * What the agent logs when the offer is withdrawn. It does all of this on its
+ * own, so every action must be one it may take without asking.
+ */
+export function withdrawalEvents(c: Case): NewAgentEvent[] {
+  const plan = planOf(c)
+  const w = plan.withdrawal
+  if (!w) return []
+  const name = c.patient.name
+  const drafts = plan.options.filter((o) => o.reliesOn === w.provider && o.draft).length
+  const events: NewAgentEvent[] = [
+    {
+      at: w.at,
+      caseId: c.id,
+      action: 'Watch for changes',
+      text: `Noticed ${w.provider} withdrew its offer for ${name}.`,
+    },
+    ...(drafts
+      ? [
+          {
+            at: w.at,
+            caseId: c.id,
+            action: 'Draft referrals and questions' as const,
+            text: `Cancelled ${drafts} ${drafts === 1 ? 'draft' : 'drafts'} for ${name}. Nothing had been sent.`,
+          },
+        ]
+      : []),
+    {
+      at: w.recheckedAt,
+      caseId: c.id,
+      action: 'Search providers within 30 km',
+      text: `Re-checked ${w.rechecked} providers for ${name} and ranked ${replanned(plan, w).length} options. It waits for your decision.`,
+    },
+  ]
+  events.forEach((e) => assertLevel(e.action, 'own'))
+  return events
+}
+
+/** What the agent logs when it carries out an option you approved: one entry per step, each one it had to ask about. */
+export function approvalEvents(c: Case, optionId: string): NewAgentEvent[] {
+  const plan = planOf(c)
+  const option = plan.options.find((o) => o.id === optionId)
+  if (!option) return []
+  return option.steps.map((s) => {
+    assertLevel(s.action, 'ask')
+    return {
+      at: plan.clock,
+      caseId: c.id,
+      action: s.action,
+      text: `Acted on your approval for ${c.patient.name}: ${lowerFirst(s.text.replace(/\.$/, ''))}.`,
+    }
+  })
+}
+
+/** After a withdrawal: drop what relied on the provider, swap in what the re-check found, rank again. */
+function replanned(plan: PlacementPlan, w: NonNullable<PlacementPlan['withdrawal']>) {
+  const kept = plan.options.filter(
+    (o) => o.reliesOn !== w.provider && !w.found.some((f) => f.id === o.id || f.replaces === o.id),
+  )
+  return rankOptions([...kept, ...w.found])
+}
+
 /** Keep the stored status in step with the at-risk rule. */
 function settleStatus(c: Case) {
   if (isAtRisk(c, NOW)) c.status = 'atRisk'
@@ -51,6 +146,7 @@ export function withdrawOffer(c: Case): Case {
   const w = plan.withdrawal
   if (!w) throw new Error('No withdrawal is scripted for this case.')
   if (plan.state !== 'gap') throw new Error('The offer can only be withdrawn before you choose an option.')
+  withdrawalEvents(c) // throws if any of it would need you
 
   const next = structuredClone(c)
   const offers = next.providers?.offers ?? []
@@ -61,9 +157,6 @@ export function withdrawOffer(c: Case): Case {
   if (next.providers) next.providers.offers = offers.filter((o) => o.provider !== w.provider)
 
   const dropped = plan.options.filter((o) => o.reliesOn === w.provider)
-  const kept = plan.options.filter(
-    (o) => o.reliesOn !== w.provider && !w.found.some((f) => f.id === o.id || f.replaces === o.id),
-  )
   const drafts = dropped.flatMap((o) => (o.draft ? [o.draft] : []))
   const fit = w.found.filter((o) => o.kind === 'referral').length
 
@@ -90,7 +183,7 @@ export function withdrawOffer(c: Case): Case {
     ...plan,
     state: 'withdrawn',
     clock: w.notes.at(-1)?.at ?? w.recheckedAt,
-    options: rankOptions([...kept, ...w.found]),
+    options: replanned(plan, w),
     trail: [...plan.trail, ...trail],
     changes: [
       {
@@ -131,11 +224,7 @@ export function approveOption(c: Case, optionId: string): Case {
   const option = plan.options.find((o) => o.id === optionId)
   if (!option) throw new Error('That option is no longer available.')
   if (plan.done.some((d) => d.optionId === optionId)) throw new Error('You already approved this.')
-  for (const step of option.steps) {
-    const level = permissionFor(step.action)
-    if (level === 'never') throw new Error(`The agent may never: ${step.action.toLowerCase()}.`)
-    if (level !== 'ask') throw new Error(`"${step.action}" does not need your approval.`)
-  }
+  for (const step of option.steps) assertLevel(step.action, 'ask')
 
   const next = structuredClone(c)
   const at = plan.clock

@@ -24,7 +24,7 @@ Designed and built by [Tyler Hagan](https://tylerhagan.co.uk) as a portfolio pie
 | Approval gate               | Built   |
 | Full review                 | Planned |
 | Placement and replanning    | Built   |
-| Agent permissions           | Planned |
+| Agent permissions           | Built   |
 | Pattern library (Storybook) | Planned |
 
 ## What is real and what is mocked
@@ -33,6 +33,7 @@ Designed and built by [Tyler Hagan](https://tylerhagan.co.uk) as a portfolio pie
 - Demo state (decisions, sent referrals) is kept in the browser's sessionStorage, so a refresh keeps it and a new tab starts clean. "Reset demo" in the header goes back to the example data.
 - Sending is mocked: "Send referral" records the chosen providers on the case in memory and nothing leaves the browser. Provider matches are fictional example data. Withdrawing a referral is described but not built yet.
 - Placement replanning is scripted. M. Wagner's options, the agent's trail and the providers it "re-checks" are example data in `src/data/placement.ts`; ranking and the replan itself are real functions in `src/lib/replan.ts`, checked against the agent's permissions. "Simulate: offer withdrawn" is a demo control, and providers confirm a place the moment you approve, so the overview and timeline update straight away.
+- The audit log is example data (`agentEvents` in `src/data/cases.ts`) plus entries the demo adds as you go: sending a referral, approving a placement option, the agent's replan after a withdrawal. Every entry names an action from `AGENT_PERMISSIONS`, so the log shows the permission it acted under. It lives in sessionStorage with the rest of the demo state.
 - The AI extraction is **not** live. Extracted fields come from scripted example data, served through a mock API with realistic latency so loading, polling and failure states are exercised honestly.
 
 ## Stack

@@ -11,9 +11,9 @@ import type { Case, PlacementOption, PlacementPlan, Step, TrailEntry } from '../
 import { nextActionRoute } from '../../lib/caseLinks'
 import { cn } from '../../lib/cn'
 import { daysUntil, formatDayMonth, weekdayLong } from '../../lib/dates'
-import { AGENT_PERMISSIONS, permissionFor, type AgentAction, type Permission } from '../../lib/permissions'
+import { permissionLabel, permissionTone } from '../../lib/permissions'
 import { placementOf } from '../../lib/placement'
-import { rankOptions } from '../../lib/replan'
+import { casePermissions, rankOptions } from '../../lib/replan'
 import { OptionCard } from './OptionCard'
 import { ReviewDialog } from './ReviewDialog'
 
@@ -312,25 +312,6 @@ const dotTone: Record<TrailEntry['tone'], string> = {
 }
 
 /** What the agent may do on this case: its own work, and what each option here would ask of you. */
-function casePermissions(plan: PlacementPlan): { level: Permission; actions: AgentAction[] }[] {
-  const asked = [...new Set(plan.options.flatMap((o) => o.steps.map((s) => s.action)))]
-  return [
-    { level: 'own', actions: ['Search providers within 30 km', 'Draft referrals and questions'] },
-    { level: 'ask', actions: asked.filter((a) => permissionFor(a) === 'ask') },
-    {
-      level: 'never',
-      actions: AGENT_PERMISSIONS.filter((p) => p.level === 'never' && p.action === 'Change a discharge date').map(
-        (p) => p.action,
-      ),
-    },
-  ]
-}
-
-const levelTag: Record<Permission, { tone: 'blue' | 'ink' | 'red'; label: string }> = {
-  own: { tone: 'blue', label: 'On its own' },
-  ask: { tone: 'ink', label: 'Asks you' },
-  never: { tone: 'red', label: 'Never' },
-}
 
 const listText = (actions: string[]) =>
   actions.map((a, i) => (i === 0 ? a : a.charAt(0).toLowerCase() + a.slice(1))).join(', ')
@@ -389,8 +370,8 @@ function AgentColumn({
             {casePermissions(plan).map((row) => (
               <div key={row.level} className="contents">
                 <dt>
-                  <Tag tone={levelTag[row.level].tone} className="whitespace-nowrap">
-                    {levelTag[row.level].label}
+                  <Tag tone={permissionTone[row.level]} className="whitespace-nowrap">
+                    {permissionLabel[row.level]}
                   </Tag>
                 </dt>
                 <dd className="text-[14px] leading-snug text-body">{listText(row.actions)}</dd>
