@@ -1,5 +1,6 @@
 import { agentEvents, cases as seed } from '../data/cases'
-import type { AgentEvent, Case, Decision } from '../data/types'
+import type { AgentEvent, Case, Decision, OverrideReason } from '../data/types'
+import { withOverrideReason } from '../lib/overrides'
 import { formatTime } from '../lib/dates'
 import { sendBlocker } from '../lib/decisions'
 import { approveConfident, failedPage, rereadPage, skipPage } from '../lib/pages'
@@ -115,6 +116,17 @@ export const api = {
     field.decision = decision
     save()
     return structuredClone(c)
+  },
+
+  /** Why the coordinator overrode the agent's suggestion: saved on the decision and written to the audit log. */
+  async setOverrideReason(caseId: string, fieldId: string, reason: OverrideReason): Promise<Case> {
+    await wait()
+    return replace(caseId, (c) => {
+      const result = withOverrideReason(c, fieldId, reason, formatTime(demoNow(state.cases)))
+      if (!result) throw new Error('Only a changed suggestion takes a reason.')
+      log([result.event])
+      return result.next
+    })
   },
 
   /**

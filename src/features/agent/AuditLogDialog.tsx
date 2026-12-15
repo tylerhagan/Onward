@@ -46,6 +46,9 @@ export function AuditLogDialog({ open, events, cases, onClose }: AuditLogDialogP
                 Everything the agent did today, newest first, and the permission it acted under. {events.length}{' '}
                 {events.length === 1 ? 'entry' : 'entries'}.
               </p>
+              <p className="text-[14px] text-muted">
+                Reasons are reviewed by the ward lead. They don’t retrain the agent on their own.
+              </p>
             </div>
             <Button type="button" onClick={onClose}>
               Close

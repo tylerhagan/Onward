@@ -3,7 +3,7 @@ import { useQueryClient, useSuspenseQuery } from '@tanstack/react-query'
 import { getRouteApi, Link, useNavigate } from '@tanstack/react-router'
 import { motion, useReducedMotion } from 'motion/react'
 import { useEffect, useEffectEvent, useRef, useState } from 'react'
-import { caseQuery, casesQuery, useDecideField } from '../../api/queries'
+import { caseQuery, casesQuery, useDecideField, useOverrideReason } from '../../api/queries'
 import { Button } from '../../components/ui/Button'
 import { Tile } from '../../components/ui/Tile'
 import { NOW } from '../../data/cases'
@@ -136,6 +136,7 @@ interface FocusCaseProps {
 function FocusCase({ c, next, stackDepth, announce, onMoveCase, onApprove }: FocusCaseProps) {
   const reduceMotion = useReducedMotion()
   const decide = useDecideField(c.id)
+  const overrideReason = useOverrideReason(c.id)
   const fields = reviewFields(c)
   const actions = caseActions(c)
   const counts = fieldCounts(c)
@@ -335,6 +336,7 @@ function FocusCase({ c, next, stackDepth, announce, onMoveCase, onApprove }: Foc
                     focusField(f.id)
                   }}
                   onPreviewSource={setPreview}
+                  onReason={(reason) => overrideReason.mutate({ fieldId: f.id, reason })}
                 />
               ))}
             </div>

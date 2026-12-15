@@ -14,6 +14,13 @@ async function decideMusterInFocusMode(page: Page) {
   await page.getByLabel('Add equipment needs').fill('Wheelchair, longer distances')
   await page.keyboard.press('Enter')
   await expect(status).toContainText('All decided')
+  // Optional: say why mobility went against the suggestion. One tap, nothing waits on it.
+  await page
+    .getByRole('group', { name: 'Why the change? Optional' })
+    .getByRole('button', { name: 'Ward told me' })
+    .click()
+  await expect(page.getByRole('button', { name: 'Ward told me' })).toHaveAttribute('aria-pressed', 'true')
+  await page.evaluate(() => (document.activeElement as HTMLElement | null)?.blur())
 }
 
 test('final review: reach it from focus mode, untick a provider and send', async ({ page }) => {
@@ -30,7 +37,7 @@ test('final review: reach it from focus mode, untick a provider and send', async
   const rows = page.getByRole('row')
   await expect(rows.filter({ hasText: 'Discharge date' })).toContainText('22.12.Accepted')
   await expect(rows.filter({ hasText: 'Discharge date' })).toContainText('Note, page 3')
-  await expect(rows.filter({ hasText: 'Mobility' })).toContainText('With assistanceChanged')
+  await expect(rows.filter({ hasText: 'Mobility' })).toContainText('With assistanceChanged · Ward told me')
   await expect(rows.filter({ hasText: 'Equipment needs' })).toContainText('Wheelchair, longer distancesAdded')
 
   // Fits the board's frame, and axe is clean.

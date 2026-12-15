@@ -116,7 +116,10 @@ function DecisionsTile({ c }: { c: Case }) {
                   >
                     {displayValue(r.chosen)}
                   </span>
-                  <span className="text-[15px] text-muted">{r.outcome}</span>
+                  <span className="text-[15px] text-muted">
+                    {r.outcome}
+                    {r.reason && ` · ${r.reason}`}
+                  </span>
                 </span>
               </td>
               <td className="py-4 text-right text-[15px] whitespace-nowrap text-body short:py-3">{r.basedOn}</td>

@@ -1,4 +1,4 @@
-import type { Case, ExtractedField, ISODate, ProviderMatch, SourceRef, Step } from '../../data/types'
+import type { Case, ExtractedField, ISODate, OverrideReason, ProviderMatch, SourceRef, Step } from '../../data/types'
 import { daysUntil, parseFullDate, parseISODate } from '../../lib/dates'
 import { decisionsRemaining, reviewFields } from '../../lib/decisions'
 
@@ -49,6 +49,8 @@ export interface DecisionRow {
   chosen: string
   outcome: Outcome
   basedOn: string
+  /** Why the coordinator overrode the suggestion, when they said. */
+  reason?: OverrideReason
 }
 
 const sourceText = (s: SourceRef | undefined) => (s ? `${s.label ?? 'Letter'}, page ${s.page}` : 'By you')
@@ -71,9 +73,18 @@ export function decisionRows(c: Case): DecisionRow[] {
       case 'accepted':
         return [{ field, suggested, chosen: d.value, outcome: 'Accepted', basedOn: sourceText(optionSource(d.value)) }]
       case 'chose':
-        return [{ field, suggested, chosen: d.value, outcome: 'Changed', basedOn: sourceText(optionSource(d.value)) }]
+        return [
+          {
+            field,
+            suggested,
+            chosen: d.value,
+            outcome: 'Changed',
+            basedOn: sourceText(optionSource(d.value)),
+            reason: d.reason,
+          },
+        ]
       case 'edited':
-        return [{ field, suggested, chosen: d.value, outcome: 'Changed', basedOn: 'By you' }]
+        return [{ field, suggested, chosen: d.value, outcome: 'Changed', basedOn: 'By you', reason: d.reason }]
       case 'added':
         return [{ field, suggested, chosen: d.value, outcome: 'Added', basedOn: 'By you' }]
       case 'noneNeeded':

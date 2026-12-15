@@ -1,7 +1,8 @@
 import { useId, useState, type Ref } from 'react'
 import { Button } from '../../components/ui/Button'
 import { Tag } from '../../components/ui/Tag'
-import type { Decision, ExtractedField, SourceRef } from '../../data/types'
+import type { Decision, ExtractedField, OverrideReason, SourceRef } from '../../data/types'
+import { isOverride, OVERRIDE_REASONS } from '../../lib/overrides'
 import { cn } from '../../lib/cn'
 import { fieldStateMeta, type Tone } from '../../lib/status'
 import { displayValue } from '../../lib/dates'
@@ -29,6 +30,8 @@ interface FieldCardProps {
   onSubmitInput: (decision: Decision) => void
   onCancelInput: () => void
   onPreviewSource: (source: SourceRef | null) => void
+  /** Saves why the coordinator overrode the suggestion. Optional for them, and never blocks progress. */
+  onReason?: (reason: OverrideReason) => void
   /**
    * Both modes mark the active field with the same grey fill. Focus mode shows
    * each option's key; the full review leaves keys out and dashes missing fields.
@@ -48,6 +51,7 @@ export function FieldCard({
   onSubmitInput,
   onCancelInput,
   onPreviewSource,
+  onReason,
   look = 'focus',
 }: FieldCardProps) {
   const review = look === 'review'
@@ -136,6 +140,8 @@ export function FieldCard({
         })}
       </div>
 
+      {onReason && !inputOpen && isOverride(field) && <ReasonRow chosen={reasonOf(field)} onReason={onReason} />}
+
       {inputOpen && (
         <ValueForm
           key={inputOpen.key}
@@ -148,6 +154,41 @@ export function FieldCard({
         />
       )}
     </article>
+  )
+}
+
+const reasonOf = (f: ExtractedField) =>
+  f.decision?.kind === 'chose' || f.decision?.kind === 'edited' ? f.decision.reason : undefined
+
+/** One optional tap: why you went against the suggestion. Ink, not blue: this is the coordinator speaking. */
+function ReasonRow({
+  chosen,
+  onReason,
+}: {
+  chosen: OverrideReason | undefined
+  onReason: (r: OverrideReason) => void
+}) {
+  const labelId = useId()
+  return (
+    <div role="group" aria-labelledby={labelId} className="flex flex-wrap items-center gap-1.5 pt-1">
+      <span id={labelId} className="pr-1 text-[13.5px] text-muted">
+        Why the change? Optional
+      </span>
+      {OVERRIDE_REASONS.map((r) => (
+        <button
+          key={r}
+          type="button"
+          aria-pressed={chosen === r}
+          onClick={() => onReason(r)}
+          className={cn(
+            'rounded-tag border px-2.5 py-1 text-[13.5px] font-medium transition-colors',
+            chosen === r ? 'border-ink bg-ink text-white' : 'border-line-strong bg-surface text-ink hover:border-ink',
+          )}
+        >
+          {r}
+        </button>
+      ))}
+    </div>
   )
 }
 

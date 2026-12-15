@@ -1,5 +1,5 @@
 import { queryOptions, useMutation, useQueryClient } from '@tanstack/react-query'
-import type { Case, Decision } from '../data/types'
+import type { Case, Decision, OverrideReason } from '../data/types'
 import { api } from './client'
 
 export const casesQuery = () => queryOptions({ queryKey: ['cases'], queryFn: api.listCases })
@@ -42,6 +42,11 @@ export const useSimulateOfferWithdrawn = (caseId: string) =>
   useCaseMutation(caseId, () => api.simulateOfferWithdrawn(caseId))
 
 export const useRetryPage = (caseId: string) => useCaseMutation(caseId, () => api.retryPage(caseId))
+
+export const useOverrideReason = (caseId: string) =>
+  useCaseMutation(caseId, ({ fieldId, reason }: { fieldId: string; reason: OverrideReason }) =>
+    api.setOverrideReason(caseId, fieldId, reason),
+  )
 
 export const useSkipPage = (caseId: string) => useCaseMutation(caseId, () => api.skipPage(caseId))
 

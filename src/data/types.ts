@@ -49,10 +49,13 @@ export interface FieldOption {
  * "deferred" is a real decision, not a skip: missing information doesn't mean
  * nothing is needed, so it carries a reminder and still blocks sending.
  */
+/** Why the coordinator went against the agent's suggestion. Optional, one tap, never blocks. */
+export type OverrideReason = 'Newer info by phone' | 'Ward told me' | 'Suggestion misread the letter' | 'Other'
+
 export type Decision =
   | { kind: 'accepted'; value: string } // took the agent's suggestion
-  | { kind: 'chose'; value: string } // picked another candidate
-  | { kind: 'edited'; value: string }
+  | { kind: 'chose'; value: string; reason?: OverrideReason } // picked another candidate
+  | { kind: 'edited'; value: string; reason?: OverrideReason }
   | { kind: 'added'; value: string } // filled a missing field
   | { kind: 'noneNeeded' }
   | { kind: 'deferred'; remindAt: string; note: string }

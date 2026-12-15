@@ -2,7 +2,14 @@ import { DesignNote } from '../../components/ui/DesignNote'
 import { useSuspenseQuery } from '@tanstack/react-query'
 import { getRouteApi, Link } from '@tanstack/react-router'
 import { useEffect, useId, useRef, useState, type ReactNode } from 'react'
-import { caseQuery, useApproveConfident, useDecideField, useRetryPage, useSkipPage } from '../../api/queries'
+import {
+  caseQuery,
+  useApproveConfident,
+  useDecideField,
+  useOverrideReason,
+  useRetryPage,
+  useSkipPage,
+} from '../../api/queries'
 import { CaseBar } from '../../components/layout/CaseBar'
 import { Button } from '../../components/ui/Button'
 import { Tag } from '../../components/ui/Tag'
@@ -46,6 +53,7 @@ function Review({ c }: { c: Case }) {
   const showProblem = failed !== undefined && view === 'problem'
 
   const decide = useDecideField(c.id)
+  const overrideReason = useOverrideReason(c.id)
   const actions = caseActions(c)
   const passages = passagesOf(c)
   const [announcement, setAnnouncement] = useState('')
@@ -131,6 +139,7 @@ function Review({ c }: { c: Case }) {
         setPreview(s)
         if (s) setManualPage(null)
       }}
+      onReason={(reason) => overrideReason.mutate({ fieldId: f.id, reason })}
     />
   )
 
