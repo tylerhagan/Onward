@@ -12,11 +12,50 @@ const LATENCY_MS = import.meta.env.MODE === 'test' ? 0 : 350
 
 const wait = (ms = LATENCY_MS) => new Promise((r) => setTimeout(r, ms))
 
-// Deep copy so mutations in the prototype never touch the seed data.
-let store: Case[] = structuredClone(seed)
+/**
+ * Demo state lives in sessionStorage, so a refresh keeps the coordinator's
+ * decisions but a new tab starts clean. The key carries a hash of the seed
+ * data, so changing the example data never loads a stale shape.
+ */
+const hash = (s: string) => {
+  let h = 5381
+  for (let i = 0; i < s.length; i++) h = ((h << 5) + h + s.charCodeAt(i)) | 0
+  return (h >>> 0).toString(36)
+}
+export const STORAGE_KEY = `onward-demo:${hash(JSON.stringify(seed))}`
 
+const session = () => (typeof sessionStorage === 'undefined' ? null : sessionStorage)
+
+function load(): Case[] {
+  try {
+    const raw = session()?.getItem(STORAGE_KEY)
+    const parsed: unknown = raw ? JSON.parse(raw) : null
+    if (Array.isArray(parsed) && parsed.every((c) => typeof c === 'object' && c && 'id' in c)) return parsed as Case[]
+  } catch {
+    // Unreadable or blocked storage: start from the seed.
+  }
+  // Deep copy so mutations in the prototype never touch the seed data.
+  return structuredClone(seed)
+}
+
+function save() {
+  try {
+    session()?.setItem(STORAGE_KEY, JSON.stringify(store))
+  } catch {
+    // Storage full or blocked: the demo still works, it just won't survive a refresh.
+  }
+}
+
+let store: Case[] = load()
+
+/** Back to the example data, for the "Reset demo" link and for tests. */
 export const resetStore = () => {
   store = structuredClone(seed)
+  try {
+    session()?.removeItem(STORAGE_KEY)
+  } catch {
+    // Nothing stored.
+  }
 }
 
 export class NotFoundError extends Error {}
@@ -46,6 +85,7 @@ export const api = {
     const field = c?.fields.find((f) => f.id === fieldId)
     if (!c || !field) throw new NotFoundError(`Field ${fieldId} not found`)
     field.decision = decision
+    save()
     return structuredClone(c)
   },
 
@@ -69,6 +109,7 @@ export const api = {
     c.summary = sentTo
     c.providers = { contacted: n, replied: 0, matches, offers: c.providers?.offers ?? [] }
     c.steps = c.steps.map((s) => ({ ...s, state: 'done', detail: s.id === 'send' ? sentTo : s.detail }))
+    save()
     return structuredClone(c)
   },
 }

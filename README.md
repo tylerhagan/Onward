@@ -30,6 +30,7 @@ Designed and built by [Tyler Hagan](https://tylerhagan.co.uk) as a portfolio pie
 ## What is real and what is mocked
 
 - The UI, routing, state, keyboard handling and rules (approval gate, at-risk logic) are real.
+- Demo state (decisions, sent referrals) is kept in the browser's sessionStorage, so a refresh keeps it and a new tab starts clean. "Reset demo" in the header goes back to the example data.
 - Sending is mocked: "Send referral" records the chosen providers on the case in memory and nothing leaves the browser. Provider matches are fictional example data. Withdrawing a referral is described but not built yet.
 - The AI extraction is **not** live. Extracted fields come from scripted example data, served through a mock API with realistic latency so loading, polling and failure states are exercised honestly.
 

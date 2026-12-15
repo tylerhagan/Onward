@@ -1,4 +1,6 @@
-import { Link } from '@tanstack/react-router'
+import { useQueryClient } from '@tanstack/react-query'
+import { Link, useNavigate } from '@tanstack/react-router'
+import { resetStore } from '../../api/client'
 import { Logo } from '../ui/Logo'
 
 const nav = [
@@ -9,6 +11,16 @@ const nav = [
 ] as const
 
 export function AppHeader() {
+  const qc = useQueryClient()
+  const navigate = useNavigate()
+
+  /** Back to the example data: clears the saved demo state and every cached query. */
+  const resetDemo = async () => {
+    resetStore()
+    await navigate({ to: '/' })
+    await qc.resetQueries()
+  }
+
   return (
     <header className="flex h-[58px] shrink-0 items-center justify-between rounded-[18px] bg-surface pr-2.5 pl-5">
       <div className="flex items-center gap-3.5">
@@ -31,6 +43,14 @@ export function AppHeader() {
         ))}
       </nav>
       <div className="flex items-center gap-3">
+        <button
+          type="button"
+          onClick={() => void resetDemo()}
+          className="rounded-md px-1.5 py-1 text-[13px] text-muted underline-offset-2 hover:text-ink hover:underline"
+        >
+          Reset demo
+        </button>
+        <span aria-hidden className="h-4 border-l border-line" />
         <span className="tabular text-sm text-muted">Tue 15 Dec · 14:06</span>
         <span
           aria-label="Signed in as S. Keller"
