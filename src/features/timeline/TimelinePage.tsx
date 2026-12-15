@@ -1,3 +1,4 @@
+import { usePageTitle } from '../../lib/usePageTitle'
 import { useSuspenseQuery } from '@tanstack/react-query'
 import { Link } from '@tanstack/react-router'
 import { casesQuery } from '../../api/queries'
@@ -74,6 +75,7 @@ function describe(c: Case, g: RowGeometry) {
 
 export function TimelinePage() {
   const { data: cases } = useSuspenseQuery(casesQuery())
+  usePageTitle('Who leaves when')
   const range = timelineRange(cases, NOW)
   const first = range.days[0]
   const last = range.days.at(-1)

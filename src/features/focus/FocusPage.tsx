@@ -22,6 +22,7 @@ import { FieldCard } from './FieldCard'
 import { caseActions, currentSource, isReviewable, needsYouQueue, nextToReview, type FieldAction } from './fieldActions'
 import { FocusQueue } from './FocusQueue'
 import { SourcePanel } from './SourcePanel'
+import { usePageTitle } from '../../lib/usePageTitle'
 
 const route = getRouteApi('/cases/$caseId/')
 
@@ -37,6 +38,7 @@ export function FocusPage() {
   const navigate = useNavigate()
   const qc = useQueryClient()
   const { data: current } = useSuspenseQuery(caseQuery(caseId))
+  usePageTitle('Focus mode', current.patient.name)
   const { data: list } = useSuspenseQuery(casesQuery())
   const [announcement, setAnnouncement] = useState('')
 

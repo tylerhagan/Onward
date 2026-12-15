@@ -6,6 +6,7 @@ import { Tile } from '../../components/ui/Tile'
 import { cn } from '../../lib/cn'
 import { actionsAt, PERMISSION_LEVELS, type Permission } from '../../lib/permissions'
 import { AuditLogDialog } from './AuditLogDialog'
+import { usePageTitle } from '../../lib/usePageTitle'
 
 /** The square marker before each column title: the same tone the level carries everywhere else. */
 const marker: Record<Permission, string> = { own: 'bg-blue', ask: 'bg-ink', never: 'bg-red' }
@@ -16,6 +17,7 @@ const lowerFirst = (s: string) => s.charAt(0).toLowerCase() + s.slice(1)
 export function AgentPermissionsPage() {
   const { data: events } = useSuspenseQuery(eventsQuery())
   const { data: cases } = useSuspenseQuery(casesQuery())
+  usePageTitle('What the agent may do')
   const [logOpen, setLogOpen] = useState(false)
   const latest = events[0]
 

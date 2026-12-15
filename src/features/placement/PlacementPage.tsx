@@ -16,6 +16,7 @@ import { placementOf } from '../../lib/placement'
 import { casePermissions, rankOptions } from '../../lib/replan'
 import { OptionCard } from './OptionCard'
 import { ReviewDialog } from './ReviewDialog'
+import { usePageTitle } from '../../lib/usePageTitle'
 
 const route = getRouteApi('/cases/$caseId/placement')
 
@@ -45,6 +46,7 @@ export function PlacementPage() {
   const { caseId } = route.useParams()
   const { data: c } = useSuspenseQuery(caseQuery(caseId))
   const plan = c.placement
+  usePageTitle('Placement', c.patient.name)
 
   if (!plan)
     return (

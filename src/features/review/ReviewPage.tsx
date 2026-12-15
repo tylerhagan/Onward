@@ -21,12 +21,14 @@ import {
 import { FieldCard } from '../focus/FieldCard'
 import { caseActions, currentSource, type FieldAction } from '../focus/fieldActions'
 import { LetterPanel } from './LetterPanel'
+import { usePageTitle } from '../../lib/usePageTitle'
 
 const route = getRouteApi('/cases/$caseId/review')
 
 export function ReviewPage() {
   const { caseId } = route.useParams()
   const { data: c } = useSuspenseQuery(caseQuery(caseId))
+  usePageTitle('Full review', c.patient.name)
   return <Review key={c.id} c={c} />
 }
 

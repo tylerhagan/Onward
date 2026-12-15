@@ -1,22 +1,31 @@
 import type { QueryClient } from '@tanstack/react-query'
-import { createRootRouteWithContext, createRoute, createRouter, Link, redirect } from '@tanstack/react-router'
+import {
+  createRootRouteWithContext,
+  createRoute,
+  createRouter,
+  lazyRouteComponent,
+  notFound,
+  redirect,
+} from '@tanstack/react-router'
+import { NotFoundError } from './api/client'
 import { casesQuery, caseQuery, eventsQuery } from './api/queries'
 import { AppShell } from './components/layout/AppShell'
-import { AgentPermissionsPage } from './features/agent/AgentPermissionsPage'
-import { ApprovePage } from './features/approve/ApprovePage'
-import { FocusPage } from './features/focus/FocusPage'
-import { OverviewPage } from './features/overview/OverviewPage'
-import { PlacementPage } from './features/placement/PlacementPage'
-import { ReviewPage } from './features/review/ReviewPage'
-import { TimelinePage } from './features/timeline/TimelinePage'
+import { NotFoundPage } from './features/notFound/NotFoundPage'
+
+// Each screen is its own chunk, loaded when its route is first visited or hovered.
+const page = {
+  overview: lazyRouteComponent(() => import('./features/overview/OverviewPage'), 'OverviewPage'),
+  timeline: lazyRouteComponent(() => import('./features/timeline/TimelinePage'), 'TimelinePage'),
+  agent: lazyRouteComponent(() => import('./features/agent/AgentPermissionsPage'), 'AgentPermissionsPage'),
+  focus: lazyRouteComponent(() => import('./features/focus/FocusPage'), 'FocusPage'),
+  review: lazyRouteComponent(() => import('./features/review/ReviewPage'), 'ReviewPage'),
+  approve: lazyRouteComponent(() => import('./features/approve/ApprovePage'), 'ApprovePage'),
+  placement: lazyRouteComponent(() => import('./features/placement/PlacementPage'), 'PlacementPage'),
+}
 
 const rootRoute = createRootRouteWithContext<{ queryClient: QueryClient }>()({
   component: AppShell,
-  notFoundComponent: () => (
-    <p className="p-10 text-lg">
-      Page not found. <Link to="/">Back to the overview</Link>
-    </p>
-  ),
+  notFoundComponent: NotFoundPage,
 })
 
 const overviewRoute = createRoute({
@@ -24,17 +33,17 @@ const overviewRoute = createRoute({
   path: '/',
   loader: ({ context: { queryClient } }) =>
     Promise.all([queryClient.ensureQueryData(casesQuery()), queryClient.ensureQueryData(eventsQuery())]),
-  component: OverviewPage,
+  component: page.overview,
 })
 
 const timelineRoute = createRoute({
   getParentRoute: () => rootRoute,
   path: '/timeline',
   loader: ({ context: { queryClient } }) => queryClient.ensureQueryData(casesQuery()),
-  component: TimelinePage,
+  component: page.timeline,
 })
 
-const agentRoute = createRoute({ getParentRoute: () => rootRoute, path: '/agent', component: AgentPermissionsPage })
+const agentRoute = createRoute({ getParentRoute: () => rootRoute, path: '/agent', component: page.agent })
 
 /** /cases goes straight into focus mode on the most urgent case. */
 const casesIndexRoute = createRoute({
@@ -48,19 +57,27 @@ const casesIndexRoute = createRoute({
 const caseRoute = createRoute({
   getParentRoute: () => rootRoute,
   path: '/cases/$caseId',
-  loader: ({ context: { queryClient }, params }) => queryClient.ensureQueryData(caseQuery(params.caseId)),
+  loader: async ({ context: { queryClient }, params }) => {
+    try {
+      return await queryClient.ensureQueryData(caseQuery(params.caseId))
+    } catch (error) {
+      // A case that doesn't exist is a missing page, not a crash.
+      if (error instanceof NotFoundError) throw notFound()
+      throw error
+    }
+  },
 })
 
 const focusRoute = createRoute({
   getParentRoute: () => caseRoute,
   path: '/',
   loader: ({ context: { queryClient } }) => queryClient.ensureQueryData(casesQuery()),
-  component: FocusPage,
+  component: page.focus,
 })
-const reviewRoute = createRoute({ getParentRoute: () => caseRoute, path: '/review', component: ReviewPage })
-const approveRoute = createRoute({ getParentRoute: () => caseRoute, path: '/approve', component: ApprovePage })
+const reviewRoute = createRoute({ getParentRoute: () => caseRoute, path: '/review', component: page.review })
+const approveRoute = createRoute({ getParentRoute: () => caseRoute, path: '/approve', component: page.approve })
 /** Placement problems (gaps, withdrawn offers) and the agent's replanning. */
-const placementRoute = createRoute({ getParentRoute: () => caseRoute, path: '/placement', component: PlacementPage })
+const placementRoute = createRoute({ getParentRoute: () => caseRoute, path: '/placement', component: page.placement })
 
 const routeTree = rootRoute.addChildren([
   overviewRoute,

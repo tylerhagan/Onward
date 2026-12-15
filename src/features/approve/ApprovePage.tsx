@@ -1,3 +1,4 @@
+import { usePageTitle } from '../../lib/usePageTitle'
 import { useSuspenseQuery } from '@tanstack/react-query'
 import { getRouteApi, Link } from '@tanstack/react-router'
 import { useEffect, useId, useRef, useState, type ReactNode } from 'react'
@@ -34,6 +35,7 @@ const alreadySent = (c: Case) => c.status === 'sent' || c.status === 'placed' ||
 export function ApprovePage() {
   const { caseId } = route.useParams()
   const { data: c } = useSuspenseQuery(caseQuery(caseId))
+  usePageTitle('Final review', c.patient.name)
 
   return (
     <div className="flex min-h-0 flex-1 flex-col gap-3.5">

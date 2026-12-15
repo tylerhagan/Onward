@@ -10,6 +10,7 @@ import { currentStepLabel, nextActionRoute } from '../../lib/caseLinks'
 import { daysUntil, formatDayMonth, parseISODate, weekdayShort } from '../../lib/dates'
 import { placementOf } from '../../lib/placement'
 import { byUrgency, caseStatusMeta } from '../../lib/status'
+import { usePageTitle } from '../../lib/usePageTitle'
 
 const placementTag = (c: Case) => {
   const p = placementOf(c)
@@ -49,6 +50,7 @@ const weekdayLong = (iso: string) =>
 export function OverviewPage() {
   const { data: cases } = useSuspenseQuery(casesQuery())
   const { data: events } = useSuspenseQuery(eventsQuery())
+  usePageTitle('Overview')
 
   const queue = [...cases].sort(byUrgency)
   const needsYou = queue.filter((c) => caseStatusMeta[c.status].needsYou)
