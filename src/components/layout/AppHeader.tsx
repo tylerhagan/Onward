@@ -1,7 +1,11 @@
-import { useQueryClient } from '@tanstack/react-query'
+import { useQuery, useQueryClient } from '@tanstack/react-query'
 import { Link, useNavigate } from '@tanstack/react-router'
 import { resetStore } from '../../api/client'
+import { casesQuery } from '../../api/queries'
+import { formatClock } from '../../lib/dates'
+import { demoNow } from '../../lib/demoClock'
 import { Logo } from '../ui/Logo'
+import { Tooltip } from '../ui/Tooltip'
 
 const nav = [
   { to: '/', label: 'Overview' },
@@ -10,9 +14,12 @@ const nav = [
   { to: '/agent', label: 'Agent' },
 ] as const
 
+const divider = <span aria-hidden className="h-4 border-l border-line" />
+
 export function AppHeader() {
   const qc = useQueryClient()
   const navigate = useNavigate()
+  const { data: cases } = useQuery(casesQuery())
 
   /** Back to the example data: clears the saved demo state and every cached query. */
   const resetDemo = async () => {
@@ -23,11 +30,20 @@ export function AppHeader() {
 
   return (
     <header className="flex h-[58px] shrink-0 items-center justify-between rounded-[18px] bg-surface pr-2.5 pl-5">
-      <div className="flex items-center gap-3.5">
+      <div className="flex items-center gap-3">
         <Link to="/" aria-label="Onward, overview" className="flex text-[#191919]">
           <Logo height={24} />
         </Link>
-        <span className="border-l border-line pl-3.5 text-sm text-muted">Ward 4B</span>
+        <Tooltip content="Concept by Tyler Hagan · fictional data · Reset demo, top right, starts over">
+          <button
+            type="button"
+            className="rounded-tag bg-grey-tint px-2 py-0.5 text-[12.5px] font-semibold text-ink-2 hover:bg-line"
+          >
+            Concept
+          </button>
+        </Tooltip>
+        {divider}
+        <span className="text-sm text-muted">Ward 4B</span>
       </div>
       <nav aria-label="Main" className="flex gap-0.5">
         {nav.map((item) => (
@@ -43,26 +59,15 @@ export function AppHeader() {
         ))}
       </nav>
       <div className="flex items-center gap-3">
-        {/* On every page: this is a concept with fictional data, and the demo can be reset. */}
-        <p className="flex items-center gap-1 text-[13px] whitespace-nowrap text-muted">
-          Concept by{' '}
-          <a
-            href="https://tylerhagan.co.uk"
-            className="rounded-md text-muted underline decoration-line-strong underline-offset-2 hover:text-ink hover:decoration-ink"
-          >
-            Tyler Hagan
-          </a>{' '}
-          · fictional data ·
-          <button
-            type="button"
-            onClick={() => void resetDemo()}
-            className="rounded-md px-1 py-1 text-muted underline-offset-2 hover:text-ink hover:underline"
-          >
-            Reset demo
-          </button>
-        </p>
-        <span aria-hidden className="h-4 border-l border-line" />
-        <span className="tabular text-sm text-muted">Tue 15 Dec · 14:06</span>
+        <button
+          type="button"
+          onClick={() => void resetDemo()}
+          className="rounded-md px-1.5 py-1 text-sm text-muted underline-offset-2 hover:text-ink hover:underline"
+        >
+          Reset demo
+        </button>
+        {divider}
+        <span className="tabular text-sm text-muted">{formatClock(demoNow(cases))}</span>
         <span
           aria-label="Signed in as S. Keller"
           className="grid size-[38px] place-items-center rounded-full bg-ink text-xs font-bold text-white"

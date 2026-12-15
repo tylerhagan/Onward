@@ -182,6 +182,7 @@ export function withdrawOffer(c: Case): Case {
   next.placement = {
     ...plan,
     state: 'withdrawn',
+    withdrawnAt: w.at,
     clock: w.notes.at(-1)?.at ?? w.recheckedAt,
     options: replanned(plan, w),
     trail: [...plan.trail, ...trail],

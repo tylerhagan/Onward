@@ -203,6 +203,8 @@ export interface PlacementPlan {
   foundAt: string
   /** The demo clock for this plan, HH:MM. */
   clock: string
+  /** When the offer was withdrawn, HH:MM, once it has been. The header clock moves to it. */
+  withdrawnAt?: string
   options: PlacementOption[]
   trail: TrailEntry[]
   /** What changed when the agent replanned. Empty until then. */

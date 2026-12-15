@@ -37,6 +37,7 @@ test('placement: the agent ranks four ways to close the gap and marks one Sugges
 
 test('placement: offer withdrawn, the agent cancels its own drafts and re-ranks', async ({ page }) => {
   await page.goto('/cases/wagner/placement')
+  await expect(page.getByText('Tue 15 Dec · 14:06')).toBeVisible()
   const demo = page.getByRole('region', { name: 'Demo controls' })
   await expect(demo).toContainText('Demo, not part of the product')
   await demo.getByRole('button', { name: 'Simulate: offer withdrawn' }).click()
@@ -48,6 +49,7 @@ test('placement: offer withdrawn, the agent cancels its own drafts and re-ranks'
     ),
   ).toBeVisible()
   await expect(page.getByText('Re-checked 12 providers within 30 km and ranked the 2 that fit.')).toBeVisible()
+  await expect(page.getByText('Tue 15 Dec · 15:20')).toBeVisible() // the header clock moves with the story
   await expect(page.getByRole('row', { name: /Drafts/ })).toContainText('No longer needed. Nobody was contacted.')
   await expect(optionTitles(page)).toHaveText([
     /Option 1: Cardio-Reha Süd\s*Suggested/,
