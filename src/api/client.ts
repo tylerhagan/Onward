@@ -49,15 +49,26 @@ export const api = {
     return structuredClone(c)
   },
 
-  /** Approve and send. Only allowed once nothing needs a person. */
-  async approveCase(caseId: string): Promise<Case> {
+  /**
+   * Approve and send to the providers the coordinator ticked. Only allowed once
+   * nothing needs a person, and only to providers the agent matched.
+   */
+  async approveCase(caseId: string, recipientIds: string[]): Promise<Case> {
     await wait()
     const c = store.find((x) => x.id === caseId)
     if (!c) throw new NotFoundError(`Case ${caseId} not found`)
     const blocker = sendBlocker(c)
     if (blocker) throw new Error(blocker)
+    const matches = c.providers?.matches ?? []
+    const recipients = matches.filter((p) => recipientIds.includes(p.id))
+    if (recipients.length === 0) throw new Error('Choose at least one provider to send to.')
+    if (recipients.length !== new Set(recipientIds).size) throw new Error('Only matched providers can receive it.')
+    const n = recipients.length
+    const sentTo = `Sent to ${n} ${n === 1 ? 'provider' : 'providers'}`
     c.status = 'sent'
-    c.steps = c.steps.map((s) => ({ ...s, state: 'done' }))
+    c.summary = sentTo
+    c.providers = { contacted: n, replied: 0, matches, offers: c.providers?.offers ?? [] }
+    c.steps = c.steps.map((s) => ({ ...s, state: 'done', detail: s.id === 'send' ? sentTo : s.detail }))
     return structuredClone(c)
   },
 }

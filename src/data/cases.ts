@@ -31,6 +31,15 @@ const confident = (id: string, label: string, value: string, page: number, quote
   sources: [{ page, quote }],
 })
 
+const plannedDischarge = { page: 1, quote: 'Entlassung geplant am 19.12.2026', label: 'Discharge plan' }
+const laterDischarge = {
+  page: 3,
+  quote: 'Nach Rücksprache mit der Tochter: Entlassung am 22.12.2026',
+  label: 'Note',
+}
+const wardMobility = { page: 1, quote: 'Mobilisation am Rollator mit Unterstützung', label: 'Ward note' }
+const physioMobility = { page: 2, quote: 'Kurze Strecken selbstständig am Rollator', label: 'Physio note' }
+
 const musterFields: ExtractedField[] = [
   {
     id: 'discharge-date',
@@ -41,17 +50,10 @@ const musterFields: ExtractedField[] = [
       optionId: '2026-12-22',
       reason: "A later note on page 3 records a new plan agreed with the patient's daughter.",
     },
-    sources: [
-      { page: 1, quote: 'Entlassung geplant am 19.12.2026' },
-      { page: 3, quote: 'Nach Rücksprache mit der Tochter: Entlassung am 22.12.2026' },
-    ],
+    sources: [plannedDischarge, laterDischarge],
     options: [
-      { id: '2026-12-19', label: '19.12.2026', source: { page: 1, quote: 'Entlassung geplant am 19.12.2026' } },
-      {
-        id: '2026-12-22',
-        label: '22.12.2026',
-        source: { page: 3, quote: 'Nach Rücksprache mit der Tochter: Entlassung am 22.12.2026' },
-      },
+      { id: '2026-12-19', label: '19.12.2026', source: plannedDischarge },
+      { id: '2026-12-22', label: '22.12.2026', source: laterDischarge },
     ],
   },
   {
@@ -64,20 +66,17 @@ const musterFields: ExtractedField[] = [
       optionId: 'independent-short',
       reason: 'The physio note on page 2 is two days newer than the ward note on page 1.',
     },
-    sources: [
-      { page: 1, quote: 'Mobilisation am Rollator mit Unterstützung' },
-      { page: 2, quote: 'Kurze Strecken selbstständig am Rollator' },
-    ],
+    sources: [wardMobility, physioMobility],
     options: [
       {
         id: 'assisted',
         label: 'With assistance',
-        source: { page: 1, quote: 'Mobilisation am Rollator mit Unterstützung' },
+        source: wardMobility,
       },
       {
         id: 'independent-short',
         label: 'Independent, short distances',
-        source: { page: 2, quote: 'Kurze Strecken selbstständig am Rollator' },
+        source: physioMobility,
       },
     ],
   },
@@ -150,7 +149,41 @@ export const cases: Case[] = [
     steps: steps('done', '4 of 4 pages', 'done', '14 fields', 'current', '3 decisions'),
     fields: musterFields,
     document: { name: 'Entlassbrief.pdf', pages: 4, unreadablePages: [] },
-    providers: { contacted: 0, replied: 0, matching: 14, offers: [] },
+    providers: {
+      contacted: 0,
+      replied: 0,
+      matches: [
+        {
+          id: 'rehaklinik-am-see',
+          name: 'Rehaklinik am See',
+          distanceKm: 12,
+          availableFrom: '2026-12-22',
+          why: ['Geriatric rehab', 'wheelchair access'],
+        },
+        {
+          id: 'geriatriezentrum-nord',
+          name: 'Geriatriezentrum Nord',
+          distanceKm: 18,
+          availableFrom: '2026-12-21',
+          why: ['Geriatric rehab', 'takes Pflegegrad 3'],
+        },
+        {
+          id: 'reha-lindenhof',
+          name: 'Reha Lindenhof',
+          distanceKm: 26,
+          availableFrom: '2026-12-22',
+          why: ['Geriatric rehab'],
+        },
+        {
+          id: 'klinik-waldblick',
+          name: 'Klinik Waldblick',
+          distanceKm: 24,
+          availableFrom: '2026-12-23',
+          why: ['Geriatric rehab'],
+        },
+      ],
+      offers: [],
+    },
   },
   {
     id: 'schmidt',
@@ -164,7 +197,34 @@ export const cases: Case[] = [
     steps: steps('blocked', '3 of 4 pages', 'done', '10 found · 4 paused', 'upcoming', 'Waiting'),
     fields: schmidtFields,
     document: { name: 'Entlassbrief.pdf', pages: 4, unreadablePages: [3] },
-    providers: { contacted: 0, replied: 0, matching: 9, offers: [] },
+    providers: {
+      contacted: 0,
+      replied: 0,
+      matches: [
+        {
+          id: 'pflegeheim-am-park',
+          name: 'Pflegeheim am Park',
+          distanceKm: 6,
+          availableFrom: '2026-12-18',
+          why: ['Nursing home', 'takes Pflegegrad 4'],
+        },
+        {
+          id: 'haus-sonnenhang',
+          name: 'Haus Sonnenhang',
+          distanceKm: 14,
+          availableFrom: '2026-12-17',
+          why: ['Nursing home', 'long-term places'],
+        },
+        {
+          id: 'seniorenstift-muehlbach',
+          name: 'Seniorenstift Mühlbach',
+          distanceKm: 22,
+          availableFrom: '2026-12-21',
+          why: ['Nursing home'],
+        },
+      ],
+      offers: [],
+    },
   },
   {
     id: 'wagner',
@@ -181,7 +241,43 @@ export const cases: Case[] = [
     providers: {
       contacted: 5,
       replied: 2,
-      matching: 5,
+      matches: [
+        {
+          id: 'herzreha-ost',
+          name: 'Herzreha Ost',
+          distanceKm: 21,
+          availableFrom: '2026-12-19',
+          why: ['Cardiac rehab'],
+        },
+        {
+          id: 'rehazentrum-elbufer',
+          name: 'Rehazentrum Elbufer',
+          distanceKm: 17,
+          availableFrom: '2026-12-21',
+          why: ['Cardiac rehab'],
+        },
+        {
+          id: 'reha-lindenhof',
+          name: 'Reha Lindenhof',
+          distanceKm: 26,
+          availableFrom: '2026-12-20',
+          why: ['Cardiac rehab'],
+        },
+        {
+          id: 'kardioreha-bergblick',
+          name: 'Kardioreha Bergblick',
+          distanceKm: 28,
+          availableFrom: '2026-12-22',
+          why: ['Cardiac rehab'],
+        },
+        {
+          id: 'klinik-talblick',
+          name: 'Klinik Talblick',
+          distanceKm: 29,
+          availableFrom: '2027-01-04',
+          why: ['Cardiac rehab'],
+        },
+      ],
       offers: [{ provider: 'Herzreha Ost (example)', admitOn: '2026-12-19', confirmed: false }],
     },
   },
@@ -197,6 +293,27 @@ export const cases: Case[] = [
     steps: steps('current', '2 of 3 pages', 'upcoming', 'Waiting', 'upcoming', 'Waiting'),
     fields: [],
     document: { name: 'Entlassbrief.pdf', pages: 3, unreadablePages: [] },
+    providers: {
+      contacted: 0,
+      replied: 0,
+      matches: [
+        {
+          id: 'pflegedienst-mitte',
+          name: 'Pflegedienst Mitte',
+          distanceKm: 3,
+          availableFrom: '2026-12-19',
+          why: ['Outpatient care', 'daily visits'],
+        },
+        {
+          id: 'ambulante-pflege-nordstadt',
+          name: 'Ambulante Pflege Nordstadt',
+          distanceKm: 5,
+          availableFrom: '2026-12-18',
+          why: ['Outpatient care'],
+        },
+      ],
+      offers: [],
+    },
   },
   {
     id: 'nowak',
@@ -213,7 +330,36 @@ export const cases: Case[] = [
     providers: {
       contacted: 4,
       replied: 4,
-      matching: 4,
+      matches: [
+        {
+          id: 'kurzzeitpflege-lindenallee',
+          name: 'Kurzzeitpflege Lindenallee',
+          distanceKm: 9,
+          availableFrom: '2026-12-20',
+          why: ['Short-term care'],
+        },
+        {
+          id: 'haus-am-weiher',
+          name: 'Haus am Weiher',
+          distanceKm: 11,
+          availableFrom: '2026-12-22',
+          why: ['Short-term care'],
+        },
+        {
+          id: 'kurzzeitpflege-st-anna',
+          name: 'Kurzzeitpflege St. Anna',
+          distanceKm: 15,
+          availableFrom: '2026-12-20',
+          why: ['Short-term care'],
+        },
+        {
+          id: 'pflegezentrum-ost',
+          name: 'Pflegezentrum Ost',
+          distanceKm: 19,
+          availableFrom: '2026-12-21',
+          why: ['Short-term care'],
+        },
+      ],
       offers: [{ provider: 'Short-term care home (example)', admitOn: '2026-12-20', confirmed: true }],
     },
   },
@@ -229,6 +375,27 @@ export const cases: Case[] = [
     steps: steps('done', '3 of 3 pages', 'current', 'Extracting', 'upcoming', 'Waiting'),
     fields: [],
     document: { name: 'Entlassbrief.pdf', pages: 3, unreadablePages: [] },
+    providers: {
+      contacted: 0,
+      replied: 0,
+      matches: [
+        {
+          id: 'pflegedienst-mitte',
+          name: 'Pflegedienst Mitte',
+          distanceKm: 4,
+          availableFrom: '2026-12-23',
+          why: ['Home care', 'visits twice a day'],
+        },
+        {
+          id: 'haeusliche-pflege-sued',
+          name: 'Häusliche Pflege Süd',
+          distanceKm: 7,
+          availableFrom: '2026-12-22',
+          why: ['Home care'],
+        },
+      ],
+      offers: [],
+    },
   },
 ]
 

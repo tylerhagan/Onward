@@ -32,6 +32,8 @@ export interface SourceRef {
   page: number
   /** The exact passage in the letter that the value came from. */
   quote: string
+  /** What kind of passage it is, e.g. "Ward note", when the letter says. */
+  label?: string
 }
 
 export interface FieldOption {
@@ -110,10 +112,21 @@ export interface Case {
   providers?: {
     contacted: number
     replied: number
-    matching: number
+    /** Providers the agent matched to this referral; the coordinator picks who receives it. */
+    matches: ProviderMatch[]
     /** Offers received. An offer is not a place until it is confirmed. */
     offers: PlacementOffer[]
   }
+}
+
+export interface ProviderMatch {
+  id: string
+  name: string
+  distanceKm: number
+  /** First day the provider can admit the patient. */
+  availableFrom: ISODate
+  /** Why the agent matched it, as short phrases, e.g. "wheelchair access". */
+  why: string[]
 }
 
 export interface PlacementOffer {

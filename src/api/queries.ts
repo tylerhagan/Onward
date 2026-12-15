@@ -25,7 +25,7 @@ export const useDecideField = (caseId: string) => {
 export const useApproveCase = (caseId: string) => {
   const qc = useQueryClient()
   return useMutation({
-    mutationFn: () => api.approveCase(caseId),
+    mutationFn: (recipientIds: string[]) => api.approveCase(caseId, recipientIds),
     onSuccess: (updated) => {
       qc.setQueryData(caseQuery(caseId).queryKey, updated)
       void qc.invalidateQueries({ queryKey: ['cases'], exact: true })
