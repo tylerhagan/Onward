@@ -20,8 +20,8 @@ Designed and built by [Tyler Hagan](https://tylerhagan.co.uk) as a portfolio pie
 | --------------------------- | ------- |
 | Overview                    | Built   |
 | Focus mode                  | Built   |
-| Timeline                    | Next    |
-| Approval gate               | Planned |
+| Timeline                    | Built   |
+| Approval gate               | Next    |
 | Full review                 | Planned |
 | Placement and replanning    | Planned |
 | Agent permissions           | Planned |
