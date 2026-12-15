@@ -31,7 +31,7 @@ export function AgentPermissionsPage() {
 
   return (
     <div className="flex min-h-0 flex-1 flex-col gap-3.5">
-      <Tile className="relative flex shrink-0 items-center justify-between gap-12 px-8 py-7 short:py-4">
+      <Tile className="relative flex shrink-0 items-center justify-between gap-12 px-8 py-7 short:py-3">
         <DesignNote screen="agent" id="levels" />
         <div className="flex flex-col gap-1">
           <p className="text-[14px] text-muted">
@@ -65,7 +65,7 @@ export function AgentPermissionsPage() {
             <p className="pt-3 pb-4 text-[15px] leading-snug text-body short:pt-1.5 short:pb-2.5">{intro}</p>
             <ul className="flex flex-col">
               {actionsAt(level).map((p) => (
-                <li key={p.action} className="flex flex-col gap-0.5 border-t border-line py-3.5 short:py-2">
+                <li key={p.action} className="flex flex-col gap-0.5 border-t border-line py-3 short:py-1.5">
                   <span className="text-[16px] font-semibold">{p.action}</span>
                   <span className="text-[14.5px] text-muted short:text-[14px]">{p.why}</span>
                 </li>
@@ -75,6 +75,12 @@ export function AgentPermissionsPage() {
               <p className="border-t-2 border-ink pt-3 text-[15px] font-medium text-ink short:pt-2">
                 {closing[level](actionsAt(level).length)}
               </p>
+              {level === 'ask' && (
+                <p className="pt-1.5 text-[13px] leading-snug text-muted">
+                  A ward lead can move one to On its own after four weeks with almost no drafts changed. Never can’t
+                  move.
+                </p>
+              )}
             </div>
           </Tile>
         ))}
