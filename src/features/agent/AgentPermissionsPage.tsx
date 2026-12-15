@@ -1,3 +1,4 @@
+import { DesignNote } from '../../components/ui/DesignNote'
 import { useSuspenseQuery } from '@tanstack/react-query'
 import { useState } from 'react'
 import { casesQuery, eventsQuery } from '../../api/queries'
@@ -30,7 +31,8 @@ export function AgentPermissionsPage() {
 
   return (
     <div className="flex min-h-0 flex-1 flex-col gap-3.5">
-      <Tile className="flex shrink-0 items-center justify-between gap-12 px-8 py-7 short:py-4">
+      <Tile className="relative flex shrink-0 items-center justify-between gap-12 px-8 py-7 short:py-4">
+        <DesignNote screen="agent" id="levels" />
         <div className="flex flex-col gap-1">
           <p className="text-[14px] text-muted">
             Ward 4B settings · set by the ward lead, reviewed with data protection
@@ -52,6 +54,7 @@ export function AgentPermissionsPage() {
             aria-labelledby={`level-${level}`}
             className="flex min-h-0 flex-col relative overflow-y-auto px-6 pt-7 pb-6 short:pt-4 short:pb-3"
           >
+            {level === 'never' && <DesignNote screen="agent" id="never" />}
             <h2
               id={`level-${level}`}
               className="flex items-center gap-3 text-[26px] leading-tight font-bold tracking-[-0.035em] short:text-[23px]"
@@ -77,7 +80,8 @@ export function AgentPermissionsPage() {
         ))}
       </div>
 
-      <Tile className="flex shrink-0 items-center justify-between gap-6 px-6 py-3.5" aria-label="Audit log">
+      <Tile className="relative flex shrink-0 items-center justify-between gap-6 px-6 py-3.5" aria-label="Audit log">
+        <DesignNote screen="agent" id="log" className="-top-2 -left-2" />
         <p className="text-[15px] text-body">
           <b className="font-semibold text-ink">Every action is logged.</b>{' '}
           {latest ? `Latest: ${latest.at}, the agent ${lowerFirst(latest.text)}` : 'Nothing logged yet today.'}

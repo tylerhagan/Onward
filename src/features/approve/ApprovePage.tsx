@@ -1,3 +1,4 @@
+import { DesignNote } from '../../components/ui/DesignNote'
 import { usePageTitle } from '../../lib/usePageTitle'
 import { useSuspenseQuery } from '@tanstack/react-query'
 import { getRouteApi, Link } from '@tanstack/react-router'
@@ -75,6 +76,7 @@ function DecisionsTile({ c }: { c: Case }) {
 
   return (
     <Tile className="flex min-h-0 flex-col relative overflow-y-auto px-9 pt-8 pb-7 short:pt-6 short:pb-5">
+      <DesignNote screen="approve" id="changes" />
       <span className="text-[15px] text-muted">
         Final review · {sent ? `sent to ${c.providers?.contacted ?? 0} providers` : 'nothing has been sent'}
       </span>
@@ -306,7 +308,8 @@ function RecipientsPanel({ c }: { c: Case }) {
         Not shared: the full letter and contact details, until a provider accepts.
       </p>
 
-      <div className="mt-auto flex flex-col gap-2 pt-4 short:pt-3">
+      <div className="relative mt-auto flex flex-col gap-2 pt-4 short:pt-3">
+        <DesignNote screen="approve" id="gate" className="-top-3 -right-3" />
         {blocker ? (
           <div className="flex items-center justify-between gap-4 rounded-control bg-ink py-2.5 pr-2.5 pl-4">
             <p className="text-[15px] leading-snug font-semibold text-white">Sending is locked. {blocker}</p>
@@ -358,7 +361,11 @@ function RecipientsPanel({ c }: { c: Case }) {
 /** The one solid-blue emphasis block on this screen. Text on it is full white. */
 function BluePanel({ children }: { children: ReactNode }) {
   return (
-    <section aria-label="Recipients" className="flex min-h-0 flex-col rounded-tile bg-blue px-7 pt-7 pb-6 text-white">
+    <section
+      aria-label="Recipients"
+      className="relative flex min-h-0 flex-col rounded-tile bg-blue px-7 pt-7 pb-6 text-white"
+    >
+      <DesignNote screen="approve" id="recipients" className="top-3 right-3" />
       {children}
     </section>
   )

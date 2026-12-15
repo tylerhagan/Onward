@@ -1,3 +1,4 @@
+import { DesignNote } from '../../components/ui/DesignNote'
 import { IntroCard } from './IntroCard'
 import { useSuspenseQuery } from '@tanstack/react-query'
 import { Link } from '@tanstack/react-router'
@@ -62,7 +63,8 @@ export function OverviewPage() {
     <div className="grid min-h-0 flex-1 grid-cols-12 grid-rows-[292px_minmax(0,1fr)] gap-3.5">
       <IntroCard />
       {/* Hero: what needs the coordinator, in one glance */}
-      <Tile className="col-span-6 flex flex-col justify-between !bg-blue p-7 text-white">
+      <Tile className="relative col-span-6 flex flex-col justify-between !bg-blue p-7 text-white">
+        <DesignNote screen="overview" id="urgency" />
         <div className="flex items-center justify-between">
           <span className="text-[15px] font-medium text-white">Good afternoon, Sandra</span>
           <span className="rounded-tag border border-white/50 px-2.5 py-1 text-sm font-semibold">Needs you</span>
@@ -140,7 +142,8 @@ export function OverviewPage() {
       </Tile>
 
       {/* Queue */}
-      <Tile className="col-span-9 flex flex-col overflow-hidden px-7 py-6">
+      <Tile className="relative col-span-9 flex flex-col overflow-hidden px-7 py-6">
+        <DesignNote screen="overview" id="tones" />
         <div className="flex items-center justify-between pb-3">
           <h1 className="text-heading font-bold">Discharge queue</h1>
           <span className="text-[13px] text-muted">Most urgent first · needs you highlighted</span>
@@ -197,7 +200,8 @@ export function OverviewPage() {
       </Tile>
 
       {/* Agent log */}
-      <Tile className="col-span-3 flex flex-col overflow-hidden !bg-ink p-6 text-white" aria-live="polite">
+      <Tile className="relative col-span-3 flex flex-col overflow-hidden !bg-ink p-6 text-white" aria-live="polite">
+        <DesignNote screen="overview" id="log" />
         <div className="flex items-baseline justify-between pb-3">
           <h2 className="text-[22px] font-bold tracking-[-0.03em]">Agent log</h2>
           <span className="rounded-tag bg-[#8fb2ff]/15 px-2.5 py-1 text-[13px] font-semibold text-[#a9c3ff]">Live</span>

@@ -1,3 +1,4 @@
+import { DesignNote } from '../../components/ui/DesignNote'
 import type { Case, ExtractedField, SourceRef } from '../../data/types'
 
 const before = [86, 96, 66]
@@ -11,7 +12,8 @@ export function SourcePanel({ c, field, source }: { c: Case; field: ExtractedFie
   const unreadable = field?.state === 'onHold' ? c.document.unreadablePages[0] : undefined
 
   return (
-    <aside aria-label="Source" className="flex flex-col gap-5 bg-surface-2 px-9 py-11">
+    <aside aria-label="Source" className="relative flex flex-col gap-5 bg-surface-2 px-9 py-11">
+      <DesignNote screen="focus" id="evidence" className="top-3 right-3" />
       <div className="flex items-center justify-between">
         <span className="text-[15px] font-medium text-muted">Source</span>
         {source && (

@@ -1,3 +1,4 @@
+import { DesignNote } from '../../components/ui/DesignNote'
 import { useSuspenseQuery } from '@tanstack/react-query'
 import { getRouteApi, Link } from '@tanstack/react-router'
 import { useEffect, useId, useRef, useState, type ReactNode } from 'react'
@@ -213,7 +214,8 @@ function FieldsView({ c, selectedId, cardFor, registerRow, onSelectRow, onShowPr
   const footId = useId()
 
   return (
-    <Tile className="flex min-h-0 flex-col overflow-hidden">
+    <Tile className="relative flex min-h-0 flex-col overflow-hidden">
+      <DesignNote screen="review" id="groups" />
       <h1 className="sr-only">Full review of {c.patient.name}’s letter</h1>
       <div className="flex min-h-0 flex-1 flex-col gap-6 relative overflow-y-auto px-9 pt-7 pb-6">
         {failed !== undefined && onShowProblem && (
@@ -305,7 +307,8 @@ function FieldsView({ c, selectedId, cardFor, registerRow, onSelectRow, onShowPr
         </Section>
       </div>
 
-      <div className="flex shrink-0 items-center justify-between gap-6 border-t border-line px-9 py-4">
+      <div className="relative flex shrink-0 items-center justify-between gap-6 border-t border-line px-9 py-4">
+        <DesignNote screen="review" id="button" className="top-2 left-1.5" />
         <div className="flex flex-col gap-2">
           <p id={footId} className="text-[15px] text-body">
             <b className="font-semibold text-ink">

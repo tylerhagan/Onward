@@ -1,3 +1,4 @@
+import { DesignNote } from '../../components/ui/DesignNote'
 import { usePageTitle } from '../../lib/usePageTitle'
 import { useSuspenseQuery } from '@tanstack/react-query'
 import { Link } from '@tanstack/react-router'
@@ -159,6 +160,7 @@ function Chart({ cases, range }: { cases: Case[]; range: TimelineRange }) {
           <div className="absolute inset-y-0 w-0.5 -translate-x-1/2 bg-blue" style={{ left: `${nowPct}%` }} />
         </div>
 
+        <DesignNote screen="timeline" id="offer" className="top-[150px] right-2" />
         <ol aria-label="Patients, admission to planned discharge" className="relative flex flex-col">
           {cases.map((c) => (
             <Row key={c.id} c={c} range={range} />
@@ -264,7 +266,8 @@ function Footer({ cases }: { cases: Case[] }) {
   const offers = urgent?.providers?.offers.filter((o) => !o.confirmed).length ?? 0
 
   return (
-    <footer className="flex flex-wrap items-center justify-between gap-x-5 gap-y-2 pt-4 text-[15px] text-body">
+    <footer className="relative flex flex-wrap items-center justify-between gap-x-5 gap-y-2 pt-4 text-[15px] text-body">
+      <DesignNote screen="timeline" id="one-action" className="-top-3 -left-3" />
       <ul aria-label="Key" className="flex shrink-0 items-center gap-5 whitespace-nowrap">
         <li className="flex shrink-0 items-center gap-2">
           <span aria-hidden className="h-2.5 w-7 rounded-full bg-ink" />

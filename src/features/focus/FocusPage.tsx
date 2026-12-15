@@ -1,3 +1,4 @@
+import { DesignNote } from '../../components/ui/DesignNote'
 import { useQueryClient, useSuspenseQuery } from '@tanstack/react-query'
 import { getRouteApi, Link, useNavigate } from '@tanstack/react-router'
 import { motion, useReducedMotion } from 'motion/react'
@@ -314,6 +315,7 @@ function FocusCase({ c, next, stackDepth, announce, onMoveCase, onApprove }: Foc
 
             {/* Scrolls on short screens; header and approve stay put. */}
             <div className="-mx-1 flex min-h-0 flex-col gap-2 relative overflow-y-auto p-1">
+              <DesignNote screen="focus" id="reasons" className="top-3 right-28" />
               {fields.map((f) => (
                 <FieldCard
                   key={f.id}
@@ -337,7 +339,8 @@ function FocusCase({ c, next, stackDepth, announce, onMoveCase, onApprove }: Foc
               ))}
             </div>
 
-            <footer className="flex shrink-0 items-center justify-between gap-6 pt-1">
+            <footer className="relative flex shrink-0 items-center justify-between gap-6 pt-1">
+              <DesignNote screen="focus" id="defer" className="-top-4 right-0" />
               <div className="flex min-w-0 flex-1 flex-col gap-1">
                 {/* The count lives in the progress line above; this says why Approve is locked. Wraps, never runs under the buttons. */}
                 <p id="approve-reason" className="text-[15px] leading-snug text-body">

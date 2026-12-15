@@ -1,3 +1,4 @@
+import { DesignNote } from '../../components/ui/DesignNote'
 import { useSuspenseQuery } from '@tanstack/react-query'
 import { getRouteApi, Link } from '@tanstack/react-router'
 import { useEffect, useRef, useState, type RefObject } from 'react'
@@ -112,6 +113,7 @@ function Placement({ c, plan }: { c: Case; plan: PlacementPlan }) {
 
       <div className="grid min-h-0 flex-1 grid-cols-[minmax(0,1fr)_430px] grid-rows-[minmax(0,1fr)] gap-3.5">
         <Tile className="flex min-h-0 flex-col relative overflow-y-auto px-9 pt-7 pb-6">
+          <DesignNote screen="placement" id="gap" />
           {plan.state === 'gap' && <GapHeader c={c} plan={plan} headingRef={headingRef} optionCount={options.length} />}
           {plan.state === 'withdrawn' && <WithdrawnHeader c={c} plan={plan} headingRef={headingRef} />}
           {plan.state === 'decided' && decided && (
@@ -125,22 +127,25 @@ function Placement({ c, plan }: { c: Case; plan: PlacementPlan }) {
               ) : (
                 <h2 className="sr-only">Ways to close the gap</h2>
               )}
-              <ol
-                aria-label="Options, best first"
-                className={cn('flex flex-col gap-2.5', plan.state === 'gap' && 'pt-5')}
-              >
-                {options.map((o, i) => (
-                  <OptionCard
-                    key={o.id}
-                    option={o}
-                    rank={i + 1}
-                    suggested={i === 0}
-                    compact={plan.state === 'withdrawn'}
-                    approvedAt={plan.done.find((d) => d.optionId === o.id)?.at}
-                    onOpen={setReviewing}
-                  />
-                ))}
-              </ol>
+              <div className="relative">
+                <DesignNote screen="placement" id="options" className="top-5 -left-8" />
+                <ol
+                  aria-label="Options, best first"
+                  className={cn('flex flex-col gap-2.5', plan.state === 'gap' && 'pt-5')}
+                >
+                  {options.map((o, i) => (
+                    <OptionCard
+                      key={o.id}
+                      option={o}
+                      rank={i + 1}
+                      suggested={i === 0}
+                      compact={plan.state === 'withdrawn'}
+                      approvedAt={plan.done.find((d) => d.optionId === o.id)?.at}
+                      onOpen={setReviewing}
+                    />
+                  ))}
+                </ol>
+              </div>
             </>
           )}
         </Tile>
@@ -341,6 +346,7 @@ function AgentColumn({
 
   return (
     <Tile className="flex min-h-0 flex-col relative overflow-y-auto px-7 pt-7 pb-6">
+      <DesignNote screen="placement" id="drafts" />
       <h2 className="text-[24px] font-bold tracking-[-0.03em]">What the agent did</h2>
       {earlier.length > 0 && (
         <details className="pt-2 text-[14px] text-muted">

@@ -1,3 +1,4 @@
+import { DesignNote } from '../../components/ui/DesignNote'
 import { useEffect, useRef } from 'react'
 import { Tag } from '../../components/ui/Tag'
 import type { Case, ExtractedField } from '../../data/types'
@@ -48,7 +49,11 @@ export function LetterPanel({ c, page, passages, selected, onPage, onSelectPassa
   }, [selectedN])
 
   return (
-    <section aria-labelledby="letter-title" className="flex min-h-0 flex-col gap-4 rounded-tile bg-surface p-7">
+    <section
+      aria-labelledby="letter-title"
+      className="relative flex min-h-0 flex-col gap-4 rounded-tile bg-surface p-7"
+    >
+      <DesignNote screen="review" id="source" />
       <div className="flex items-center justify-between gap-4">
         <h2 id="letter-title" className="text-[17px] font-semibold">
           {doc.name}{' '}
