@@ -13,22 +13,70 @@ export const daysUntil = (date: ISODate, now: Date) => {
   return Math.round((parseISODate(date).getTime() - start.getTime()) / DAY)
 }
 
-/** "22.12", the short form German clinical staff use. */
-export const formatDayMonth = (date: ISODate) => {
-  const d = parseISODate(date)
-  return `${String(d.getDate()).padStart(2, '0')}.${String(d.getMonth() + 1).padStart(2, '0')}`
+/*
+ * One rule for dates, everywhere:
+ * - a date as data, in prose or a table, is the German short form: "17.12."
+ *   (when it ends a sentence, its dot is the full stop);
+ * - a day in a schedule is weekday plus day: "Thu 17";
+ * - quotes from the letter stay exactly as written.
+ * Nothing else writes a date by hand.
+ */
+
+const pad = (n: number) => String(n).padStart(2, '0')
+const asDate = (d: Date | ISODate) => (typeof d === 'string' ? parseISODate(d) : d)
+
+/** "17.12.", the short form German clinical staff use. */
+export const shortDate = (date: Date | ISODate) => {
+  const d = asDate(date)
+  return `${pad(d.getDate())}.${pad(d.getMonth() + 1)}.`
 }
 
-export const weekdayShort = (date: Date) => date.toLocaleDateString('en-GB', { weekday: 'short' })
+/** "Thu". */
+export const weekdayShort = (date: Date | ISODate) => asDate(date).toLocaleDateString('en-GB', { weekday: 'short' })
 
 /** "Thursday". */
-export const weekdayLong = (iso: ISODate) => parseISODate(iso).toLocaleDateString('en-GB', { weekday: 'long' })
+export const weekdayLong = (date: Date | ISODate) => asDate(date).toLocaleDateString('en-GB', { weekday: 'long' })
+
+/** "17". */
+export const dayOfMonth = (date: Date | ISODate) => String(asDate(date).getDate())
+
+/** "Thu 17", for schedules. */
+export const scheduleDay = (date: Date | ISODate) => `${weekdayShort(date)} ${dayOfMonth(date)}`
+
+/** "Mon 14 to Wed 23 December", a schedule's range. */
+export const scheduleRange = (first: Date, last: Date) => {
+  const month = (d: Date) => d.toLocaleDateString('en-GB', { month: 'long' })
+  const start = month(first) === month(last) ? scheduleDay(first) : `${scheduleDay(first)} ${month(first)}`
+  return `${start} to ${scheduleDay(last)} ${month(last)}`
+}
+
+/** "Thursday" within the coming week, else "24.12.": how people say when someone leaves. */
+export const whenDay = (date: ISODate, now: Date) => (daysUntil(date, now) <= 6 ? weekdayLong(date) : shortDate(date))
+
+/** "Tue 15 Dec · 14:06", the header clock. */
+export const formatClock = (d: Date) =>
+  `${weekdayShort(d)} ${d.getDate()} ${d.toLocaleDateString('en-GB', { month: 'short' })} · ${formatTime(d)}`
+
+const FULL_DATE = /^(\d{2})\.(\d{2})\.\d{4}$/
+
+/** Whether an extracted value is a full date as the letter wrote it, "22.12.2026". */
+export const isFullDate = (value: string) => FULL_DATE.test(value)
+
+/** "22.12.2026" as an ISO date, or null when the value isn't a full date. */
+export const parseFullDate = (value: string): ISODate | null => {
+  const m = /^(\d{2})\.(\d{2})\.(\d{4})$/.exec(value)
+  return m ? `${m[3]}-${m[2]}-${m[1]}` : null
+}
+
+/** An extracted value for display: a full date becomes "22.12."; anything else keeps its wording. */
+export const displayValue = (value: string) => value.replace(FULL_DATE, '$1.$2.')
 
 export const addDays = (date: Date, n: number) => new Date(date.getFullYear(), date.getMonth(), date.getDate() + n)
 
 export const toISODate = (d: Date): ISODate =>
   `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`
 
-/** "14:06" */
-export const formatTime = (d: Date) =>
-  `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`
+/** "14:06". */
+export function formatTime(d: Date) {
+  return `${pad(d.getHours())}:${pad(d.getMinutes())}`
+}

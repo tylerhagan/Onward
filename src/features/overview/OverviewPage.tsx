@@ -7,7 +7,7 @@ import { Tile } from '../../components/ui/Tile'
 import { NOW } from '../../data/cases'
 import type { Case } from '../../data/types'
 import { currentStepLabel, nextActionRoute } from '../../lib/caseLinks'
-import { daysUntil, formatDayMonth, parseISODate, weekdayShort } from '../../lib/dates'
+import { daysUntil, scheduleDay, shortDate, whenDay } from '../../lib/dates'
 import { placementOf } from '../../lib/placement'
 import { byUrgency, caseStatusMeta } from '../../lib/status'
 import { usePageTitle } from '../../lib/usePageTitle'
@@ -44,9 +44,6 @@ const leavesIn = (c: Case) => {
   return d === 1 ? '1 day' : `${d} days`
 }
 
-const weekdayLong = (iso: string) =>
-  daysUntil(iso, NOW) <= 6 ? parseISODate(iso).toLocaleDateString('en-GB', { weekday: 'long' }) : formatDayMonth(iso)
-
 export function OverviewPage() {
   const { data: cases } = useSuspenseQuery(casesQuery())
   const { data: events } = useSuspenseQuery(eventsQuery())
@@ -81,7 +78,7 @@ export function OverviewPage() {
                 <li key={c.id} className="grid grid-cols-[22px_1fr] gap-2 py-1">
                   <span className="font-bold opacity-70">{i + 1}</span>
                   <span>
-                    <b>{c.patient.name}</b> · leaves {weekdayLong(c.dischargeOn)}, {c.summary.toLowerCase()}
+                    <b>{c.patient.name}</b> · leaves {whenDay(c.dischargeOn, NOW)}, {c.summary.toLowerCase()}
                   </span>
                 </li>
               ))}
@@ -132,9 +129,7 @@ export function OverviewPage() {
               key={c.id}
               className="grid grid-cols-[52px_1fr_auto] items-center gap-2.5 border-t border-line py-[5px] text-sm"
             >
-              <span className="text-muted">
-                {weekdayShort(parseISODate(c.dischargeOn))} {parseISODate(c.dischargeOn).getDate()}
-              </span>
+              <span className="text-muted">{scheduleDay(c.dischargeOn)}</span>
               <span className="font-semibold">{c.patient.name}</span>
               {placementTag(c)}
             </li>
@@ -178,7 +173,7 @@ export function OverviewPage() {
                     )}{' '}
                     <span className="font-normal text-muted">{c.patient.age}</span>
                   </td>
-                  <td className="tabular px-3 py-[15px] text-lg tracking-[-0.02em]">{formatDayMonth(c.dischargeOn)}</td>
+                  <td className="tabular px-3 py-[15px] text-lg tracking-[-0.02em]">{shortDate(c.dischargeOn)}</td>
                   <td
                     className={`px-3 py-[15px] text-sm ${c.status === 'atRisk' ? 'font-semibold text-red' : 'text-body'}`}
                   >

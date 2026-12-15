@@ -1,3 +1,4 @@
+import { shortDate } from '../lib/dates'
 import { wagnerPlacement } from './placement'
 import type { AgentEvent, Case, ExtractedField, Step } from './types'
 
@@ -46,7 +47,7 @@ const musterFields: ExtractedField[] = [
     id: 'discharge-date',
     label: 'Discharge date',
     state: 'check',
-    reason: 'Two dates found. Page 1 plans 19.12; a later note on page 3 says 22.12.',
+    reason: `Two dates found. Page 1 plans ${shortDate('2026-12-19')}; a later note on page 3 says ${shortDate('2026-12-22')}`,
     suggestion: {
       optionId: '2026-12-22',
       reason: "A later note on page 3 records a new plan agreed with the patient's daughter.",
@@ -91,7 +92,7 @@ const musterFields: ExtractedField[] = [
   confident(
     'diagnosis',
     'Diagnosis',
-    'Pertrochanteric femur fracture, left · surgery 09.12.',
+    `Pertrochanteric femur fracture, left · surgery ${shortDate('2026-12-09')}`,
     1,
     'Diagnose: Pertrochantäre Femurfraktur links, OP am 09.12.2026',
   ),
@@ -104,7 +105,7 @@ const musterFields: ExtractedField[] = [
   ),
   confident('care-level', 'Care level', 'Pflegegrad 3', 2, 'Pflegegrad 3 seit 03/2025'),
   confident('weight-bearing', 'Weight bearing', 'Full weight bearing allowed', 2, 'Vollbelastung erlaubt'),
-  confident('wound', 'Wound care', 'Staples out on 23.12.', 2, 'Klammerentfernung am 23.12.2026'),
+  confident('wound', 'Wound care', `Staples out on ${shortDate('2026-12-23')}`, 2, 'Klammerentfernung am 23.12.2026'),
   confident('medication', 'Medication', '7 items, see page 4', 4, 'Medikation bei Entlassung (7 Positionen)'),
   confident(
     'anticoagulation',
@@ -125,7 +126,7 @@ const schmidtFields: ExtractedField[] = [
     label,
     state: 'onHold',
     reason: [
-      'Page 1 says 18.12. A change could be on page 3.',
+      `Page 1 says ${shortDate('2026-12-18')} A change could be on page 3.`,
       'Page 2 found. Page 3 usually has the physio update.',
       'Usually on page 3. Not found elsewhere.',
       'Page 4 lists 7 items. Changes may be on page 3.',
@@ -138,7 +139,7 @@ const schmidtFields: ExtractedField[] = [
   confident(
     'cast',
     'Cast care',
-    'Forearm cast for 6 weeks, check on 22.12.',
+    `Forearm cast for 6 weeks, check on ${shortDate('2026-12-22')}`,
     2,
     'Unterarmgips für 6 Wochen, Kontrolle am 22.12.',
   ),
@@ -310,7 +311,7 @@ export const cases: Case[] = [
     admittedOn: '2026-12-08',
     dischargeOn: '2026-12-17',
     status: 'atRisk',
-    summary: 'Offer 19.12 · 2-day gap',
+    summary: `Offer ${shortDate('2026-12-19')} · 2-day gap`,
     steps: steps('done', '3 of 3 pages', 'done', '12 fields', 'done', 'Approved', 'done', 'Sent to 5'),
     fields: [],
     document: { name: 'Entlassbrief.pdf', pages: 3, unreadablePages: [] },
@@ -539,7 +540,7 @@ export const agentEvents: AgentEvent[] = [
     at: '13:40',
     caseId: 'wagner',
     action: 'Watch for changes',
-    text: 'Logged an offer for M. Wagner from Herzreha Ost, starting 19.12.',
+    text: `Logged an offer for M. Wagner from Herzreha Ost, starting ${shortDate('2026-12-19')}`,
   },
   {
     id: 'e3',

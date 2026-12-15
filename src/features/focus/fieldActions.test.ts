@@ -12,7 +12,7 @@ describe('focus mode actions', () => {
   it('numbers options across the case, suggestion first, as on board 03', () => {
     const actions = caseActions(byId('muster'))
     const summary = (id: string) => actions.get(id)?.map((a) => `${a.key} ${a.label}`)
-    expect(summary('discharge-date')).toEqual(['1 Accept 22.12', '2 Use 19.12 · page 1', 'E Edit'])
+    expect(summary('discharge-date')).toEqual(['1 Accept 22.12.', '2 Use 19.12. · page 1', 'E Edit'])
     expect(summary('mobility')).toEqual(['3 Accept', '4 Use: with assistance · page 1', 'E Edit'])
     expect(summary('equipment')).toEqual(['A Add', 'N Confirm none needed', 'D Ask the ward · remind me at 16:00'])
   })

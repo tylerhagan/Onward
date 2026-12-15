@@ -57,7 +57,7 @@ describe('permissions', () => {
   it('refuses to carry out a step the agent may never take', () => {
     const c = wagner()
     const sneaky = c.placement?.options[0]
-    if (sneaky) sneaky.steps = [{ action: 'Change a discharge date', text: 'Move discharge to 19.12' }]
+    if (sneaky) sneaky.steps = [{ action: 'Change a discharge date', text: 'Move discharge to 19.12.' }]
     expect(() => approveOption(c, sneaky?.id ?? '')).toThrow('The agent may never')
     expect(AGENT_PERMISSIONS.some((p) => p.action === 'Change a discharge date' && p.level === 'never')).toBe(true)
   })
@@ -92,7 +92,7 @@ describe('offer withdrawn', () => {
 
   it('records what changed', () => {
     expect(after().placement?.changes).toEqual([
-      { label: 'Rehab offer', before: 'Herzreha Ost from 19.12', after: 'Withdrawn at 15:20' },
+      { label: 'Rehab offer', before: 'Herzreha Ost from 19.12.', after: 'Withdrawn at 15:20' },
       {
         label: 'Drafts',
         before: 'Bridge at Haus Lindenhof · Ask the ward',
@@ -115,13 +115,13 @@ describe('approving an option', () => {
     expect(isAtRisk(c, NOW)).toBe(false)
     expect(c.providers?.offers).toEqual([{ provider: 'Cardio-Reha Süd', admitOn: '2026-12-17', confirmed: true }])
     expect(c.summary).toBe('Place confirmed · Cardio-Reha Süd')
-    expect(c.placement?.trail.map((t) => t.text)).toContain('You approved: decline the 19.12 offer from Herzreha Ost.')
+    expect(c.placement?.trail.map((t) => t.text)).toContain('You approved: decline the 19.12. offer from Herzreha Ost.')
   })
 
   it('keeps the rehab offer when bridging', () => {
     const c = approveOption(wagner(), 'bridge-haus-lindenhof')
     expect(c.status).toBe('placed')
-    expect(c.summary).toBe('Bridge confirmed · rehab offer 19.12')
+    expect(c.summary).toBe('Bridge confirmed · rehab offer 19.12.')
   })
 
   it('records a wider search without sending anything or placing Wagner', () => {

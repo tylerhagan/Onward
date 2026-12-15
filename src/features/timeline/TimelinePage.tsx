@@ -8,7 +8,7 @@ import { NOW } from '../../data/cases'
 import type { Case } from '../../data/types'
 import { currentStepLabel, nextActionRoute } from '../../lib/caseLinks'
 import { cn } from '../../lib/cn'
-import { formatDayMonth, weekdayShort } from '../../lib/dates'
+import { dayOfMonth, scheduleRange, shortDate, weekdayShort } from '../../lib/dates'
 import { decisionsRemaining } from '../../lib/decisions'
 import { placementOf } from '../../lib/placement'
 import { byUrgency, caseStatusMeta, type Tone } from '../../lib/status'
@@ -34,7 +34,7 @@ function statusLabel(c: Case): { tone: Tone; text: string } {
         tone: 'red',
         text:
           p.kind === 'offer' && p.gapDays > 0
-            ? `Offer starts ${formatDayMonth(p.admitOn)} · ${p.gapDays}-day gap →`
+            ? `Offer starts ${shortDate(p.admitOn)} · ${p.gapDays}-day gap →`
             : 'No place yet →',
       }
     case 'blocked':
@@ -64,11 +64,10 @@ const nodeTone: Record<Tone, string> = {
 function describe(c: Case, g: RowGeometry) {
   const parts = [
     `${c.patient.name}, ${c.patient.age}.`,
-    `In hospital since ${formatDayMonth(c.admittedOn)}, leaves ${weekdayLong(c.dischargeOn)} ${formatDayMonth(c.dischargeOn)}.`,
+    `In hospital since ${shortDate(c.admittedOn)}, leaves ${weekdayLong(c.dischargeOn)} ${shortDate(c.dischargeOn)}`,
   ]
-  if (g.offer && g.gap)
-    parts.push(`Offer from ${formatDayMonth(g.offer.admitOn)}, a ${g.gap.days}-day gap after discharge.`)
-  else if (g.offer) parts.push(`Offer from ${formatDayMonth(g.offer.admitOn)}, not confirmed.`)
+  if (g.offer && g.gap) parts.push(`Offer from ${shortDate(g.offer.admitOn)}, a ${g.gap.days}-day gap after discharge.`)
+  else if (g.offer) parts.push(`Offer from ${shortDate(g.offer.admitOn)}, not confirmed.`)
   parts.push(`${statusLabel(c).text.replace(' →', '')}.`)
   return parts.join(' ')
 }
@@ -84,13 +83,7 @@ export function TimelinePage() {
   const needsDecision = cases.filter((c) => caseStatusMeta[c.status].needsYou && c.status !== 'atRisk')
   const onTrack = cases.length - atRisk.length - needsDecision.length
 
-  const monthLabel = (d: Date | undefined) => d?.toLocaleDateString('en-GB', { month: 'long' }) ?? ''
-  const rangeLabel =
-    first && last
-      ? first.getMonth() === last.getMonth()
-        ? `${first.getDate()} to ${last.getDate()} ${monthLabel(last)}`
-        : `${first.getDate()} ${monthLabel(first)} to ${last.getDate()} ${monthLabel(last)}`
-      : ''
+  const rangeLabel = first && last ? scheduleRange(first, last) : ''
 
   return (
     <Tile className="flex min-h-0 flex-1 flex-col px-7 pt-6 pb-5">
@@ -141,7 +134,7 @@ function Chart({ cases, range }: { cases: Case[]; range: TimelineRange }) {
             return (
               <div key={d.toISOString()} className={cn('flex-1 px-2.5 pt-3.5 pb-3', isToday ? 'text-blue' : '')}>
                 <div className={cn('text-[14px]', isToday ? 'font-medium' : 'text-muted')}>{weekdayShort(d)}</div>
-                <div className="text-[22px] leading-tight font-medium tracking-[-0.02em]">{d.getDate()}</div>
+                <div className="text-[22px] leading-tight font-medium tracking-[-0.02em]">{dayOfMonth(d)}</div>
               </div>
             )
           })}
@@ -209,7 +202,7 @@ function Row({ c, range }: { c: Case; range: TimelineRange }) {
           )}
           style={{ left: `${g.startPct}%`, width: `${g.nowPct - g.startPct}%` }}
         >
-          {g.clipped && `← since ${formatDayMonth(c.admittedOn)}`}
+          {g.clipped && `← since ${shortDate(c.admittedOn)}`}
         </div>
         {/* Remaining stay */}
         <div

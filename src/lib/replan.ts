@@ -1,6 +1,6 @@
 import { NOW } from '../data/cases'
 import type { AgentEvent, Case, PlacementOption, PlacementPlan, TrailEntry } from '../data/types'
-import { formatDayMonth } from './dates'
+import { shortDate } from './dates'
 import { permissionFor, type AgentAction, type Permission } from './permissions'
 import { isAtRisk, placementOf } from './placement'
 
@@ -161,7 +161,7 @@ export function withdrawOffer(c: Case): Case {
   const fit = w.found.filter((o) => o.kind === 'referral').length
 
   const trail: TrailEntry[] = [
-    { at: w.at, tone: 'red', text: `${w.provider} withdrew its offer for ${formatDayMonth(offer.admitOn)}.` },
+    { at: w.at, tone: 'red', text: `${w.provider} withdrew its offer for ${shortDate(offer.admitOn)}` },
     ...(drafts.length
       ? [
           {
@@ -188,7 +188,7 @@ export function withdrawOffer(c: Case): Case {
     changes: [
       {
         label: 'Rehab offer',
-        before: `${w.provider} from ${formatDayMonth(offer.admitOn)}`,
+        before: `${w.provider} from ${shortDate(offer.admitOn)}`,
         after: `Withdrawn at ${w.at}`,
       },
       ...(drafts.length
@@ -263,14 +263,14 @@ export function approveOption(c: Case, optionId: string): Case {
       ...places.map((p) => ({
         at,
         tone: 'green' as const,
-        text: `${p.provider} confirmed a place from ${formatDayMonth(p.admitOn)}.`,
+        text: `${p.provider} confirmed a place from ${shortDate(p.admitOn)}`,
       })),
     ],
   }
   settleStatus(next)
   const pending = next.providers?.offers.find((o) => !o.confirmed)
   next.summary = pending
-    ? `Bridge confirmed · rehab offer ${formatDayMonth(pending.admitOn)}`
+    ? `Bridge confirmed · rehab offer ${shortDate(pending.admitOn)}`
     : `Place confirmed · ${places.at(-1)?.provider ?? ''}`
   next.steps = next.steps.map((s) => (s.id === 'send' ? { ...s, state: 'done', detail: 'Place confirmed' } : s))
   return next

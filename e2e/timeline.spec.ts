@@ -10,7 +10,7 @@ const centreX = async (l: Locator) => {
 test('timeline shows who leaves when, fits 1440×960 and has no accessibility violations', async ({ page }) => {
   await page.goto('/timeline')
   await expect(page.getByRole('heading', { level: 1, name: 'Who leaves when.' })).toBeVisible()
-  await expect(page.getByText('14 to 23 December · 6 patients')).toBeVisible()
+  await expect(page.getByText('Mon 14 to Wed 23 December · 6 patients')).toBeVisible()
   await expect(page.getByRole('listitem').filter({ hasText: /^H\. Muster/ })).toHaveCount(1)
 
   const counts = page.locator('dl').first()
@@ -18,7 +18,7 @@ test('timeline shows who leaves when, fits 1440×960 and has no accessibility vi
   await expect(counts).toContainText('Needs a decision2')
   await expect(counts).toContainText('On track3')
 
-  await expect(page.getByTestId('row-muster')).toContainText('← since 06.12')
+  await expect(page.getByTestId('row-muster')).toContainText('← since 06.12.')
   await expect(page.getByTestId('row-becker')).not.toContainText('← since')
 
   const overflow = await page.evaluate(() => document.documentElement.scrollHeight - window.innerHeight)
@@ -64,7 +64,7 @@ test("timeline draws M. Wagner's 2-day gap from discharge to the offer, and only
   await expect(offer).toHaveText('19')
   await expect(offer).toHaveCSS('border-style', 'dashed')
   await expect(gap).toHaveCSS('border-top-style', 'dashed')
-  await expect(row.getByTestId('status-label')).toHaveText('Offer starts 19.12 · 2-day gap →')
+  await expect(row.getByTestId('status-label')).toHaveText('Offer starts 19.12. · 2-day gap →')
 
   // The line runs from the centre of the discharge node to the centre of the offer circle.
   const box = await gap.boundingBox()

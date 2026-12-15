@@ -23,7 +23,7 @@ test('focus mode: decide every field by keyboard, then approve and move to the n
   // 1: accept the suggested discharge date. The source follows to the next field.
   await page.keyboard.press('1')
   await expect(status).toContainText('Discharge date: Accepted 22.12.2026. 2 decisions left.')
-  await expect(page.getByText('Decided · 22.12')).toBeVisible()
+  await expect(page.getByText('Decided · 22.12.')).toBeVisible()
   await expect(source).toContainText('Kurze Strecken selbstständig am Rollator')
 
   // 4: use the other mobility reading.
@@ -58,7 +58,7 @@ test('focus mode fits 1440×960 without scrolling, as board 03 does', async ({ p
   await page.goto('/cases/muster')
   await expect(page.getByRole('heading', { level: 1, name: /H\. Muster/ })).toBeVisible()
   await page.keyboard.press('1')
-  await expect(page.getByText('Decided · 22.12')).toBeVisible()
+  await expect(page.getByText('Decided · 22.12.')).toBeVisible()
 
   const overflow = await page.evaluate(() => document.documentElement.scrollHeight - window.innerHeight)
   expect(overflow).toBeLessThanOrEqual(0)

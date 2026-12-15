@@ -6,7 +6,7 @@ async function decideMusterInFocusMode(page: Page) {
   await page.goto('/cases/muster')
   await expect(page.getByRole('heading', { level: 1, name: /H\. Muster/ })).toBeVisible()
   const status = page.getByRole('status')
-  await page.keyboard.press('1') // accept 22.12
+  await page.keyboard.press('1') // accept 22.12.
   await expect(status).toContainText('2 decisions left')
   await page.keyboard.press('4') // with assistance
   await expect(status).toContainText('1 decision left')
@@ -28,7 +28,7 @@ test('final review: reach it from focus mode, untick a provider and send', async
   await expect(page.getByRole('heading', { level: 1, name: 'Check your 3 decisions.' })).toBeVisible()
   await expect(page.getByText('14 fields extracted: 11 approved as suggested, 3 decided by you.')).toBeVisible()
   const rows = page.getByRole('row')
-  await expect(rows.filter({ hasText: 'Discharge date' })).toContainText('22.12.2026Accepted')
+  await expect(rows.filter({ hasText: 'Discharge date' })).toContainText('22.12.Accepted')
   await expect(rows.filter({ hasText: 'Discharge date' })).toContainText('Note, page 3')
   await expect(rows.filter({ hasText: 'Mobility' })).toContainText('With assistanceChanged')
   await expect(rows.filter({ hasText: 'Equipment needs' })).toContainText('Wheelchair, longer distancesAdded')

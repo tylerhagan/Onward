@@ -7,7 +7,7 @@ import { CaseBar } from '../../components/layout/CaseBar'
 import { Tile } from '../../components/ui/Tile'
 import type { Case } from '../../data/types'
 import { cn } from '../../lib/cn'
-import { formatDayMonth } from '../../lib/dates'
+import { displayValue, shortDate } from '../../lib/dates'
 import { decisionsRemaining, reviewFields, sendBlocker } from '../../lib/decisions'
 import {
   approvalSteps,
@@ -103,7 +103,7 @@ function DecisionsTile({ c }: { c: Case }) {
               <th scope="row" className="py-4 pr-3 text-[16px] font-semibold">
                 {r.field.label}
               </th>
-              <td className="py-4 pr-3 text-[16px] text-body">{r.suggested}</td>
+              <td className="py-4 pr-3 text-[16px] text-body">{displayValue(r.suggested)}</td>
               <td className="py-4 pr-3">
                 <span className="flex items-center gap-2.5">
                   <span
@@ -112,7 +112,7 @@ function DecisionsTile({ c }: { c: Case }) {
                       outcomeChip[r.outcome],
                     )}
                   >
-                    {r.chosen}
+                    {displayValue(r.chosen)}
                   </span>
                   <span className="text-[15px] text-muted">{r.outcome}</span>
                 </span>
@@ -249,7 +249,7 @@ function RecipientsPanel({ c }: { c: Case }) {
         {n} of {recipients.length} matching providers
       </h2>
       <p className="pt-1.5 text-[16px] leading-snug">
-        {c.aftercare} within {RADIUS_KM} km that can admit by {formatDayMonth(discharge)}.
+        {c.aftercare} within {RADIUS_KM} km that can admit by {shortDate(discharge)}
       </p>
 
       <fieldset className="mt-3.5 rounded-tile bg-surface px-4 py-1 text-ink">
@@ -272,7 +272,7 @@ function RecipientsPanel({ c }: { c: Case }) {
                       <span className="text-muted"> · {p.distanceKm} km</span>
                     </span>
                     <span className="text-[14px] text-body">
-                      Free from {formatDayMonth(p.availableFrom)} · {p.why.join(' · ')}
+                      Free from {shortDate(p.availableFrom)} · {p.why.join(' · ')}
                     </span>
                     {daysLate > 0 && (
                       <span className="text-[14px] font-semibold text-red">{lateReason(daysLate, checked)}</span>

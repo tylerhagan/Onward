@@ -1,3 +1,4 @@
+import { displayValue, isFullDate } from '../../lib/dates'
 import type { Case, Decision, ExtractedField, FieldOption, SourceRef } from '../../data/types'
 import { decisionsRemaining, reviewFields } from '../../lib/decisions'
 import { byUrgency, caseStatusMeta } from '../../lib/status'
@@ -16,25 +17,20 @@ export type FieldAction =
     }
   | { key: string; label: string; kind: 'input'; mode: 'edit' | 'add'; initial: string }
 
-const DATE = /^(\d{2})\.(\d{2})\.\d{4}$/
-
-/** "22.12.2026" reads as "22.12" on a button; other values keep their wording. */
-export const shortValue = (v: string) => v.replace(DATE, '$1.$2')
-
 const lowerFirst = (s: string) => s.charAt(0).toLowerCase() + s.slice(1)
 
 /** The agent's suggestion as the bold lead-in on a field card. */
 export const suggestionLead = (f: ExtractedField) => {
   const opt = f.options?.find((o) => o.id === f.suggestion?.optionId)
   if (!opt) return null
-  return DATE.test(opt.label) ? `Suggested ${shortValue(opt.label)}.` : `Suggested: ${lowerFirst(opt.label)}.`
+  return isFullDate(opt.label) ? `Suggested ${displayValue(opt.label)}` : `Suggested: ${lowerFirst(opt.label)}.`
 }
 
-const acceptLabel = (o: FieldOption) => (DATE.test(o.label) ? `Accept ${shortValue(o.label)}` : 'Accept')
+const acceptLabel = (o: FieldOption) => (isFullDate(o.label) ? `Accept ${displayValue(o.label)}` : 'Accept')
 
 const useLabel = (o: FieldOption) => {
   const page = o.source ? ` · page ${o.source.page}` : ''
-  return DATE.test(o.label) ? `Use ${shortValue(o.label)}${page}` : `Use: ${lowerFirst(o.label)}${page}`
+  return isFullDate(o.label) ? `Use ${displayValue(o.label)}${page}` : `Use: ${lowerFirst(o.label)}${page}`
 }
 
 const decidedValue = (f: ExtractedField) => (f.decision && 'value' in f.decision ? f.decision.value : undefined)

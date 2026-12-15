@@ -4,7 +4,8 @@ import { Tag } from '../../components/ui/Tag'
 import type { Decision, ExtractedField, SourceRef } from '../../data/types'
 import { cn } from '../../lib/cn'
 import { fieldStateMeta, type Tone } from '../../lib/status'
-import { isChosen, shortValue, suggestionLead, type FieldAction } from './fieldActions'
+import { displayValue } from '../../lib/dates'
+import { isChosen, suggestionLead, type FieldAction } from './fieldActions'
 
 /** The tag in a field card's corner: its review state until decided, then what was decided. */
 function fieldTag(f: ExtractedField): { tone: Tone; label: string } {
@@ -12,7 +13,7 @@ function fieldTag(f: ExtractedField): { tone: Tone; label: string } {
   if (!d) return fieldStateMeta[f.state]
   if (d.kind === 'deferred') return { tone: 'ink', label: `Deferred · ${d.remindAt}` }
   if (d.kind === 'noneNeeded') return { tone: 'green', label: 'Decided · none needed' }
-  const v = shortValue(d.value)
+  const v = displayValue(d.value)
   return { tone: 'green', label: v.length <= 14 ? `Decided · ${v}` : 'Decided' }
 }
 

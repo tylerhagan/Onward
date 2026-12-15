@@ -1,11 +1,9 @@
 import type { Case, ExtractedField, ISODate, ProviderMatch, SourceRef, Step } from '../../data/types'
-import { daysUntil, parseISODate } from '../../lib/dates'
+import { daysUntil, parseFullDate, parseISODate } from '../../lib/dates'
 import { decisionsRemaining, reviewFields } from '../../lib/decisions'
 
 /** How far the agent searched. Shown as the criteria line. */
 export const RADIUS_KM = 30
-
-const DATE = /^(\d{2})\.(\d{2})\.(\d{4})$/
 
 /**
  * The discharge date the referral goes out with: the coordinator's decision on
@@ -13,8 +11,7 @@ const DATE = /^(\d{2})\.(\d{2})\.(\d{4})$/
  */
 export function effectiveDischarge(c: Case): ISODate {
   const d = c.fields.find((f) => f.id === 'discharge-date')?.decision
-  const m = d && 'value' in d ? DATE.exec(d.value) : null
-  return m ? `${m[3]}-${m[2]}-${m[1]}` : c.dischargeOn
+  return (d && 'value' in d ? parseFullDate(d.value) : null) ?? c.dischargeOn
 }
 
 export interface Recipient {

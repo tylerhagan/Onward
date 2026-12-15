@@ -60,7 +60,7 @@ describe('every action the placement screen can take appears in AGENT_PERMISSION
     const forbidden = wagner()
     const first = forbidden.placement?.options[0]
     if (!first) throw new Error('no option')
-    first.steps = [{ action: 'Change a discharge date', text: 'Move discharge to 19.12' }]
+    first.steps = [{ action: 'Change a discharge date', text: 'Move discharge to 19.12.' }]
     expect(() => approveOption(forbidden, first.id)).toThrow('The agent may never: change a discharge date.')
     first.steps = [{ action: 'Draft referrals and questions', text: 'Draft a referral' }]
     expect(() => approveOption(forbidden, first.id)).toThrow('does not need your approval')
