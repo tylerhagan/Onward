@@ -10,7 +10,7 @@ import { NOW } from '../../data/cases'
 import type { Case, PlacementOption, PlacementPlan, Step, TrailEntry } from '../../data/types'
 import { nextActionRoute } from '../../lib/caseLinks'
 import { cn } from '../../lib/cn'
-import { daysUntil, shortDate, weekdayLong } from '../../lib/dates'
+import { daysUntil, proseDate, weekdayLong } from '../../lib/dates'
 import { permissionLabel, permissionTone } from '../../lib/permissions'
 import { placementOf } from '../../lib/placement'
 import { casePermissions, rankOptions } from '../../lib/replan'
@@ -276,8 +276,8 @@ function DecidedHeader({
         </h1>
         <p className="text-[17px] text-body">
           You approved “{option.title}”.{' '}
-          {(option.places ?? []).map((p) => `${p.provider} confirmed ${shortDate(p.admitOn)}`).join(' ')} The agent sent
-          nothing else.
+          {(option.places ?? []).map((p) => `${p.provider} confirmed ${proseDate(p.admitOn)}.`).join(' ')} The agent
+          sent nothing else.
         </p>
       </div>
       <ul aria-label="What you approved" className="flex flex-col gap-2 pt-5">

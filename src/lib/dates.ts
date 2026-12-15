@@ -15,8 +15,8 @@ export const daysUntil = (date: ISODate, now: Date) => {
 
 /*
  * One rule for dates, everywhere:
- * - a date as data, in prose or a table, is the German short form: "17.12."
- *   (when it ends a sentence, its dot is the full stop);
+ * - a date as data (a table cell, a tag, an extracted value) is the German short form: "17.12.";
+ * - a date inside a sentence is day plus short month: "17 Dec";
  * - a day in a schedule is weekday plus day: "Thu 17";
  * - quotes from the letter stay exactly as written.
  * Nothing else writes a date by hand.
@@ -29,6 +29,14 @@ const asDate = (d: Date | ISODate) => (typeof d === 'string' ? parseISODate(d) :
 export const shortDate = (date: Date | ISODate) => {
   const d = asDate(date)
   return `${pad(d.getDate())}.${pad(d.getMonth() + 1)}.`
+}
+
+const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
+
+/** "17 Dec", for a date inside a sentence. */
+export const proseDate = (date: Date | ISODate) => {
+  const d = asDate(date)
+  return `${d.getDate()} ${MONTHS[d.getMonth()]}`
 }
 
 /** "Thu". */
@@ -50,8 +58,8 @@ export const scheduleRange = (first: Date, last: Date) => {
   return `${start} to ${scheduleDay(last)} ${month(last)}`
 }
 
-/** "Thursday" within the coming week, else "24.12.": how people say when someone leaves. */
-export const whenDay = (date: ISODate, now: Date) => (daysUntil(date, now) <= 6 ? weekdayLong(date) : shortDate(date))
+/** "Thursday" within the coming week, else "24 Dec": how people say when someone leaves. */
+export const whenDay = (date: ISODate, now: Date) => (daysUntil(date, now) <= 6 ? weekdayLong(date) : proseDate(date))
 
 /** "Tue 15 Dec · 14:06", the header clock. */
 export const formatClock = (d: Date) =>

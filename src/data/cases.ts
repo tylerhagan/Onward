@@ -1,4 +1,4 @@
-import { shortDate } from '../lib/dates'
+import { proseDate, shortDate } from '../lib/dates'
 import { wagnerPlacement } from './placement'
 import type { AgentEvent, Case, ExtractedField, Step } from './types'
 
@@ -47,7 +47,7 @@ const musterFields: ExtractedField[] = [
     id: 'discharge-date',
     label: 'Discharge date',
     state: 'check',
-    reason: `Two dates found. Page 1 plans ${shortDate('2026-12-19')}; a later note on page 3 says ${shortDate('2026-12-22')}`,
+    reason: `Two dates found. Page 1 plans ${proseDate('2026-12-19')}; a later note on page 3 says ${proseDate('2026-12-22')}.`,
     suggestion: {
       optionId: '2026-12-22',
       reason: "A later note on page 3 records a new plan agreed with the patient's daughter.",
@@ -126,7 +126,7 @@ const schmidtFields: ExtractedField[] = [
     label,
     state: 'onHold',
     reason: [
-      `Page 1 says ${shortDate('2026-12-18')} A change could be on page 3.`,
+      `Page 1 says ${proseDate('2026-12-18')}. A change could be on page 3.`,
       'Page 2 found. Page 3 usually has the physio update.',
       'Usually on page 3. Not found elsewhere.',
       'Page 4 lists 7 items. Changes may be on page 3.',
@@ -540,7 +540,7 @@ export const agentEvents: AgentEvent[] = [
     at: '13:40',
     caseId: 'wagner',
     action: 'Watch for changes',
-    text: `Logged an offer for M. Wagner from Herzreha Ost, starting ${shortDate('2026-12-19')}`,
+    text: `Logged an offer for M. Wagner from Herzreha Ost, starting ${proseDate('2026-12-19')}.`,
   },
   {
     id: 'e3',

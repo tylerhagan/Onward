@@ -15,7 +15,7 @@ test('placement: the agent ranks four ways to close the gap and marks one Sugges
 
   // Covers discharge day, then fewest moves, then distance; answers from others come last.
   await expect(optionTitles(page)).toHaveText([
-    /Option 1: Switch to a rehab free from 17\.12\.\s*Suggested/,
+    /Option 1: Switch to a rehab free from 17 Dec\s*Suggested/,
     'Option 2: Bridge with short-term care',
     'Option 3: Search up to 40 km',
     'Option 4: Ask the ward about moving discharge',
@@ -28,7 +28,7 @@ test('placement: the agent ranks four ways to close the gap and marks one Sugges
   await page.getByRole('button', { name: /Review referral →/ }).click()
   const dialog = page.getByRole('dialog')
   await expect(dialog).toContainText('Send a referral to Cardio-Reha Süd')
-  await expect(dialog).toContainText('Decline the 19.12. offer from Herzreha Ost')
+  await expect(dialog).toContainText('Decline the 19 Dec offer from Herzreha Ost')
   await expect(dialog.getByText('Asks you')).toHaveCount(2)
   await expectFitsAndClean(page)
   await page.keyboard.press('Escape')
@@ -69,7 +69,7 @@ test('placement: approving an option moves Wagner on in the overview and the tim
     .click()
 
   await expect(page.getByRole('heading', { level: 1, name: /Wagner has a place from Thursday/ })).toBeVisible()
-  await expect(page.getByText('Cardio-Reha Süd confirmed a place from 17.12.', { exact: true })).toBeVisible()
+  await expect(page.getByText('Cardio-Reha Süd confirmed a place from 17 Dec.', { exact: true })).toBeVisible()
   await expectFitsAndClean(page)
 
   await page.getByRole('link', { name: 'Overview', exact: true }).click()

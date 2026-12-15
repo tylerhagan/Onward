@@ -8,7 +8,7 @@ import { NOW } from '../../data/cases'
 import type { Case } from '../../data/types'
 import { currentStepLabel, nextActionRoute } from '../../lib/caseLinks'
 import { cn } from '../../lib/cn'
-import { dayOfMonth, scheduleRange, shortDate, weekdayShort } from '../../lib/dates'
+import { dayOfMonth, proseDate, scheduleRange, shortDate, weekdayShort } from '../../lib/dates'
 import { decisionsRemaining } from '../../lib/decisions'
 import { placementOf } from '../../lib/placement'
 import { byUrgency, caseStatusMeta, type Tone } from '../../lib/status'
@@ -64,10 +64,10 @@ const nodeTone: Record<Tone, string> = {
 function describe(c: Case, g: RowGeometry) {
   const parts = [
     `${c.patient.name}, ${c.patient.age}.`,
-    `In hospital since ${shortDate(c.admittedOn)}, leaves ${weekdayLong(c.dischargeOn)} ${shortDate(c.dischargeOn)}`,
+    `In hospital since ${proseDate(c.admittedOn)}, leaves ${weekdayLong(c.dischargeOn)} ${proseDate(c.dischargeOn)}.`,
   ]
-  if (g.offer && g.gap) parts.push(`Offer from ${shortDate(g.offer.admitOn)}, a ${g.gap.days}-day gap after discharge.`)
-  else if (g.offer) parts.push(`Offer from ${shortDate(g.offer.admitOn)}, not confirmed.`)
+  if (g.offer && g.gap) parts.push(`Offer from ${proseDate(g.offer.admitOn)}, a ${g.gap.days}-day gap after discharge.`)
+  else if (g.offer) parts.push(`Offer from ${proseDate(g.offer.admitOn)}, not confirmed.`)
   parts.push(`${statusLabel(c).text.replace(' →', '')}.`)
   return parts.join(' ')
 }

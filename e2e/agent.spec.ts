@@ -47,12 +47,12 @@ test('the audit log records what the agent did on its own after the offer was wi
   await page.getByRole('link', { name: 'Agent', exact: true }).click()
   await expect(
     page.getByText(
-      'Latest: 15:21, the agent re-checked 12 providers for M. Wagner and ranked 3 options. It waits for your decision.',
+      'Latest: 15:18, the agent re-checked 12 providers for M. Wagner and ranked 3 options. It waits for your decision.',
     ),
   ).toBeVisible()
   await page.getByRole('button', { name: 'Open the audit log' }).click()
   const log = page.getByRole('dialog', { name: 'Audit log' })
   const cancelled = log.getByRole('row').filter({ hasText: 'Cancelled 2 drafts for M. Wagner. Nothing had been sent.' })
-  await expect(cancelled).toContainText('15:20')
+  await expect(cancelled).toContainText('15:18')
   await expect(cancelled).toContainText('On its own')
 })

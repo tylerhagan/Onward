@@ -62,7 +62,7 @@ export function AppHeader() {
         <button
           type="button"
           onClick={() => void resetDemo()}
-          className="rounded-md px-1.5 py-1 text-sm text-muted underline-offset-2 hover:text-ink hover:underline"
+          className="rounded-md px-1.5 py-1 text-[13px] text-muted underline decoration-line-strong underline-offset-4 hover:text-ink hover:decoration-ink"
         >
           Reset demo
         </button>

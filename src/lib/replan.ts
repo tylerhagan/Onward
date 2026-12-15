@@ -1,6 +1,6 @@
 import { NOW } from '../data/cases'
 import type { AgentEvent, Case, PlacementOption, PlacementPlan, TrailEntry } from '../data/types'
-import { shortDate } from './dates'
+import { proseDate, shortDate } from './dates'
 import { permissionFor, type AgentAction, type Permission } from './permissions'
 import { isAtRisk, placementOf } from './placement'
 
@@ -183,7 +183,7 @@ export function withdrawOffer(c: Case): Case {
   const fit = w.found.filter((o) => o.kind === 'referral').length
 
   const trail: TrailEntry[] = [
-    { at: w.at, tone: 'red', text: `${w.provider} withdrew its offer for ${shortDate(offer.admitOn)}` },
+    { at: w.at, tone: 'red', text: `${w.provider} withdrew its offer for ${proseDate(offer.admitOn)}.` },
     ...(drafts.length
       ? [
           {
@@ -286,7 +286,7 @@ export function approveOption(c: Case, optionId: string): Case {
       ...places.map((p) => ({
         at,
         tone: 'green' as const,
-        text: `${p.provider} confirmed a place from ${shortDate(p.admitOn)}`,
+        text: `${p.provider} confirmed a place from ${proseDate(p.admitOn)}.`,
       })),
     ],
   }

@@ -7,7 +7,7 @@ import { CaseBar } from '../../components/layout/CaseBar'
 import { Tile } from '../../components/ui/Tile'
 import type { Case } from '../../data/types'
 import { cn } from '../../lib/cn'
-import { displayValue, shortDate } from '../../lib/dates'
+import { displayValue, proseDate, shortDate } from '../../lib/dates'
 import { decisionsRemaining, reviewFields, sendBlocker } from '../../lib/decisions'
 import {
   approvalSteps,
@@ -255,7 +255,7 @@ function RecipientsPanel({ c }: { c: Case }) {
         {n} of {recipients.length} matching providers
       </h2>
       <p className="pt-1.5 text-[16px] leading-snug">
-        {c.aftercare} within {RADIUS_KM} km that can admit by {shortDate(discharge)}
+        {c.aftercare} within {RADIUS_KM} km that can admit by {proseDate(discharge)}
       </p>
 
       {/* Only the provider list scrolls, inside its card: what they will see and the send button stay in view. */}

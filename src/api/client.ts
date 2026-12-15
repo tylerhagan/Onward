@@ -1,9 +1,10 @@
-import { agentEvents, NOW, cases as seed } from '../data/cases'
+import { agentEvents, cases as seed } from '../data/cases'
 import type { AgentEvent, Case, Decision } from '../data/types'
 import { formatTime } from '../lib/dates'
 import { sendBlocker } from '../lib/decisions'
 import { approveConfident, failedPage, rereadPage, skipPage } from '../lib/pages'
 import { approvalEvents, approveOption, withdrawalEvents, withdrawOffer, type NewAgentEvent } from '../lib/replan'
+import { demoNow } from '../lib/demoClock'
 
 /**
  * A mock API with realistic latency, so the UI has to handle loading,
@@ -138,7 +139,7 @@ export const api = {
     c.steps = c.steps.map((s) => ({ ...s, state: 'done', detail: s.id === 'send' ? sentTo : s.detail }))
     log([
       {
-        at: formatTime(NOW),
+        at: formatTime(demoNow(state.cases)),
         caseId,
         action: 'Send a referral',
         text: `Sent ${c.patient.name}'s referral to ${n} ${n === 1 ? 'provider' : 'providers'}. You approved.`,
@@ -178,7 +179,7 @@ export const api = {
       const open = back.filter((f) => f.state !== 'confident').length
       log([
         {
-          at: formatTime(NOW),
+          at: formatTime(demoNow(state.cases)),
           caseId,
           action: 'Read discharge letters',
           text: `Re-read page ${page} of ${c.patient.name}'s letter. ${back.length} held fields are back, ${open} for you to decide.`,

@@ -4,6 +4,7 @@ import {
   displayValue,
   formatClock,
   parseFullDate,
+  proseDate,
   scheduleDay,
   scheduleRange,
   shortDate,
@@ -24,6 +25,12 @@ describe('dates', () => {
     expect(parseFullDate('22.12.')).toBeNull()
   })
 
+  it('writes a date inside a sentence as day plus short month', () => {
+    expect(proseDate('2026-12-17')).toBe('17 Dec')
+    expect(proseDate('2026-09-03')).toBe('3 Sep')
+    expect(proseDate(new Date(2026, 0, 1))).toBe('1 Jan')
+  })
+
   it('writes a day in a schedule as weekday plus day', () => {
     expect(scheduleDay('2026-12-17')).toBe('Thu 17')
     expect(scheduleRange(new Date(2026, 11, 14), new Date(2026, 11, 23))).toBe('Mon 14 to Wed 23 December')
@@ -32,7 +39,7 @@ describe('dates', () => {
 
   it('says the weekday within a week, the date beyond it, and keeps the clock in one form', () => {
     expect(whenDay('2026-12-17', NOW)).toBe('Thursday')
-    expect(whenDay('2026-12-22', NOW)).toBe('22.12.')
+    expect(whenDay('2026-12-22', NOW)).toBe('22 Dec')
     expect(formatClock(NOW)).toBe('Tue 15 Dec · 14:06')
   })
 })

@@ -76,7 +76,7 @@ describe('offer withdrawn', () => {
 
   it('cancels its own drafts that relied on the offer, and says nothing was sent', () => {
     const trail = after().placement?.trail.map((t) => t.text) ?? []
-    expect(trail).toContain('Herzreha Ost withdrew its offer for 19.12.')
+    expect(trail).toContain('Herzreha Ost withdrew its offer for 19 Dec.')
     expect(trail).toContain(
       'Cancelled the bridging draft and the question to the ward. Nothing had been sent, so nothing to undo.',
     )
@@ -92,7 +92,7 @@ describe('offer withdrawn', () => {
 
   it('records what changed', () => {
     expect(after().placement?.changes).toEqual([
-      { label: 'Rehab offer', before: 'Herzreha Ost from 19.12.', after: 'Withdrawn at 15:20' },
+      { label: 'Rehab offer', before: 'Herzreha Ost from 19.12.', after: 'Withdrawn at 15:18' },
       {
         label: 'Drafts',
         before: 'Bridge at Haus Lindenhof · Ask the ward',
@@ -115,7 +115,7 @@ describe('approving an option', () => {
     expect(isAtRisk(c, NOW)).toBe(false)
     expect(c.providers?.offers).toEqual([{ provider: 'Cardio-Reha Süd', admitOn: '2026-12-17', confirmed: true }])
     expect(c.summary).toBe('Place confirmed · Cardio-Reha Süd')
-    expect(c.placement?.trail.map((t) => t.text)).toContain('You approved: decline the 19.12. offer from Herzreha Ost.')
+    expect(c.placement?.trail.map((t) => t.text)).toContain('You approved: decline the 19 Dec offer from Herzreha Ost.')
   })
 
   it('keeps the rehab offer when bridging', () => {
@@ -136,7 +136,7 @@ describe('outcome tags', () => {
   it('lead each option with the facts the ranking uses', () => {
     const labels = (wagner().placement?.options ?? []).map((o) => [o.title, optionOutcome(o).map((t) => t.label)])
     expect(Object.fromEntries(labels)).toMatchObject({
-      'Switch to a rehab free from 17.12.': ['No gap', '0 moves', '28 km'],
+      'Switch to a rehab free from 17 Dec': ['No gap', '0 moves', '28 km'],
       'Bridge with short-term care': ['No gap', '1 move', '9 km'],
       'Search up to 40 km': ['Not known yet', '34 km'],
       'Ask the ward about moving discharge': ['Not known yet'],

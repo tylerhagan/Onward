@@ -1,10 +1,10 @@
-import { shortDate } from '../lib/dates'
+import { proseDate } from '../lib/dates'
 import type { PlacementOption, PlacementPlan } from './types'
 
 /**
  * M. Wagner's placement problem, as the agent works it. Fictional example
- * data. Wagner leaves on Thursday 17.12; the only offer, from Herzreha Ost,
- * starts on Saturday 19.12. Provider replies (a bed confirmed, a place
+ * data. Wagner leaves on Thursday 17 Dec; the only offer, from Herzreha Ost,
+ * starts on Saturday 19 Dec. Provider replies (a bed confirmed, a place
  * confirmed) are scripted for the demo.
  */
 
@@ -14,13 +14,13 @@ const bridge: PlacementOption = {
   id: 'bridge-haus-lindenhof',
   kind: 'referral',
   title: 'Bridge with short-term care',
-  detail: `Haus Lindenhof, 9 km: a short-term bed from ${shortDate('2026-12-17')}, then the rehab place from ${shortDate('2026-12-19')}`,
+  detail: `Haus Lindenhof, 9 km: a short-term bed from ${proseDate('2026-12-17')}, then the rehab place from ${proseDate('2026-12-19')}.`,
   cost: 'Keeps the offer, adds one move.',
   needs: 'You approve 1 referral.',
   steps: [
     {
       action: 'Send a referral',
-      text: `Send a referral to Haus Lindenhof for a short-term bed, ${shortDate('2026-12-17')} to ${shortDate('2026-12-19')}`,
+      text: `Send a referral to Haus Lindenhof for a short-term bed, ${proseDate('2026-12-17')} to ${proseDate('2026-12-19')}`,
     },
   ],
   openLabel: 'Review referral',
@@ -36,18 +36,18 @@ const bridge: PlacementOption = {
 const switchToSued: PlacementOption = {
   id: 'switch-cardio-reha-sued',
   kind: 'referral',
-  title: `Switch to a rehab free from ${shortDate('2026-12-17')}`,
-  detail: `Cardio-Reha Süd, 28 km, can admit on ${shortDate('2026-12-17')} No gap, no extra move.`,
-  cost: `Further from family; declines the ${shortDate('2026-12-19')} offer.`,
+  title: `Switch to a rehab free from ${proseDate('2026-12-17')}`,
+  detail: `Cardio-Reha Süd, 28 km, can admit on ${proseDate('2026-12-17')}. No gap, no extra move.`,
+  cost: `Further from family; declines the ${proseDate('2026-12-19')} offer.`,
   needs: 'You approve the referral and the decline.',
   steps: [
     {
       action: 'Send a referral',
-      text: `Send a referral to Cardio-Reha Süd for admission on ${shortDate('2026-12-17')}`,
+      text: `Send a referral to Cardio-Reha Süd for admission on ${proseDate('2026-12-17')}`,
     },
     {
       action: 'Accept or decline an offer',
-      text: `Decline the ${shortDate('2026-12-19')} offer from Herzreha Ost`,
+      text: `Decline the ${proseDate('2026-12-19')} offer from Herzreha Ost`,
       provider: HERZREHA,
     },
   ],
@@ -81,7 +81,7 @@ const askWard: PlacementOption = {
   id: 'ask-ward',
   kind: 'askWard',
   title: 'Ask the ward about moving discharge',
-  detail: `Moving discharge to ${shortDate('2026-12-19')} closes the gap. Only a doctor can decide that.`,
+  detail: `Moving discharge to ${proseDate('2026-12-19')} closes the gap. Only a doctor can decide that.`,
   cost: 'Slowest; keeps a bed for 2 more days.',
   needs: 'You send it to the ward doctor.',
   steps: [{ action: 'Contact the ward or family', text: 'Send the drafted question to the ward doctor' }],
@@ -102,13 +102,13 @@ const sued: PlacementOption = {
   id: 'cardio-reha-sued',
   replaces: switchToSued.id,
   title: 'Cardio-Reha Süd',
-  detail: `Cardiac rehab, 28 km, can admit on ${shortDate('2026-12-17')} Covers discharge day, no bridging.`,
-  cost: 'Bed confirmed free at 15:22.',
+  detail: `Cardiac rehab, 28 km, can admit on ${proseDate('2026-12-17')}. Covers discharge day, no bridging.`,
+  cost: 'Bed confirmed free at 15:19.',
   needs: 'You approve 1 referral.',
   steps: [
     {
       action: 'Send a referral',
-      text: `Send a referral to Cardio-Reha Süd for admission on ${shortDate('2026-12-17')}`,
+      text: `Send a referral to Cardio-Reha Süd for admission on ${proseDate('2026-12-17')}`,
     },
   ],
 }
@@ -117,14 +117,14 @@ const rehaAmPark: PlacementOption = {
   id: 'reha-am-park',
   kind: 'referral',
   title: 'Reha am Park',
-  detail: `Cardiac rehab, 22 km, can admit on ${shortDate('2026-12-18')} Closer to family.`,
+  detail: `Cardiac rehab, 22 km, can admit on ${proseDate('2026-12-18')}. Closer to family.`,
   cost: 'Leaves a 1-day gap to bridge.',
   needs: 'You approve 2 referrals.',
   steps: [
-    { action: 'Send a referral', text: `Send a referral to Reha am Park for admission on ${shortDate('2026-12-18')}` },
+    { action: 'Send a referral', text: `Send a referral to Reha am Park for admission on ${proseDate('2026-12-18')}` },
     {
       action: 'Send a referral',
-      text: `Send a referral to Haus Lindenhof for a short-term bed, ${shortDate('2026-12-17')} to ${shortDate('2026-12-18')}`,
+      text: `Send a referral to Haus Lindenhof for a short-term bed, ${proseDate('2026-12-17')} to ${proseDate('2026-12-18')}`,
     },
   ],
   openLabel: 'Review referrals',
@@ -144,16 +144,16 @@ export const wagnerPlacement: PlacementPlan = {
   clock: '14:06',
   options: [bridge, switchToSued, search40, askWard],
   trail: [
-    { at: '13:40', tone: 'grey', text: `Received an offer from Herzreha Ost for ${shortDate('2026-12-19')}` },
+    { at: '13:40', tone: 'grey', text: `Received an offer from Herzreha Ost for ${proseDate('2026-12-19')}.` },
     {
       at: '14:04',
       tone: 'red',
-      text: `Compared it with discharge on ${shortDate('2026-12-17')} and flagged a 2-day gap.`,
+      text: `Compared it with discharge on ${proseDate('2026-12-17')} and flagged a 2-day gap.`,
     },
     {
       at: '14:04',
       tone: 'blue',
-      text: `Checked 12 providers within 30 km: 1 rehab and 1 short-term care can cover ${shortDate('2026-12-17')}`,
+      text: `Checked 12 providers within 30 km: 1 rehab and 1 short-term care can cover ${proseDate('2026-12-17')}.`,
     },
     { at: '14:05', tone: 'blue', text: 'Ranked them: covers discharge day, fewest moves, distance. Sent nothing.' },
   ],
@@ -161,13 +161,13 @@ export const wagnerPlacement: PlacementPlan = {
   done: [],
   withdrawal: {
     provider: HERZREHA,
-    at: '15:20',
+    at: '15:18',
     rechecked: 12,
-    recheckedAt: '15:21',
+    recheckedAt: '15:18',
     found: [sued, rehaAmPark, { ...search40 }],
     notes: [
-      { at: '15:22', tone: 'blue', text: 'Confirmed Cardio-Reha Süd still shows a free bed.' },
-      { at: '15:22', tone: 'ink', text: 'Notified you. Sent nothing.' },
+      { at: '15:19', tone: 'blue', text: 'Confirmed Cardio-Reha Süd still shows a free bed.' },
+      { at: '15:20', tone: 'ink', text: 'Notified you. Sent nothing.' },
     ],
   },
 }
