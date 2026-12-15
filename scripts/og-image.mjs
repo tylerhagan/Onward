@@ -17,6 +17,8 @@ try {
     deviceScaleFactor: scale,
     reducedMotion: 'reduce',
   })
+  // The preview shows the product, not the first-visit intro card.
+  await page.addInitScript(() => localStorage.setItem('onward-intro-dismissed', '1'))
   await page.goto('http://localhost:4175/')
   await page.getByLabel(/cases need you/).waitFor()
   await page.evaluate(() => document.fonts.ready)

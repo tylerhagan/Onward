@@ -1,3 +1,4 @@
+import { IntroCard } from './IntroCard'
 import { useSuspenseQuery } from '@tanstack/react-query'
 import { Link } from '@tanstack/react-router'
 import { casesQuery, eventsQuery } from '../../api/queries'
@@ -59,6 +60,7 @@ export function OverviewPage() {
 
   return (
     <div className="grid min-h-0 flex-1 grid-cols-12 grid-rows-[292px_minmax(0,1fr)] gap-3.5">
+      <IntroCard />
       {/* Hero: what needs the coordinator, in one glance */}
       <Tile className="col-span-6 flex flex-col justify-between !bg-blue p-7 text-white">
         <div className="flex items-center justify-between">

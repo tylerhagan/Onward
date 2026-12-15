@@ -4,6 +4,7 @@ import { resetStore } from '../../api/client'
 import { casesQuery } from '../../api/queries'
 import { formatClock } from '../../lib/dates'
 import { demoNow } from '../../lib/demoClock'
+import { setIntroOpen } from '../../lib/introCard'
 import { Logo } from '../ui/Logo'
 import { Tooltip } from '../ui/Tooltip'
 
@@ -37,6 +38,10 @@ export function AppHeader() {
         <Tooltip content="Concept by Tyler Hagan · fictional data · Reset demo, top right, starts over">
           <button
             type="button"
+            onClick={() => {
+              setIntroOpen(true)
+              void navigate({ to: '/' })
+            }}
             className="rounded-tag bg-grey-tint px-2 py-0.5 text-[12.5px] font-semibold text-ink-2 hover:bg-line"
           >
             Concept
