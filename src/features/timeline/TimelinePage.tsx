@@ -103,7 +103,7 @@ export function TimelinePage() {
         </div>
         <dl className="flex gap-2.5">
           <CountTile label="At risk" value={atRisk.length} className="bg-red-tint text-red" />
-          <CountTile label="Needs a decision" value={needsDecision.length} className="bg-blue-tint text-blue" />
+          <CountTile label="Needs a decision" value={needsDecision.length} className="bg-[#e4e6eb] text-ink" />
           <CountTile label="On track" value={onTrack} className="bg-surface-2 text-ink" />
         </dl>
       </header>
@@ -269,28 +269,28 @@ function Footer({ cases }: { cases: Case[] }) {
   const offers = urgent?.providers?.offers.filter((o) => !o.confirmed).length ?? 0
 
   return (
-    <footer className="flex items-center justify-between gap-6 border-t border-line pt-4 text-[15px] text-body">
-      <ul aria-label="Key" className="flex items-center gap-6">
-        <li className="flex items-center gap-2">
+    <footer className="flex items-center justify-between gap-5 border-t border-line pt-4 text-[15px] whitespace-nowrap text-body">
+      <ul aria-label="Key" className="flex shrink-0 items-center gap-5">
+        <li className="flex shrink-0 items-center gap-2">
           <span aria-hidden className="h-2.5 w-7 rounded-full bg-ink" />
           Time in hospital so far
         </li>
-        <li className="flex items-center gap-2">
+        <li className="flex shrink-0 items-center gap-2">
           <span aria-hidden className="h-2.5 w-7 rounded-full bg-canvas-dim" />
           Remaining stay
         </li>
-        <li className="flex items-center gap-2">
+        <li className="flex shrink-0 items-center gap-2">
           <span aria-hidden className="size-4 rounded-full border-2 border-ink" />
           Planned discharge
         </li>
-        <li className="flex items-center gap-2">
+        <li className="flex shrink-0 items-center gap-2">
           <span aria-hidden className="size-4 rounded-full border-2 border-dashed border-red" />
           Offer, not confirmed
         </li>
       </ul>
 
       {urgent ? (
-        <p>
+        <p data-testid="risk-callout">
           <b className="font-semibold text-red">{urgent.patient.name}</b> leaves {weekdayLong(urgent.dischargeOn)},{' '}
           {p?.kind === 'offer' && p.gapDays > 0
             ? `but the ${offers === 1 ? 'only' : 'earliest'} offer starts ${weekdayLong(p.admitOn)}. `

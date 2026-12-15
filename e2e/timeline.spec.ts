@@ -28,6 +28,30 @@ test('timeline shows who leaves when, fits 1440×960 and has no accessibility vi
   expect(results.violations).toEqual([])
 })
 
+test('needs a decision uses the ink treatment, and the footer stays on one line', async ({ page }) => {
+  await page.goto('/timeline')
+  await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
+
+  // Blue is for the agent; a decision for the coordinator is ink.
+  const tile = page.locator('dl > div').filter({ hasText: 'Needs a decision' })
+  await expect(tile).toHaveCSS('background-color', 'rgb(228, 230, 235)')
+  await expect(tile).toHaveCSS('color', 'rgb(11, 11, 12)')
+
+  const singleLine = async (l: Locator) =>
+    l.evaluate((el) => el.getBoundingClientRect().height <= parseFloat(getComputedStyle(el).lineHeight) + 1)
+
+  const items = page.getByRole('list', { name: 'Key' }).getByRole('listitem')
+  await expect(items).toHaveCount(4)
+  // One line of 15px text is under 24px tall; a wrapped item would be about twice that.
+  for (const item of await items.all())
+    expect(await item.evaluate((el) => el.getBoundingClientRect().height)).toBeLessThan(24)
+  expect(await singleLine(page.getByTestId('risk-callout'))).toBe(true)
+
+  // Nothing pushed past the edge either.
+  const footer = page.locator('footer')
+  expect(await footer.evaluate((el) => el.scrollWidth <= el.clientWidth)).toBe(true)
+})
+
 test("timeline draws M. Wagner's 2-day gap from discharge to the offer, and only that one", async ({ page }) => {
   await page.goto('/timeline')
   const row = page.getByTestId('row-wagner')
