@@ -339,8 +339,8 @@ function FocusCase({ c, next, stackDepth, announce, onMoveCase, onApprove }: Foc
             <footer className="flex items-center justify-between gap-3 pt-1">
               <div className="flex min-w-0 flex-col gap-1">
                 <p id="approve-reason" className="text-[15px] whitespace-nowrap text-body">
-                  <b className="font-semibold text-ink">{decisionsLeftText(remaining)}.</b> The other{' '}
-                  {counts.confident} fields are ready.
+                  <b className="font-semibold text-ink">{decisionsLeftText(remaining)}.</b> The other {counts.confident}{' '}
+                  fields are ready.
                 </p>
                 {decide.isError && (
                   <p role="alert" className="text-sm font-medium text-red">

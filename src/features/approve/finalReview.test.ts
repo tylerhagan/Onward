@@ -68,9 +68,7 @@ describe('recipients', () => {
 
 describe('decisions table', () => {
   it("shows each of H. Muster's decisions as on board 06", () => {
-    expect(
-      decisionRows(decided()).map((r) => [r.field.label, r.suggested, r.chosen, r.outcome, r.basedOn]),
-    ).toEqual([
+    expect(decisionRows(decided()).map((r) => [r.field.label, r.suggested, r.chosen, r.outcome, r.basedOn])).toEqual([
       ['Discharge date', '22.12.2026', '22.12.2026', 'Accepted', 'Note, page 3'],
       ['Mobility', 'Independent, short distances', 'With assistance', 'Changed', 'Ward note, page 1'],
       ['Equipment needs', 'Not in the letter', 'Wheelchair, longer distances', 'Added', 'By you'],

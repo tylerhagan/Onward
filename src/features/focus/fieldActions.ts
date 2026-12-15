@@ -116,8 +116,7 @@ export function isChosen(action: FieldAction, decision: Decision | undefined) {
 }
 
 /** Cases that need the coordinator, most urgent first: the ones J and K move between. */
-export const needsYouQueue = (cases: Case[]) =>
-  cases.filter((c) => caseStatusMeta[c.status].needsYou).sort(byUrgency)
+export const needsYouQueue = (cases: Case[]) => cases.filter((c) => caseStatusMeta[c.status].needsYou).sort(byUrgency)
 
 /** Whether a case has a letter to review field by field (as opposed to a placement problem). */
 export const isReviewable = (c: Case) => c.status === 'check' || c.status === 'blocked'

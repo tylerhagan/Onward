@@ -74,8 +74,7 @@ function DecisionsTile({ c }: { c: Case }) {
   return (
     <Tile className="flex min-h-0 flex-col px-9 pt-8 pb-7">
       <span className="text-[15px] text-muted">
-        Final review ·{' '}
-        {sent ? `sent to ${c.providers?.contacted ?? 0} providers` : 'nothing has been sent'}
+        Final review · {sent ? `sent to ${c.providers?.contacted ?? 0} providers` : 'nothing has been sent'}
       </span>
       <h1 className="pt-2 text-[60px] leading-[0.95] font-bold tracking-[-0.05em]">
         {open > 0
@@ -83,8 +82,8 @@ function DecisionsTile({ c }: { c: Case }) {
           : `${sent ? 'Your' : 'Check your'} ${decidedByYou === 1 ? 'decision' : `${decidedByYou} decisions`}.`}
       </h1>
       <p className="max-w-[60ch] pt-3 text-[17px] leading-snug text-body">
-        {c.fields.length} fields extracted: {asSuggested.length} approved as suggested, {decidedByYou} decided by
-        you. Providers only see the final values.
+        {c.fields.length} fields extracted: {asSuggested.length} approved as suggested, {decidedByYou} decided by you.
+        Providers only see the final values.
       </p>
 
       <table className="mt-5 w-full text-left">
@@ -105,7 +104,12 @@ function DecisionsTile({ c }: { c: Case }) {
               <td className="py-4 pr-3 text-[16px] text-body">{r.suggested}</td>
               <td className="py-4 pr-3">
                 <span className="flex items-center gap-2.5">
-                  <span className={cn('rounded-tag px-2.5 py-1 text-[15px] font-semibold whitespace-nowrap', outcomeChip[r.outcome])}>
+                  <span
+                    className={cn(
+                      'rounded-tag px-2.5 py-1 text-[15px] font-semibold whitespace-nowrap',
+                      outcomeChip[r.outcome],
+                    )}
+                  >
                     {r.chosen}
                   </span>
                   <span className="text-[15px] text-muted">{r.outcome}</span>

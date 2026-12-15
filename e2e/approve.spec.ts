@@ -78,9 +78,7 @@ test('final review: nothing to send at 0 providers, with the reason', async ({ p
   await expect(send).toHaveAccessibleDescription('Tick at least one provider to send.')
 })
 
-test('final review: opened with decisions still open, it shows why and links back to focus mode', async ({
-  page,
-}) => {
+test('final review: opened with decisions still open, it shows why and links back to focus mode', async ({ page }) => {
   await page.goto('/cases/muster/approve')
   await expect(page.getByRole('heading', { level: 1, name: '3 decisions still open.' })).toBeVisible()
   const panel = page.getByRole('region', { name: 'Recipients' })

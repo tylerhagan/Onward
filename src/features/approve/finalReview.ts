@@ -117,7 +117,11 @@ export function approvalSteps(c: Case): Step[] {
   const open = decisionsRemaining(c)
   return c.steps.map((s) => {
     if (s.id === 'review')
-      return { ...s, state: open === 0 ? 'done' : 'current', detail: `${fields.length - open} of ${fields.length} decided` }
+      return {
+        ...s,
+        state: open === 0 ? 'done' : 'current',
+        detail: `${fields.length - open} of ${fields.length} decided`,
+      }
     if (s.id === 'send') return { ...s, state: open === 0 ? 'current' : 'upcoming', detail: 'Ready to approve' }
     return s
   })

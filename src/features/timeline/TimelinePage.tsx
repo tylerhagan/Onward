@@ -156,10 +156,7 @@ function Chart({ cases, range }: { cases: Case[]; range: TimelineRange }) {
       <div className="relative min-h-0 flex-1">
         <div aria-hidden className="pointer-events-none absolute inset-y-0 right-0 left-[250px] flex">
           {range.days.map((d) => (
-            <div
-              key={d.toISOString()}
-              className={cn('flex-1 border-l border-line', isWeekend(d) && 'bg-[#f3f4f6]')}
-            />
+            <div key={d.toISOString()} className={cn('flex-1 border-l border-line', isWeekend(d) && 'bg-[#f3f4f6]')} />
           ))}
           <div className="absolute inset-y-0 w-0.5 -translate-x-1/2 bg-blue" style={{ left: `${nowPct}%` }} />
         </div>
