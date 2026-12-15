@@ -273,7 +273,7 @@ function FieldsView({ c, selectedId, cardFor, registerRow, onSelectRow, onShowPr
                 ref={(el) => registerRow(f.id, el)}
                 className={cn(
                   'grid grid-cols-[28px_180px_minmax(0,1fr)_auto] items-center gap-3 rounded-control border-t border-line px-2 py-2.5 text-[15px]',
-                  f.id === selectedId && 'border-transparent bg-[#f7f9ff] ring-1 ring-blue',
+                  f.id === selectedId && 'border-transparent bg-surface-2',
                 )}
               >
                 <span

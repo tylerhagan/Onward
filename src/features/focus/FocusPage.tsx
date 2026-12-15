@@ -257,7 +257,7 @@ function FocusCase({ c, next, stackDepth, announce, onMoveCase, onApprove }: Foc
     <div className="flex min-w-0 flex-col gap-3">
       <div className="flex items-center justify-between gap-6 px-1 text-[15px] text-muted">
         <div className="flex items-center gap-4">
-          <span>
+          <span id="decided-count">
             Field decisions · {decided} of {fields.length} decided
           </span>
           <span aria-hidden className="flex gap-1">
@@ -332,11 +332,18 @@ function FocusCase({ c, next, stackDepth, announce, onMoveCase, onApprove }: Foc
               ))}
             </div>
 
-            <footer className="flex items-center justify-between gap-3 pt-1">
-              <div className="flex min-w-0 flex-col gap-1">
-                <p id="approve-reason" className="text-[15px] whitespace-nowrap text-body">
-                  <b className="font-semibold text-ink">{decisionsLeftText(remaining)}.</b> The other {counts.confident}{' '}
-                  fields are ready.
+            <footer className="flex items-center justify-between gap-6 pt-1">
+              <div className="flex min-w-0 flex-1 flex-col gap-1">
+                {/* The count lives in the progress line above; this says why Approve is locked. Wraps, never runs under the buttons. */}
+                <p id="approve-reason" className="text-[15px] leading-snug text-body">
+                  {remaining === 0 ? (
+                    <>
+                      <b className="font-semibold text-ink">All decided.</b> The other {counts.confident} fields are
+                      ready.
+                    </>
+                  ) : (
+                    'Decide the rest to approve.'
+                  )}
                 </p>
                 {decide.isError && (
                   <p role="alert" className="text-sm font-medium text-red">
@@ -354,7 +361,7 @@ function FocusCase({ c, next, stackDepth, announce, onMoveCase, onApprove }: Foc
                   ref={approveRef}
                   variant="primary"
                   disabled={remaining > 0}
-                  aria-describedby="approve-reason"
+                  aria-describedby="decided-count approve-reason"
                   aria-keyshortcuts="Enter"
                   onClick={tryApprove}
                   className="disabled:border-[#a9abb2] disabled:bg-[#a9abb2] disabled:opacity-100"

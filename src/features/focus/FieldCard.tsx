@@ -30,9 +30,8 @@ interface FieldCardProps {
   onCancelInput: () => void
   onPreviewSource: (source: SourceRef | null) => void
   /**
-   * Focus mode marks the active field with a fill and shows each option's key.
-   * The full review outlines the selected field in blue, to match its passage
-   * in the letter, and leaves keys out.
+   * Both modes mark the active field with the same grey fill. Focus mode shows
+   * each option's key; the full review leaves keys out and dashes missing fields.
    */
   look?: 'focus' | 'review'
 }
@@ -69,16 +68,15 @@ export function FieldCard({
         // The fill marks the active field. Focus on the card itself stays quiet,
         // so the only strong blue in a card is the selected option.
         'focus-visible:outline-1 focus-visible:outline-offset-0 focus-visible:outline-[#b9bdc6]',
-        review
-          ? active
-            ? 'border-blue bg-[#f7f9ff] ring-1 ring-blue'
-            : cn(
-                'bg-surface',
-                field.state === 'missing' && !field.decision ? 'border-dashed border-line-strong' : 'border-line',
-              )
-          : active
-            ? 'border-transparent bg-surface-2'
-            : 'border-line bg-surface',
+        // The same grey fill marks the active field in both modes; blue stays for the agent.
+        active
+          ? 'border-transparent bg-surface-2'
+          : cn(
+              'bg-surface',
+              review && field.state === 'missing' && !field.decision
+                ? 'border-dashed border-line-strong'
+                : 'border-line',
+            ),
       )}
     >
       <div className="flex items-center justify-between gap-4">

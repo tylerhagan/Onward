@@ -11,7 +11,7 @@ test('focus mode: decide every field by keyboard, then approve and move to the n
 
   // Locked, with the reason shown.
   await expect(approve).toBeDisabled()
-  await expect(page.getByText('3 decisions left.')).toBeVisible()
+  await expect(page.getByText('Field decisions · 0 of 3 decided')).toBeVisible()
   await expect(page.getByText('Next case: E. Schmidt, page 3 unreadable')).toBeVisible()
   await expect(new AxeBuilder({ page }).analyze().then((r) => r.violations)).resolves.toEqual([])
 

@@ -8,11 +8,11 @@ test('a refresh keeps the demo state, and "Reset demo" goes back to the example 
 
   await page.reload()
   await expect(page.getByText('Decided · 22.12.')).toBeVisible()
-  await expect(page.getByText('2 decisions left.')).toBeVisible()
+  await expect(page.getByText('Field decisions · 1 of 3 decided')).toBeVisible()
 
   await page.getByRole('button', { name: 'Reset demo' }).click()
   await expect(page).toHaveURL(/\/$/)
   await page.getByRole('link', { name: 'H. Muster' }).click()
-  await expect(page.getByText('3 decisions left.')).toBeVisible()
+  await expect(page.getByText('Field decisions · 0 of 3 decided')).toBeVisible()
   await expect(page.getByText('Decided · 22.12.')).toHaveCount(0)
 })

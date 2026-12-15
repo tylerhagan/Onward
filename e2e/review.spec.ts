@@ -48,7 +48,7 @@ test('full review: a field and its passage point at each other, both ways', asyn
   await expect(page.getByRole('button', { name: 'Continue to final review →' })).toBeDisabled()
   await page.getByRole('link', { name: 'Focus on the 2' }).click()
   await expect(page).toHaveURL(/\/cases\/muster$/)
-  await expect(page.getByText('2 decisions left', { exact: false }).first()).toBeVisible()
+  await expect(page.getByText('Field decisions · 1 of 3 decided')).toBeVisible()
 })
 
 test('failed page: only its fields wait, and a retry brings them back as ordinary decisions', async ({ page }) => {
