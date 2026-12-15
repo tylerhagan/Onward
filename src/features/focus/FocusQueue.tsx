@@ -2,7 +2,7 @@ import { Link } from '@tanstack/react-router'
 import { Kbd } from '../../components/ui/Kbd'
 import { Tag } from '../../components/ui/Tag'
 import type { Case } from '../../data/types'
-import { nextActionRoute } from '../../lib/caseLinks'
+import { focusQueueRoute } from '../../lib/caseLinks'
 import { cn } from '../../lib/cn'
 import { decisionsRemaining } from '../../lib/decisions'
 import { placementOf } from '../../lib/placement'
@@ -62,7 +62,7 @@ export function FocusQueue({ cases, currentId }: { cases: Case[]; currentId: str
             <li key={c.id}>
               {caseStatusMeta[c.status].needsYou ? (
                 <Link
-                  to={nextActionRoute(c)}
+                  to={focusQueueRoute(c)}
                   params={{ caseId: c.id }}
                   aria-current={current ? 'page' : undefined}
                   className={cn(row, !current && 'hover:bg-white/50')}

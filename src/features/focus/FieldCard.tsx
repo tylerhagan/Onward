@@ -28,6 +28,12 @@ interface FieldCardProps {
   onSubmitInput: (decision: Decision) => void
   onCancelInput: () => void
   onPreviewSource: (source: SourceRef | null) => void
+  /**
+   * Focus mode marks the active field with a fill and shows each option's key.
+   * The full review outlines the selected field in blue, to match its passage
+   * in the letter, and leaves keys out.
+   */
+  look?: 'focus' | 'review'
 }
 
 /** One field that needs a person: the agent's suggestion with its reason, then every option on a key. */
@@ -42,7 +48,9 @@ export function FieldCard({
   onSubmitInput,
   onCancelInput,
   onPreviewSource,
+  look = 'focus',
 }: FieldCardProps) {
+  const review = look === 'review'
   const titleId = useId()
   const tag = fieldTag(field)
   const lead = suggestionLead(field)
@@ -53,13 +61,23 @@ export function FieldCard({
       ref={cardRef}
       tabIndex={-1}
       aria-labelledby={titleId}
+      aria-current={review && active ? true : undefined}
       onFocus={onActivate}
       className={cn(
         'flex flex-col gap-2 rounded-tile border p-5 transition-colors',
         // The fill marks the active field. Focus on the card itself stays quiet,
         // so the only strong blue in a card is the selected option.
         'focus-visible:outline-1 focus-visible:outline-offset-0 focus-visible:outline-[#b9bdc6]',
-        active ? 'border-transparent bg-surface-2' : 'border-line bg-surface',
+        review
+          ? active
+            ? 'border-blue bg-[#f7f9ff] ring-1 ring-blue'
+            : cn(
+                'bg-surface',
+                field.state === 'missing' && !field.decision ? 'border-dashed border-line-strong' : 'border-line',
+              )
+          : active
+            ? 'border-transparent bg-surface-2'
+            : 'border-line bg-surface',
       )}
     >
       <div className="flex items-center justify-between gap-4">
@@ -84,7 +102,7 @@ export function FieldCard({
             <button
               key={a.key}
               type="button"
-              aria-keyshortcuts={a.key}
+              aria-keyshortcuts={review ? undefined : a.key}
               aria-pressed={a.kind === 'decide' ? chosen : undefined}
               onClick={() => onAction(a)}
               onFocus={() => source && onPreviewSource(source)}
@@ -92,19 +110,22 @@ export function FieldCard({
               onMouseEnter={() => source && onPreviewSource(source)}
               onMouseLeave={() => source && onPreviewSource(null)}
               className={cn(
-                'flex items-center gap-2.5 rounded-control border bg-surface py-2 pr-3.5 pl-2.5 text-[15px] font-medium text-ink transition-colors',
+                'flex items-center gap-2.5 rounded-control border bg-surface py-2 pr-3.5 text-[15px] font-medium text-ink transition-colors',
+                review ? 'pl-3.5' : 'pl-2.5',
                 chosen ? 'border-blue ring-1 ring-blue' : 'border-line-strong hover:border-ink',
               )}
             >
-              <kbd
-                aria-hidden
-                className={cn(
-                  'inline-flex h-[22px] min-w-[22px] items-center justify-center rounded-md border px-1.5 font-sans text-[12.5px] font-semibold',
-                  chosen ? 'border-blue text-blue' : 'border-[#c9cbd1] text-ink',
-                )}
-              >
-                {a.key}
-              </kbd>
+              {!review && (
+                <kbd
+                  aria-hidden
+                  className={cn(
+                    'inline-flex h-[22px] min-w-[22px] items-center justify-center rounded-md border px-1.5 font-sans text-[12.5px] font-semibold',
+                    chosen ? 'border-blue text-blue' : 'border-[#c9cbd1] text-ink',
+                  )}
+                >
+                  {a.key}
+                </kbd>
+              )}
               {a.label}
               {a.kind === 'decide' && a.suggested && (
                 <span className="rounded-md bg-blue-tint px-1.5 py-0.5 text-[13px] font-semibold text-blue">

@@ -6,7 +6,7 @@ Onward is a portfolio prototype by Tyler Hagan for a Senior AI Product Designer 
 
 The design source of truth is the "Final flow" page of the Onward design canvas (ten boards: 01 Overview, 02 Timeline, 03 Focus mode, 04 Full review, 05 Partial failure, 06 Final review and approval, 07 Patterns, 08 Wagner: closing the gap, 09 Offer withdrawn, 10 What the agent may do). Build screens to match it.
 
-The board images in `docs/design/` (see its README) are the visual source of truth: match layout, hierarchy, copy and status colours closely. Where their example data differs from `src/data/cases.ts`, the data file wins.
+The board images in `docs/design/` (see its README) are the reference for layout and look: match layout, hierarchy and status colours closely. The code is the source of truth for wording: don't change working copy to match a board, just mention big differences. Where their example data differs from `src/data/cases.ts`, the data file wins.
 
 ## Why this stack
 

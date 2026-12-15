@@ -22,7 +22,7 @@ Designed and built by [Tyler Hagan](https://tylerhagan.co.uk) as a portfolio pie
 | Focus mode                  | Built   |
 | Timeline                    | Built   |
 | Approval gate               | Built   |
-| Full review                 | Planned |
+| Full review                 | Built   |
 | Placement and replanning    | Built   |
 | Agent permissions           | Built   |
 | Pattern library (Storybook) | Planned |
@@ -34,6 +34,7 @@ Designed and built by [Tyler Hagan](https://tylerhagan.co.uk) as a portfolio pie
 - Sending is mocked: "Send referral" records the chosen providers on the case in memory and nothing leaves the browser. Provider matches are fictional example data. Withdrawing a referral is described but not built yet.
 - Placement replanning is scripted. M. Wagner's options, the agent's trail and the providers it "re-checks" are example data in `src/data/placement.ts`; ranking and the replan itself are real functions in `src/lib/replan.ts`, checked against the agent's permissions. "Simulate: offer withdrawn" is a demo control, and providers confirm a place the moment you approve, so the overview and timeline update straight away.
 - The audit log is example data (`agentEvents` in `src/data/cases.ts`) plus entries the demo adds as you go: sending a referral, approving a placement option, the agent's replan after a withdrawal. Every entry names an action from `AGENT_PERMISSIONS`, so the log shows the permission it acted under. It lives in sessionStorage with the rest of the demo state.
+- The unreadable page is scripted. "Retry page 3" on E. Schmidt's letter always succeeds and returns example fields from `src/data/cases.ts`; "Upload clearer copy" is not built and says so.
 - The AI extraction is **not** live. Extracted fields come from scripted example data, served through a mock API with realistic latency so loading, polling and failure states are exercised honestly.
 
 ## Stack

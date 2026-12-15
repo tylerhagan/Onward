@@ -135,6 +135,75 @@ const schmidtFields: ExtractedField[] = [
   confident('diagnosis', 'Diagnosis', 'Distal radius fracture, right', 1, 'Distale Radiusfraktur rechts'),
   confident('aftercare', 'Aftercare type', 'Nursing home, long-term', 1, 'Vollstationäre Pflege empfohlen'),
   confident('care-level', 'Care level', 'Pflegegrad 4', 2, 'Pflegegrad 4'),
+  confident(
+    'cast',
+    'Cast care',
+    'Forearm cast for 6 weeks, check on 22.12.',
+    2,
+    'Unterarmgips für 6 Wochen, Kontrolle am 22.12.',
+  ),
+  confident('pain', 'Pain relief', 'Metamizole 500 mg as needed', 4, 'Metamizol 500 mg bei Bedarf'),
+  confident('cognition', 'Cognition', 'Mild dementia, oriented to person', 2, 'Leichte Demenz, zur Person orientiert'),
+  confident('continence', 'Continence', 'Continent', 2, 'Kontinent'),
+  confident('insurance', 'Insurance', 'Statutory', 1, 'Versicherung: gesetzlich'),
+  confident('diet', 'Diet', 'Soft food, diabetic', 4, 'Kost: weich, diabetesgerecht'),
+  confident('allergies', 'Allergies', 'Penicillin', 1, 'Allergie: Penicillin'),
+]
+
+/** Demo only: page 3 read on a retry. The held fields come back as ordinary decisions, each with its source. */
+const schmidtPage3 = {
+  dischargeConfirmed: { page: 3, quote: 'Entlassung wie geplant am 18.12.2026', label: 'Discharge plan' },
+  walkingFrame: { page: 2, quote: 'Mobil mit Rollator, Begleitung empfohlen', label: 'Ward note' },
+  walkingStick: { page: 3, quote: 'Physiotherapie: kurze Strecken mit Gehstock selbstständig', label: 'Physio note' },
+  ramiprilListed: { page: 4, quote: 'Ramipril 5 mg 1x täglich', label: 'Medication list' },
+  ramiprilPaused: { page: 3, quote: 'Ramipril pausiert wegen niedrigem Blutdruck', label: 'Note' },
+}
+
+const schmidtReread: ExtractedField[] = [
+  {
+    id: 'discharge-date',
+    label: 'Discharge date',
+    state: 'confident',
+    value: '18.12.2026',
+    sources: [schmidtPage3.dischargeConfirmed],
+  },
+  {
+    id: 'mobility',
+    label: 'Mobility',
+    state: 'check',
+    reason: 'Walking frame with someone nearby on page 2, a walking stick alone on page 3.',
+    suggestion: {
+      optionId: 'stick',
+      reason: 'The physio note on page 3 is newer than the ward note on page 2.',
+    },
+    sources: [schmidtPage3.walkingFrame, schmidtPage3.walkingStick],
+    options: [
+      { id: 'frame', label: 'Walking frame, with someone nearby', source: schmidtPage3.walkingFrame },
+      { id: 'stick', label: 'Walking stick, short distances alone', source: schmidtPage3.walkingStick },
+    ],
+  },
+  {
+    id: 'contacts',
+    label: 'Care contacts',
+    state: 'missing',
+    reason: "Page 3 is readable now but names no contact person. That doesn't mean there is none.",
+    sources: [],
+  },
+  {
+    id: 'medication-changes',
+    label: 'Medication changes',
+    state: 'check',
+    reason: 'Page 4 lists ramipril; a note on page 3 says it is paused.',
+    suggestion: {
+      optionId: 'paused',
+      reason: 'The note on page 3 gives a reason and is dated after the list.',
+    },
+    sources: [schmidtPage3.ramiprilListed, schmidtPage3.ramiprilPaused],
+    options: [
+      { id: 'continue', label: 'Continue ramipril 5 mg daily', source: schmidtPage3.ramiprilListed },
+      { id: 'paused', label: 'Ramipril paused, low blood pressure', source: schmidtPage3.ramiprilPaused },
+    ],
+  },
 ]
 
 export const cases: Case[] = [
@@ -197,7 +266,13 @@ export const cases: Case[] = [
     summary: 'Page 3 unreadable',
     steps: steps('blocked', '3 of 4 pages', 'done', '10 found · 4 paused', 'upcoming', 'Waiting'),
     fields: schmidtFields,
-    document: { name: 'Entlassbrief.pdf', pages: 4, unreadablePages: [3] },
+    document: {
+      name: 'Entlassbrief.pdf',
+      pages: 4,
+      unreadablePages: [3],
+      unreadableReason: 'Low-quality fax scan. Too faint to extract anything safely.',
+      reread: { page: 3, fields: schmidtReread },
+    },
     providers: {
       contacted: 0,
       replied: 0,

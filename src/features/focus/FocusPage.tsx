@@ -7,7 +7,7 @@ import { Button } from '../../components/ui/Button'
 import { Tile } from '../../components/ui/Tile'
 import { NOW } from '../../data/cases'
 import type { Case, Decision, ExtractedField, SourceRef } from '../../data/types'
-import { nextActionRoute } from '../../lib/caseLinks'
+import { focusQueueRoute } from '../../lib/caseLinks'
 import { cn } from '../../lib/cn'
 import { daysUntil } from '../../lib/dates'
 import {
@@ -19,7 +19,7 @@ import {
   reviewFields,
 } from '../../lib/decisions'
 import { FieldCard } from './FieldCard'
-import { caseActions, isChosen, isReviewable, needsYouQueue, nextToReview, type FieldAction } from './fieldActions'
+import { caseActions, currentSource, isReviewable, needsYouQueue, nextToReview, type FieldAction } from './fieldActions'
 import { FocusQueue } from './FocusQueue'
 import { SourcePanel } from './SourcePanel'
 
@@ -54,7 +54,7 @@ export function FocusPage() {
 
   const goTo = (c: Case, message: string) => {
     setAnnouncement(message)
-    void navigate({ to: nextActionRoute(c), params: { caseId: c.id } })
+    void navigate({ to: focusQueueRoute(c), params: { caseId: c.id } })
   }
 
   const moveCase = (step: 1 | -1) => {
@@ -249,13 +249,7 @@ function FocusCase({ c, next, stackDepth, announce, onMoveCase, onApprove }: Foc
   }, [])
 
   // The source follows focus: a hovered or focused option first, then what was chosen, then the suggestion.
-  const activeActions = active ? (actions.get(active.id) ?? []) : []
-  const sourceOf = (a: FieldAction | undefined) => (a?.kind === 'decide' ? a.source : undefined)
-  const source =
-    preview ??
-    sourceOf(activeActions.find((a) => isChosen(a, active?.decision))) ??
-    sourceOf(activeActions.find((a) => a.kind === 'decide' && a.suggested)) ??
-    active?.sources[0]
+  const source = currentSource(active, active ? (actions.get(active.id) ?? []) : [], preview)
 
   return (
     <div className="flex min-w-0 flex-col gap-3">

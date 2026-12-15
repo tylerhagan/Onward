@@ -18,6 +18,7 @@ export const useDecideField = (caseId: string) => {
     onSuccess: (updated) => {
       qc.setQueryData(caseQuery(caseId).queryKey, updated)
       void qc.invalidateQueries({ queryKey: ['cases'], exact: true })
+      void qc.invalidateQueries({ queryKey: ['events'], exact: true })
     },
   })
 }
@@ -39,6 +40,12 @@ export const useApprovePlacementOption = (caseId: string) =>
 
 export const useSimulateOfferWithdrawn = (caseId: string) =>
   useCaseMutation(caseId, () => api.simulateOfferWithdrawn(caseId))
+
+export const useRetryPage = (caseId: string) => useCaseMutation(caseId, () => api.retryPage(caseId))
+
+export const useSkipPage = (caseId: string) => useCaseMutation(caseId, () => api.skipPage(caseId))
+
+export const useApproveConfident = (caseId: string) => useCaseMutation(caseId, () => api.approveConfident(caseId))
 
 export const useApproveCase = (caseId: string) => {
   const qc = useQueryClient()

@@ -2,6 +2,7 @@ import { agentEvents, NOW, cases as seed } from '../data/cases'
 import type { AgentEvent, Case, Decision } from '../data/types'
 import { formatTime } from '../lib/dates'
 import { sendBlocker } from '../lib/decisions'
+import { approveConfident, failedPage, rereadPage, skipPage } from '../lib/pages'
 import { approvalEvents, approveOption, withdrawalEvents, withdrawOffer, type NewAgentEvent } from '../lib/replan'
 
 /**
@@ -165,6 +166,38 @@ export const api = {
       log(withdrawalEvents(c))
       return next
     })
+  },
+
+  /** Demo only: the agent re-reads the failed page, and this time it can. */
+  async retryPage(caseId: string): Promise<Case> {
+    await wait(LATENCY_MS * 3)
+    return replace(caseId, (c) => {
+      const page = failedPage(c)
+      const next = rereadPage(c)
+      const back = next.fields.filter((f) => c.fields.find((x) => x.id === f.id)?.state === 'onHold')
+      const open = back.filter((f) => f.state !== 'confident').length
+      log([
+        {
+          at: formatTime(NOW),
+          caseId,
+          action: 'Read discharge letters',
+          text: `Re-read page ${page} of ${c.patient.name}'s letter. ${back.length} held fields are back, ${open} for you to decide.`,
+        },
+      ])
+      return next
+    })
+  },
+
+  /** The coordinator goes on without the unreadable page. Nothing is guessed: the held fields stay open. */
+  async skipPage(caseId: string): Promise<Case> {
+    await wait()
+    return replace(caseId, skipPage)
+  },
+
+  /** "Approve all": confirm the fields the agent was confident about. */
+  async approveConfident(caseId: string): Promise<Case> {
+    await wait()
+    return replace(caseId, approveConfident)
   },
 }
 

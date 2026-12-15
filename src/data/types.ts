@@ -109,7 +109,14 @@ export interface Case {
   document: {
     name: string
     pages: number
+    /** Pages the agent could not read. Fields that may depend on them go on hold. */
     unreadablePages: number[]
+    /** Why a page could not be read, in plain words. */
+    unreadableReason?: string
+    /** Unreadable pages the coordinator chose to go on without. They stay visible as a gap. */
+    skippedPages?: number[]
+    /** Demo only: what a successful re-read of an unreadable page returns, field by field. */
+    reread?: { page: number; fields: ExtractedField[] }
   }
   providers?: {
     contacted: number

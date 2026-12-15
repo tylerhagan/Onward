@@ -115,6 +115,25 @@ export function isChosen(action: FieldAction, decision: Decision | undefined) {
   return 'value' in a && 'value' in decision ? a.value === decision.value : true
 }
 
+/**
+ * The passage to show for a field: a hovered or focused option first, then
+ * what was chosen, then the suggestion, then the field's first source.
+ * Focus mode and the full review share it, so evidence follows the same rule in both.
+ */
+export function currentSource(
+  field: ExtractedField | undefined,
+  actions: FieldAction[],
+  preview: SourceRef | null,
+): SourceRef | undefined {
+  const sourceOf = (a: FieldAction | undefined) => (a?.kind === 'decide' ? a.source : undefined)
+  return (
+    preview ??
+    sourceOf(actions.find((a) => isChosen(a, field?.decision))) ??
+    sourceOf(actions.find((a) => a.kind === 'decide' && a.suggested)) ??
+    field?.sources[0]
+  )
+}
+
 /** Cases that need the coordinator, most urgent first: the ones J and K move between. */
 export const needsYouQueue = (cases: Case[]) => cases.filter((c) => caseStatusMeta[c.status].needsYou).sort(byUrgency)
 
