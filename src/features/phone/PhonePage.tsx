@@ -7,18 +7,20 @@ import { usePageTitle } from '../../lib/usePageTitle'
 export const CASE_STUDY_URL = ''
 const PORTFOLIO_URL = 'https://tylerhagan.co.uk'
 
-/** Optional screen recording. Drop a file at public/demo.mp4 and it appears; without one the slot stays hidden. */
-const DEMO_VIDEO = '/demo.mp4'
+/** A screenshot of the overview. Replace public/overview.png to update it; if the file is missing the slot stays hidden. */
+const OVERVIEW_SHOT = '/overview.png'
+const OVERVIEW_ALT =
+  'The Onward overview on a desktop. A blue panel says three cases need you, led by M. Wagner, who leaves Thursday with a 2-day gap. Below it the discharge queue lists six patients, most urgent first, with the agent’s log in the margin beside it.'
 
 type CopyState = 'idle' | 'copied' | 'failed'
 
 /**
  * Shown instead of the app below 900px wide. The prototype's screens put the letter beside the decisions,
- * which needs a desktop, so a phone gets the idea, an optional video and a way to send the link onwards.
+ * which needs a desktop, so a phone gets the idea, a screenshot of the overview and a way to send the link onwards.
  */
 export function PhonePage() {
   usePageTitle()
-  const [video, setVideo] = useState<'loading' | 'ready' | 'missing'>('loading')
+  const [shot, setShot] = useState<'loading' | 'ready' | 'missing'>('loading')
   const [copy, setCopy] = useState<CopyState>('idle')
   const link = window.location.href
 
@@ -55,20 +57,21 @@ export function PhonePage() {
           </p>
         </section>
 
-        {video !== 'missing' && (
-          <figure hidden={video !== 'ready'} className="overflow-hidden rounded-tile bg-ink">
-            <video
-              src={DEMO_VIDEO}
-              controls
-              muted
-              playsInline
-              preload="metadata"
-              aria-label="Screen recording of the prototype"
-              onLoadedMetadata={() => setVideo('ready')}
-              onError={() => setVideo('missing')}
-              className="block aspect-video w-full"
-            />
-            <figcaption className="px-5 py-3 text-small text-white">A short walk through the prototype.</figcaption>
+        {shot !== 'missing' && (
+          <figure hidden={shot !== 'ready'} className="flex flex-col gap-2">
+            <a href={OVERVIEW_SHOT} className="block overflow-hidden rounded-tile border border-line bg-surface">
+              <img
+                src={OVERVIEW_SHOT}
+                alt={OVERVIEW_ALT}
+                width={1283}
+                height={1026}
+                onLoad={() => setShot('ready')}
+                onError={() => setShot('missing')}
+                className="block h-auto w-full"
+              />
+              <span className="sr-only"> (opens full size)</span>
+            </a>
+            <figcaption className="px-2 text-small text-muted">The overview on a desktop. Tap to open full size.</figcaption>
           </figure>
         )}
 

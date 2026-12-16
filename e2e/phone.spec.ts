@@ -28,8 +28,14 @@ test.describe('below 900px wide', () => {
     await expect(page.getByRole('navigation')).toHaveCount(0)
     await expect(page.getByText('H. Muster')).toHaveCount(0)
 
-    // There is no public/demo.mp4 in the repo, so the video slot stays hidden.
-    await expect(page.locator('video')).toHaveCount(0)
+    // A screenshot of the overview stands in for the app, and a tap opens it full size.
+    const shot = page.getByRole('img', { name: /The Onward overview on a desktop/ })
+    await expect(shot).toBeVisible()
+    await expect(page.getByRole('link', { name: /The Onward overview on a desktop.*\(opens full size\)/ })).toHaveAttribute(
+      'href',
+      '/overview.png',
+    )
+    expect(await shot.evaluate((img) => getComputedStyle(img.parentElement as HTMLElement).borderRadius)).toBe('20px')
 
     await page.getByRole('button', { name: 'Copy link' }).click()
     await expect(page.getByRole('button', { name: 'Link copied' })).toBeVisible()
@@ -47,4 +53,12 @@ test('the app returns at 900px wide', async ({ page }) => {
   await page.setViewportSize({ width: 900, height: 800 })
   await expect(page.getByRole('heading', { name: 'Best on a desktop' })).toHaveCount(0)
   await expect(page.getByRole('navigation')).toBeVisible()
+})
+
+test('phone: without the screenshot file, its slot stays hidden', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 })
+  await page.route('**/overview.png', (route) => route.fulfill({ status: 404 }))
+  await page.goto('/')
+  await expect(page.getByRole('heading', { name: 'Best on a desktop' })).toBeVisible()
+  await expect(page.locator('figure')).toHaveCount(0)
 })
