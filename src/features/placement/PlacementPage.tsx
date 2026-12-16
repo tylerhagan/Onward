@@ -1,6 +1,7 @@
 import { DesignNote } from '../../components/ui/DesignNote'
 import { useSuspenseQuery } from '@tanstack/react-query'
 import { getRouteApi, Link } from '@tanstack/react-router'
+import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
 import { useEffect, useRef, useState, type RefObject } from 'react'
 import { caseQuery, useApprovePlacementOption, useSimulateOfferWithdrawn } from '../../api/queries'
 import { CaseBar } from '../../components/layout/CaseBar'
@@ -12,6 +13,7 @@ import type { Case, PlacementOption, PlacementPlan, Step, TrailEntry } from '../
 import { nextActionRoute } from '../../lib/caseLinks'
 import { cn } from '../../lib/cn'
 import { daysUntil, proseDate, weekdayLong } from '../../lib/dates'
+import { setClockOverride, useClockOverride } from '../../lib/demoClock'
 import { permissionLabel, permissionTone } from '../../lib/permissions'
 import { placementOf } from '../../lib/placement'
 import { casePermissions, rankOptions } from '../../lib/replan'
@@ -74,17 +76,31 @@ function Placement({ c, plan }: { c: Case; plan: PlacementPlan }) {
   const [reviewing, setReviewing] = useState<PlacementOption | null>(null)
   const [announcement, setAnnouncement] = useState('')
   const headingRef = useRef<HTMLHeadingElement>(null)
+  const listRef = useRef<HTMLOListElement>(null)
+  const replan = useReplanSequence()
+  // A landed replan moves focus to the new top option, once the new plan is on screen and the list is live again.
+  // By id: cards on their way out are still in the DOM for a moment.
+  const focusOnLanding = useRef<string | null>(null)
+  useEffect(() => {
+    const id = focusOnLanding.current
+    const target = id && listRef.current?.querySelector<HTMLElement>(`[data-focus-target="${CSS.escape(id)}"]`)
+    if (!target) return
+    focusOnLanding.current = null
+    target.focus()
+  })
 
   // A new state gets a new headline: move focus there so keyboard and screen reader users land on it.
+  // A replan is the exception: focus waits for the new top option (see useReplanSequence).
   const lastState = useRef(plan.state)
   useEffect(() => {
     if (plan.state !== lastState.current) {
       lastState.current = plan.state
-      headingRef.current?.focus()
+      if (plan.state !== 'withdrawn') headingRef.current?.focus()
     }
   }, [plan.state])
 
   const options = rankOptions(plan.options)
+  const shown = replan.shown(options, plan)
   const decided = plan.decided ? plan.options.find((o) => o.id === plan.decided?.optionId) : undefined
 
   const onApprove = (option: PlacementOption) =>
@@ -96,13 +112,20 @@ function Placement({ c, plan }: { c: Case; plan: PlacementPlan }) {
       },
     })
 
-  const onSimulate = () =>
+  const onSimulate = () => {
+    const before = options
     simulate.mutate(undefined, {
-      onSuccess: (updated) =>
-        setAnnouncement(
-          `Plan changed: the offer was withdrawn. The agent prepared ${updated.placement?.options.length ?? 0} new options.`,
-        ),
+      onSuccess: (updated) => {
+        const next = updated.placement
+        if (!next) return
+        replan.play(before, next, () => {
+          const top = rankOptions(next.options)[0]
+          if (top) setAnnouncement(`Options re-ranked. Suggested: ${top.title}.`)
+          focusOnLanding.current = top?.id ?? null
+        })
+      },
     })
+  }
 
   return (
     <div className="flex min-h-0 flex-1 flex-col gap-3.5">
@@ -130,27 +153,53 @@ function Placement({ c, plan }: { c: Case; plan: PlacementPlan }) {
               <div className="relative">
                 <DesignNote screen="placement" id="options" className="top-5 -left-8" />
                 <ol
+                  ref={listRef}
                   aria-label="Options, best first"
+                  inert={replan.phase !== null}
                   className={cn('flex flex-col gap-2.5', plan.state === 'gap' && 'pt-5')}
                 >
-                  {options.map((o, i) => (
-                    <OptionCard
-                      key={o.id}
-                      option={o}
-                      rank={i + 1}
-                      suggested={i === 0}
-                      compact={plan.state === 'withdrawn'}
-                      approvedAt={plan.done.find((d) => d.optionId === o.id)?.at}
-                      onOpen={setReviewing}
-                    />
-                  ))}
+                  <AnimatePresence initial={false} mode="popLayout">
+                    {replan.phase === 'rechecking' && (
+                      <motion.li
+                        key="rechecking"
+                        initial={{ opacity: 0 }}
+                        animate={{ opacity: 1 }}
+                        exit={{ opacity: 0, transition: { duration: 0.15 } }}
+                        className="flex items-center gap-3 rounded-tile border-2 border-dashed border-blue bg-blue-tint px-6 py-6 text-[17px] font-semibold text-blue"
+                      >
+                        <span aria-hidden className="size-2.5 animate-pulse rounded-full bg-blue" />
+                        Re-checking providers…
+                      </motion.li>
+                    )}
+                    {shown.map(({ option: o, withdrawn }, i) => (
+                      <OptionCard
+                        key={o.id}
+                        option={o}
+                        rank={i + 1}
+                        suggested={replan.phase === null && i === 0}
+                        withdrawn={withdrawn}
+                        arriving={replan.phase === 'settling' && i === 0}
+                        still={replan.still}
+                        focusTarget={replan.phase === null && i === 0}
+                        compact={plan.state === 'withdrawn'}
+                        approvedAt={plan.done.find((d) => d.optionId === o.id)?.at}
+                        onOpen={setReviewing}
+                      />
+                    ))}
+                  </AnimatePresence>
                 </ol>
               </div>
             </>
           )}
         </Tile>
 
-        <AgentColumn c={c} plan={plan} simulating={simulate.isPending} onSimulate={onSimulate} />
+        <AgentColumn
+          c={c}
+          plan={plan}
+          until={replan.clock}
+          simulating={simulate.isPending || replan.phase !== null}
+          onSimulate={onSimulate}
+        />
       </div>
 
       <ReviewDialog
@@ -168,6 +217,67 @@ function Placement({ c, plan }: { c: Case; plan: PlacementPlan }) {
 }
 
 type HeadingRef = RefObject<HTMLHeadingElement | null>
+
+type ReplanPhase = 'withdrawing' | 'rechecking' | 'settling'
+
+/** When each phase starts, in ms after the withdrawal comes back. The whole sequence stays under 1.8 s. */
+const REPLAN_AT = { rechecking: 450, settling: 1050, landed: 1600 } as const
+
+/**
+ * The one designed transition: the agent re-ranking after an offer is withdrawn, as a sequence rather than a swap.
+ * The withdrawn options dim and leave, the agent re-checks (blue, its colour), then the new order settles with the
+ * new top option arriving last. The header clock and the trail step through the agent's times alongside.
+ * With prefers-reduced-motion it is an instant swap to the same end state.
+ */
+function useReplanSequence() {
+  const reduce = useReducedMotion() ?? false
+  const [run, setRun] = useState<{ phase: ReplanPhase; before: PlacementOption[]; provider: string } | null>(null)
+  const timers = useRef<number[]>([])
+  const clock = useClockOverride()
+
+  // Leaving mid-sequence: stop it and hand the header back to the demo clock.
+  useEffect(
+    () => () => {
+      timers.current.forEach(clearTimeout)
+      setClockOverride(null)
+    },
+    [],
+  )
+
+  function play(before: PlacementOption[], next: PlacementPlan, onLanded: () => void) {
+    const w = next.withdrawal
+    if (reduce || !w) {
+      onLanded()
+      return
+    }
+    const at = (ms: number, step: () => void) => timers.current.push(window.setTimeout(step, ms))
+    setRun({ phase: 'withdrawing', before, provider: w.provider })
+    setClockOverride(w.at)
+    at(REPLAN_AT.rechecking, () => {
+      setRun((r) => r && { ...r, phase: 'rechecking' })
+      setClockOverride(w.recheckedAt)
+    })
+    at(REPLAN_AT.settling, () => {
+      setRun((r) => r && { ...r, phase: 'settling' })
+      setClockOverride(w.notes[0]?.at ?? w.recheckedAt)
+    })
+    at(REPLAN_AT.landed, () => {
+      setRun(null)
+      setClockOverride(null)
+      onLanded()
+    })
+  }
+
+  /** The cards to show for the current phase. */
+  function shown(options: PlacementOption[], plan: PlacementPlan): { option: PlacementOption; withdrawn?: boolean }[] {
+    if (!run || run.phase === 'settling' || plan.state !== 'withdrawn') return options.map((option) => ({ option }))
+    const gone = (o: PlacementOption) => o.reliesOn === run.provider
+    if (run.phase === 'withdrawing') return run.before.map((option) => ({ option, withdrawn: gone(option) }))
+    return run.before.filter((o) => !gone(o)).map((option) => ({ option }))
+  }
+
+  return { phase: run?.phase ?? null, still: reduce, clock: run ? clock : null, play, shown }
+}
 
 function GapHeader({
   c,
@@ -326,22 +436,26 @@ const listText = (actions: string[]) =>
 function AgentColumn({
   c,
   plan,
+  until,
   simulating,
   onSimulate,
 }: {
   c: Case
   plan: PlacementPlan
+  /** While the replan plays: show only the trail up to this time, so it keeps step with the header clock. */
+  until: string | null
   simulating: boolean
   onSimulate: () => void
 }) {
+  const trail = until ? plan.trail.filter((t) => t.at <= until) : plan.trail
   // Show this phase's work; earlier steps fold away.
   const phaseStart =
     plan.state === 'withdrawn'
-      ? plan.trail.findIndex((t) => t.at === plan.withdrawal?.at)
-      : Math.max(0, plan.trail.length - 6)
+      ? trail.findIndex((t) => t.at === plan.withdrawal?.at)
+      : Math.max(0, trail.length - 6)
   const start = Math.max(0, phaseStart)
-  const earlier = plan.trail.slice(0, start)
-  const recent = plan.trail.slice(start)
+  const earlier = trail.slice(0, start)
+  const recent = trail.slice(start)
   const daysLeft = daysUntil(c.dischargeOn, NOW)
 
   return (

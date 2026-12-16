@@ -35,29 +35,65 @@ test('placement: the agent ranks four ways to close the gap and marks one Sugges
   await expect(dialog).toBeHidden()
 })
 
-test('placement: offer withdrawn, the agent cancels its own drafts and re-ranks', async ({ page }) => {
+/** Simulates the withdrawal and waits for the replan to land. Returns what the screen ends on, for comparing. */
+async function withdrawAndLand(page: Page, whilePlaying?: () => Promise<void>) {
   await page.goto('/cases/wagner/placement')
   await expect(page.getByText('Tue 15 Dec · 14:06')).toBeVisible()
-  const demo = page.getByRole('region', { name: 'Demo controls' })
-  await expect(demo).toContainText('Demo, not part of the product')
-  await demo.getByRole('button', { name: 'Simulate: offer withdrawn' }).click()
+  await page.getByRole('region', { name: 'Demo controls' }).getByRole('button', { name: 'Simulate: offer withdrawn' }).click()
+  await whilePlaying?.()
+  // Landed: the live region has spoken and focus is on the new top option.
+  await expect(page.getByRole('status').filter({ hasText: 'Options re-ranked' })).toHaveText(
+    'Options re-ranked. Suggested: Cardio-Reha Süd.',
+  )
+  await expect(optionTitles(page).first()).toBeFocused()
+  return {
+    main: await page.getByRole('main').innerText(),
+    clock: await page.getByRole('banner').innerText(),
+  }
+}
 
-  await expect(page.getByRole('heading', { level: 1, name: 'Wagner’s rehab offer was withdrawn.' })).toBeVisible()
-  await expect(
-    page.getByText(
-      'Cancelled the bridging draft and the question to the ward. Nothing had been sent, so nothing to undo.',
-    ),
-  ).toBeVisible()
-  await expect(page.getByText('Re-checked 12 providers within 30 km and ranked the 2 that fit.')).toBeVisible()
-  await expect(page.getByText('Tue 15 Dec · 15:20')).toBeVisible() // the header clock moves with the story
-  await expect(page.getByRole('row', { name: /Drafts/ })).toContainText('No longer needed. Nobody was contacted.')
-  await expect(optionTitles(page)).toHaveText([
-    /Option 1: Cardio-Reha Süd\s*Suggested/,
-    'Option 2: Reha am Park',
-    'Option 3: Search up to 40 km',
-  ])
-  await expect(demo).toBeHidden()
-  await expectFitsAndClean(page)
+for (const reducedMotion of ['no-preference', 'reduce'] as const) {
+  test.describe(`reduced motion: ${reducedMotion}`, () => {
+    test.use({ reducedMotion })
+
+    test('placement: offer withdrawn, the agent cancels its own drafts and re-ranks', async ({ page }) => {
+      await withdrawAndLand(page, async () => {
+        if (reducedMotion === 'reduce') return
+        // The sequence plays: withdrawn cards are tagged, then the agent re-checks, in its own blue.
+        await expect(page.getByRole('main').getByText('Withdrawn', { exact: true })).toHaveCount(2)
+        await expect(page.getByText('Re-checking providers…')).toBeVisible()
+      })
+
+      await expect(page.getByRole('heading', { level: 1, name: 'Wagner’s rehab offer was withdrawn.' })).toBeVisible()
+      await expect(
+        page.getByText(
+          'Cancelled the bridging draft and the question to the ward. Nothing had been sent, so nothing to undo.',
+        ),
+      ).toBeVisible()
+      await expect(page.getByText('Re-checked 12 providers within 30 km and ranked the 2 that fit.')).toBeVisible()
+      await expect(page.getByText('Notified you. Sent nothing.')).toBeVisible()
+      await expect(page.getByText('Tue 15 Dec · 15:20')).toBeVisible() // the header clock moves with the story
+      await expect(page.getByRole('row', { name: /Drafts/ })).toContainText('No longer needed. Nobody was contacted.')
+      await expect(optionTitles(page)).toHaveText([
+        /Option 1: Cardio-Reha Süd\s*Suggested/,
+        'Option 2: Reha am Park',
+        'Option 3: Search up to 40 km',
+      ])
+      await expect(page.getByText('Re-checking providers…')).toHaveCount(0)
+      await expect(page.getByRole('region', { name: 'Demo controls' })).toBeHidden()
+      await expectFitsAndClean(page)
+    })
+  })
+}
+
+test('placement: the replan ends in the same state with reduced motion on and off', async ({ browser }) => {
+  const endState = async (reducedMotion: 'reduce' | 'no-preference') => {
+    const context = await browser.newContext({ reducedMotion })
+    const result = await withdrawAndLand(await context.newPage())
+    await context.close()
+    return result
+  }
+  expect(await endState('no-preference')).toEqual(await endState('reduce'))
 })
 
 test('placement: approving an option moves Wagner on in the overview and the timeline', async ({ page }) => {

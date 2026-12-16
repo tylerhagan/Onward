@@ -1,3 +1,4 @@
+import { useSyncExternalStore } from 'react'
 import { NOW } from '../data/cases'
 import type { Case } from '../data/types'
 import { formatTime } from './dates'
@@ -16,9 +17,34 @@ export function demoNow(cases: Case[] | undefined): Date {
     .filter((t) => t > now)
     .sort()
     .at(-1)
-  if (!later) return NOW
-  const [h, m] = later.split(':').map(Number)
+  return later ? atTime(later) : NOW
+}
+
+/** The demo time at HH:MM on NOW's day. */
+export function atTime(hhmm: string): Date {
+  const [h, m] = hhmm.split(':').map(Number)
   const d = new Date(NOW)
   d.setHours(h ?? NOW.getHours(), m ?? NOW.getMinutes())
   return d
+}
+
+/**
+ * While the replanning sequence plays, the header steps through its times (15:18, 15:19, 15:20) in step
+ * with the agent's trail, instead of jumping straight to the end. Null the rest of the time.
+ */
+let override: string | null = null
+const listeners = new Set<() => void>()
+
+export const useClockOverride = () =>
+  useSyncExternalStore(
+    (onChange) => {
+      listeners.add(onChange)
+      return () => listeners.delete(onChange)
+    },
+    () => override,
+  )
+
+export function setClockOverride(next: string | null) {
+  override = next
+  listeners.forEach((l) => l())
 }

@@ -3,7 +3,7 @@ import { Link, useNavigate } from '@tanstack/react-router'
 import { resetStore } from '../../api/client'
 import { casesQuery } from '../../api/queries'
 import { formatClock } from '../../lib/dates'
-import { demoNow } from '../../lib/demoClock'
+import { atTime, demoNow, useClockOverride } from '../../lib/demoClock'
 import { setIntroOpen } from '../../lib/introCard'
 import { toggleDesignNotes, useDesignNotes } from '../../lib/designNotesState'
 import { cn } from '../../lib/cn'
@@ -24,6 +24,7 @@ export function AppHeader() {
   const navigate = useNavigate()
   const { data: cases } = useQuery(casesQuery())
   const notesOn = useDesignNotes()
+  const clockOverride = useClockOverride()
 
   /** Back to the example data: clears the saved demo state and every cached query. */
   const resetDemo = async () => {
@@ -86,7 +87,7 @@ export function AppHeader() {
           Reset demo
         </button>
         {divider}
-        <span className="tabular text-sm text-muted">{formatClock(demoNow(cases))}</span>
+        <span className="tabular text-sm text-muted">{formatClock(clockOverride ? atTime(clockOverride) : demoNow(cases))}</span>
         <span
           aria-label="Signed in as S. Keller"
           className="grid size-[38px] place-items-center rounded-full bg-ink text-xs font-bold text-white"
