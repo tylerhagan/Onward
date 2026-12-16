@@ -73,7 +73,7 @@ for (const reducedMotion of ['no-preference', 'reduce'] as const) {
       await expect(page.getByText('Re-checked 12 providers within 30 km and ranked the 2 that fit.')).toBeVisible()
       await expect(page.getByText('Notified you. Sent nothing.')).toBeVisible()
       await expect(page.getByText('Tue 15 Dec · 15:20')).toBeVisible() // the header clock moves with the story
-      await expect(page.getByRole('row', { name: /Drafts/ })).toContainText('No longer needed. Nobody was contacted.')
+      await expect(page.getByRole('listitem', { name: 'Drafts' })).toContainText('No longer needed. Nobody was contacted.')
       await expect(optionTitles(page)).toHaveText([
         /Option 1: Cardio-Reha Süd\s*Suggested/,
         'Option 2: Reha am Park',

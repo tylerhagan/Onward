@@ -80,6 +80,28 @@ for (const viewport of viewports) {
       await page.getByRole('button', { name: 'Simulate: offer withdrawn' }).click()
       await expect(page.getByRole('heading', { name: 'New options' })).toBeVisible()
       await expectNoPageScroll(page)
+      if (viewport.width === 1280) {
+        // The re-ranking plays in view: the first two option cards sit fully inside the viewport, also mid-sequence.
+        const cards = page.getByRole('list', { name: 'Options, best first' }).locator(':scope > li')
+        const fullyInView = async () => {
+          // Inside the viewport and inside the panel that scrolls the list, which clips before the viewport does.
+          const panelBottom = await cards
+            .first()
+            .evaluate((el) => (el.closest('.overflow-y-auto') as HTMLElement).getBoundingClientRect().bottom)
+          expect(panelBottom).toBeLessThanOrEqual(viewport.height)
+          for (const i of [0, 1]) {
+            const box = await cards.nth(i).boundingBox()
+            expect(box).not.toBeNull()
+            if (!box) return
+            expect(box.y).toBeGreaterThanOrEqual(0)
+            expect(box.y + box.height).toBeLessThanOrEqual(panelBottom)
+          }
+        }
+        await expect(page.getByText('Re-checking providers…')).toBeVisible()
+        await fullyInView()
+        await expect(page.getByRole('status').filter({ hasText: 'Options re-ranked' })).not.toBeEmpty()
+        await fullyInView()
+      }
     })
   })
 }

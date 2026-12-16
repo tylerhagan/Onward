@@ -102,6 +102,13 @@ function Placement({ c, plan }: { c: Case; plan: PlacementPlan }) {
 
   const options = rankOptions(plan.options)
   const shown = replan.shown(options, plan)
+
+  // As the sequence starts, bring the top of the list into view inside the panel (never the page).
+  // With reduced motion there is no sequence: focus on the top option, when it lands, brings it into view.
+  useEffect(() => {
+    if (replan.phase !== 'withdrawing') return
+    listRef.current?.firstElementChild?.scrollIntoView({ block: 'nearest', behavior: 'smooth' })
+  }, [replan.phase])
   const decided = plan.decided ? plan.options.find((o) => o.id === plan.decided?.optionId) : undefined
 
   const onApprove = (option: PlacementOption) =>
@@ -148,7 +155,9 @@ function Placement({ c, plan }: { c: Case; plan: PlacementPlan }) {
           {plan.state !== 'decided' && (
             <>
               {plan.state === 'withdrawn' ? (
-                <h2 className="pt-3 pb-2.5 text-[22px] font-bold tracking-[-0.03em]">New options</h2>
+                <h2 className="pt-3 pb-2.5 text-[22px] font-bold tracking-[-0.03em] short:pt-2.5 short:pb-2 short:text-[20px]">
+                  New options
+                </h2>
               ) : (
                 <h2 className="sr-only">Ways to close the gap</h2>
               )}
@@ -328,40 +337,45 @@ function WithdrawnHeader({ c, plan, headingRef }: { c: Case; plan: PlacementPlan
   const fit = plan.options.filter((o) => o.kind === 'referral').length
   return (
     <>
-      <div className="flex flex-col items-start gap-1.5 rounded-tile bg-red-tint px-8 py-4">
-        <span className="rounded-tag bg-surface/70 px-2.5 py-1 text-[14px] font-semibold text-red">
+      <div className="flex flex-col items-start gap-1.5 rounded-tile bg-red-tint px-8 py-4 short:flex-row short:items-center short:gap-3.5 short:py-3.5">
+        <span className="shrink-0 rounded-tag bg-surface/70 px-2.5 py-1 text-[14px] font-semibold whitespace-nowrap text-red">
           Plan changed · {w?.at}
         </span>
         <h1
           ref={headingRef}
           tabIndex={-1}
-          className="text-[36px] leading-tight font-bold tracking-[-0.04em] focus:outline-none"
+          className="text-[36px] leading-tight font-bold tracking-[-0.04em] focus:outline-none short:text-[28px] short:whitespace-nowrap"
         >
           {surname(c)}’s rehab offer was withdrawn.
         </h1>
-        <p className="text-[17px] text-body">
+      </div>
+
+      {/* One compact row, so the options below stay in view while the agent re-ranks them. */}
+      <section aria-labelledby="changes-title" className="pt-3 short:pt-2.5">
+        <p className="text-[15px] leading-snug text-body short:text-[14px]">
+          <b id="changes-title" className="font-semibold text-ink">
+            What changed.
+          </b>{' '}
           The agent re-checked {w?.rechecked} providers within 30 km in under a minute. {capitalise(words(fit))} can
           still take {surname(c)}.
         </p>
-      </div>
-
-      <h2 className="pt-3 pb-1 text-[22px] font-bold tracking-[-0.03em]">What changed</h2>
-      <table className="w-full text-left text-[16px]">
-        <tbody>
+        <ul className="grid grid-cols-3 gap-2.5 pt-2.5 short:pt-2">
           {plan.changes.map((ch) => (
-            <tr key={ch.label} className="border-t border-line align-top">
-              <th scope="row" className="w-[16%] py-1.5 pr-4 font-semibold">
-                {ch.label}
-              </th>
-              <td className="w-[42%] py-1.5 pr-4 text-muted">
+            <li
+              key={ch.label}
+              aria-label={ch.label}
+              className="flex flex-col gap-0.5 rounded-card bg-surface-2 px-4 py-2.5 text-[14px] leading-snug short:py-2 short:text-[13.5px]"
+            >
+              <span className="font-semibold text-ink">{ch.label}</span>
+              <span className="text-muted">
                 <s>{ch.before}</s>
                 <span className="sr-only"> (no longer)</span>
-              </td>
-              <td className="py-1.5">{ch.after}</td>
-            </tr>
+              </span>
+              <span className="text-ink">{ch.after}</span>
+            </li>
           ))}
-        </tbody>
-      </table>
+        </ul>
+      </section>
     </>
   )
 }
