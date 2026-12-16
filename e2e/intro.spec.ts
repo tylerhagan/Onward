@@ -7,7 +7,8 @@ test('intro card: shows on a first visit, dismisses, stays dismissed and reopens
   await page.goto('/')
   const card = page.getByRole('complementary', { name: /Onward is a concept/ })
   await expect(card).toBeVisible()
-  await expect(card.getByRole('link')).toHaveCount(3)
+  await expect(card.getByRole('listitem').getByRole('link')).toHaveCount(3) // the three steps
+  await expect(card.getByRole('link', { name: 'How it’s built: patterns' })).toHaveAttribute('href', '/patterns')
   await expect(card.getByRole('link', { name: /Step 1: Wagner’s placement gap/ })).toBeVisible()
   await expect(card.getByRole('link', { name: /Step 2: Simulate the withdrawn offer/ })).toBeVisible()
   await expect(card.getByRole('link', { name: /Step 3: Decide Muster’s three fields and send/ })).toBeVisible()

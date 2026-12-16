@@ -65,7 +65,10 @@ export function IntroCard() {
         ))}
       </ol>
       <p className="pt-3 text-[14px] leading-snug text-muted">
-        Design notes, in the header, explain the choices behind each screen.
+        Design notes, in the header, explain the choices behind each screen.{' '}
+        <Link to="/patterns" className="font-semibold text-blue hover:underline">
+          How it’s built: patterns
+        </Link>
       </p>
     </aside>
   )

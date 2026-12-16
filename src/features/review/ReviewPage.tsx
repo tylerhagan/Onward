@@ -31,6 +31,7 @@ import {
 import { FieldCard } from '../focus/FieldCard'
 import { caseActions, currentSource, type FieldAction } from '../focus/fieldActions'
 import { LetterPanel } from './LetterPanel'
+import { SourceLink } from './SourceLink'
 import { usePageTitle } from '../../lib/usePageTitle'
 
 const route = getRouteApi('/cases/$caseId/review')
@@ -303,14 +304,7 @@ function FieldsView({ c, selectedId, cardFor, registerRow, onSelectRow, onShowPr
                   {f.decision && <span className="sr-only"> (approved)</span>}
                 </span>
                 {f.sources[0] && (
-                  <button
-                    type="button"
-                    onClick={() => onSelectRow(f)}
-                    aria-label={`${f.label}: show the passage on page ${f.sources[0].page}`}
-                    className="text-[14.5px] font-medium text-blue hover:underline"
-                  >
-                    Page {f.sources[0].page}
-                  </button>
+                  <SourceLink label={f.label} source={f.sources[0]} onSelect={() => onSelectRow(f)} />
                 )}
               </li>
             ))}

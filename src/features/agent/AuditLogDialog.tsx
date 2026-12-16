@@ -1,8 +1,8 @@
 import { useEffect, useId, useRef } from 'react'
 import { Button } from '../../components/ui/Button'
-import { Tag } from '../../components/ui/Tag'
 import type { AgentEvent, Case } from '../../data/types'
-import { permissionFor, permissionLabel, permissionTone } from '../../lib/permissions'
+import { permissionFor } from '../../lib/permissions'
+import { PermissionTag } from './PermissionTag'
 
 interface AuditLogDialogProps {
   open: boolean
@@ -93,11 +93,7 @@ export function AuditLogDialog({ open, events, cases, onClose }: AuditLogDialogP
                         {e.actor === 'Agent' ? e.action : <span className="text-muted">Your decision</span>}
                       </td>
                       <td className="py-2.5">
-                        {level && (
-                          <Tag tone={permissionTone[level]} className="whitespace-nowrap">
-                            {permissionLabel[level]}
-                          </Tag>
-                        )}
+                        {level && <PermissionTag level={level} />}
                       </td>
                     </tr>
                   )

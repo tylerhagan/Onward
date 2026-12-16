@@ -21,6 +21,9 @@ export function NotFoundPage() {
           <Button size="lg" asChild>
             <Link to="/timeline">See who leaves when</Link>
           </Button>
+          <Button size="lg" asChild>
+            <Link to="/patterns">How it’s built: patterns</Link>
+          </Button>
         </div>
       </div>
       <p className="border-t border-line pt-4 text-[14px] text-muted">

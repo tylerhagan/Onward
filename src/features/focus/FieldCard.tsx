@@ -161,7 +161,7 @@ const reasonOf = (f: ExtractedField) =>
   f.decision?.kind === 'chose' || f.decision?.kind === 'edited' ? f.decision.reason : undefined
 
 /** One optional tap: why you went against the suggestion. Ink, not blue: this is the coordinator speaking. */
-function ReasonRow({
+export function ReasonRow({
   chosen,
   onReason,
 }: {

@@ -15,7 +15,7 @@ import { cn } from '../../lib/cn'
 import { daysUntil, proseDate, weekdayLong } from '../../lib/dates'
 import { noteIfGapClosed } from '../../lib/closedGaps'
 import { setClockOverride, useClockOverride } from '../../lib/demoClock'
-import { permissionLabel, permissionTone } from '../../lib/permissions'
+import { PermissionTag } from '../agent/PermissionTag'
 import { placementOf } from '../../lib/placement'
 import { casePermissions, rankOptions } from '../../lib/replan'
 import { OptionCard } from './OptionCard'
@@ -508,9 +508,7 @@ function AgentColumn({
             {casePermissions(plan).map((row) => (
               <div key={row.level} className="contents">
                 <dt>
-                  <Tag tone={permissionTone[row.level]} className="whitespace-nowrap">
-                    {permissionLabel[row.level]}
-                  </Tag>
+                  <PermissionTag level={row.level} />
                 </dt>
                 <dd className="text-[14px] leading-snug text-body">{listText(row.actions)}</dd>
               </div>

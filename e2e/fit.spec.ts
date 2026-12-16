@@ -15,6 +15,7 @@ const routes = [
   '/cases/schmidt/review',
   '/cases/muster/approve',
   '/cases/wagner/placement',
+  '/patterns',
   '/nowhere',
 ]
 

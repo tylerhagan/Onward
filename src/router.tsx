@@ -20,6 +20,7 @@ const page = {
   focus: lazyRouteComponent(() => import('./features/focus/FocusPage'), 'FocusPage'),
   review: lazyRouteComponent(() => import('./features/review/ReviewPage'), 'ReviewPage'),
   approve: lazyRouteComponent(() => import('./features/approve/ApprovePage'), 'ApprovePage'),
+  patterns: lazyRouteComponent(() => import('./features/patterns/PatternsPage'), 'PatternsPage'),
   placement: lazyRouteComponent(() => import('./features/placement/PlacementPage'), 'PlacementPage'),
 }
 
@@ -44,6 +45,8 @@ const timelineRoute = createRoute({
 })
 
 const agentRoute = createRoute({ getParentRoute: () => rootRoute, path: '/agent', component: page.agent })
+// The system behind the screens, for reviewers. Linked from the intro card and the 404 page, not the main nav.
+const patternsRoute = createRoute({ getParentRoute: () => rootRoute, path: '/patterns', component: page.patterns })
 
 /** /cases goes straight into focus mode on the most urgent case. */
 const casesIndexRoute = createRoute({
@@ -83,6 +86,7 @@ const routeTree = rootRoute.addChildren([
   overviewRoute,
   timelineRoute,
   agentRoute,
+  patternsRoute,
   casesIndexRoute,
   caseRoute.addChildren([focusRoute, reviewRoute, approveRoute, placementRoute]),
 ])
