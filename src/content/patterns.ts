@@ -76,5 +76,6 @@ export const everywhereRules = [
   'Reasons in plain words, next to the suggestion they explain.',
   'Evidence on the right, decisions on the left, in every mode.',
   'Sentence-case labels in medium weight. No uppercase micro-labels.',
+  'Margin: for commentary you glance at, never for work you act on.',
   'Type from the scale only: hero 184 once per screen at most, heading 28 for pages, subheading 22 for sections and cards.',
 ]

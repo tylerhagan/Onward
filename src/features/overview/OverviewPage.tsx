@@ -209,25 +209,31 @@ export function OverviewPage() {
         </table>
       </Tile>
 
-      {/* Agent log */}
-      <Tile className="relative col-span-3 flex flex-col overflow-hidden p-6" aria-live="polite">
+      {/* Agent log: commentary in the margin, straight on the canvas, so it never competes with the work in tiles. */}
+      <section
+        aria-labelledby="agent-log-title"
+        aria-live="polite"
+        className="relative col-span-3 flex flex-col overflow-hidden p-6"
+      >
         <DesignNote screen="overview" id="log" />
         <div className="flex items-baseline justify-between pb-3">
-          <h2 className="text-subheading font-bold tracking-[-0.03em]">Agent log</h2>
+          <h2 id="agent-log-title" className="text-subheading font-bold tracking-[-0.03em]">
+            Agent log
+          </h2>
           <span className="rounded-tag bg-blue-tint px-2.5 py-1 text-label font-semibold text-blue">Live</span>
         </div>
         <ol>
           {events.slice(0, 5).map((e) => (
-            <li key={e.id} className="grid grid-cols-[46px_1fr] gap-2.5 border-t border-line py-3">
+            <li key={e.id} className="grid grid-cols-[46px_1fr] gap-2.5 border-t border-line-strong py-3">
               <span className="tabular text-label text-muted">{e.at}</span>
               <span className="text-small leading-snug text-ink">{e.text}</span>
             </li>
           ))}
         </ol>
-        <p className="mt-auto border-t border-line pt-3 text-label leading-normal text-muted">
+        <p className="mt-auto border-t border-line-strong pt-3 text-label leading-normal text-muted">
           Nothing reaches a provider without your approval.
         </p>
-      </Tile>
+      </section>
     </div>
   )
 }

@@ -24,8 +24,8 @@ export const designNotes = {
     },
     {
       id: 'log',
-      title: 'The agent works in the open',
-      text: 'Everything the agent does lands in one log, here and in full on the permissions page. I rejected a silent background agent: trust comes from seeing what it did.',
+      title: 'Commentary in the margin',
+      text: 'Work lives in tiles; the agent’s log sits outside them, so you can glance at it without it competing for attention. I tried it as a black tile, which drew the eye to the one thing that needs nothing from you.',
     },
   ],
   timeline: [
