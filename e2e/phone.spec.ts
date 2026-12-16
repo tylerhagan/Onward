@@ -20,8 +20,10 @@ test.describe('below 900px wide', () => {
       'href',
       'https://tylerhagan.co.uk',
     )
-    // No case study yet, so no link to one.
-    await expect(page.getByRole('link', { name: 'Read the case study' })).toHaveCount(0)
+    await expect(page.getByRole('link', { name: 'Read the case study' })).toHaveAttribute(
+      'href',
+      'https://tylerhagan.co.uk/work/onward',
+    )
     await expect(page).toHaveTitle('Onward')
 
     // The app itself is not rendered: no navigation, no case.

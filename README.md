@@ -2,9 +2,11 @@
 
 A concept for AI-assisted discharge referrals. An agent reads the hospital discharge letter and prepares the referral; the discharge coordinator checks what matters and approves. **The agent proposes, people decide.**
 
-Designed and built by [Tyler Hagan](https://tylerhagan.co.uk) as a portfolio piece. Not affiliated with a HealthTech company or any hospital. All patients, providers and documents are fictional.
+Designed and built by [Tyler Hagan](https://tylerhagan.co.uk) as a portfolio piece. Not affiliated with any company or hospital. All patients, providers and documents are fictional.
 
 **Live:** [onward-concept.vercel.app](https://onward-concept.vercel.app) _(placeholder until the first deploy)_
+
+**Case study:** [tylerhagan.co.uk/work/onward](https://tylerhagan.co.uk/work/onward)
 
 ## How to try it
 

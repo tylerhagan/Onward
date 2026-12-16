@@ -4,7 +4,7 @@ import { Logo } from '../../components/ui/Logo'
 import { usePageTitle } from '../../lib/usePageTitle'
 
 /** The write-up of this project. The link stays hidden until there is one. */
-export const CASE_STUDY_URL = ''
+export const CASE_STUDY_URL = 'https://tylerhagan.co.uk/work/onward'
 const PORTFOLIO_URL = 'https://tylerhagan.co.uk'
 
 /** A screenshot of the overview. Replace public/overview.png to update it; if the file is missing the slot stays hidden. */

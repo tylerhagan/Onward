@@ -1,6 +1,6 @@
 # Onward: project brief
 
-Onward is a portfolio prototype by Tyler Hagan for a Senior AI Product Designer application at a HealthTech company (Berlin HealthTech, discharge management). It is a concept, not affiliated with a HealthTech company. All data is fictional.
+Onward is a portfolio prototype by Tyler Hagan for a Senior AI Product Designer application at a Berlin HealthTech company working on discharge management. It is a concept, not affiliated with any company or hospital. All data is fictional.
 
 **The idea:** an agent reads hospital discharge letters and prepares aftercare referrals; a discharge coordinator stays in control. AI proposes, people decide. Nothing reaches a provider without the coordinator's approval.
 
@@ -10,7 +10,7 @@ The board images in `docs/design/` (see its README) are the reference for layout
 
 ## Why this stack
 
-a HealthTech company's own job ads describe their frontend as React + TypeScript client-side SPAs, hooks, TanStack Query, Tailwind (Nativewind on mobile), Storybook, Jest/Cypress with visual regression. The prototype mirrors that so their engineers recognise it.
+The prototype mirrors a typical HealthTech frontend: React + TypeScript SPAs, hooks, TanStack Query, Tailwind, Storybook, Jest/Cypress with visual regression.
 
 - React 19, TypeScript (strict, `noUncheckedIndexedAccess`), Vite
 - TanStack Router (code-based routes in `src/router.tsx`), TanStack Query over a mock API
