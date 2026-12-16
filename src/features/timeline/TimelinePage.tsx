@@ -1,6 +1,9 @@
 import { DesignNote } from '../../components/ui/DesignNote'
 import { usePageTitle } from '../../lib/usePageTitle'
 import { useSuspenseQuery } from '@tanstack/react-query'
+import { motion, useReducedMotion } from 'motion/react'
+import { useEffect, useState } from 'react'
+import { clearClosedGap, closedGapFor } from '../../lib/closedGaps'
 import { Link } from '@tanstack/react-router'
 import { casesQuery } from '../../api/queries'
 import { Tag } from '../../components/ui/Tag'
@@ -14,6 +17,7 @@ import { decisionsRemaining } from '../../lib/decisions'
 import { placementOf } from '../../lib/placement'
 import { byUrgency, caseStatusMeta, type Tone } from '../../lib/status'
 import {
+  dayPct,
   isWeekend,
   nowUnits,
   rowGeometry,
@@ -176,6 +180,15 @@ function Row({ c, range }: { c: Case; range: TimelineRange }) {
   const label = statusLabel(c)
   const tone = caseStatusMeta[c.status].tone
   const risk = c.status === 'atRisk'
+  // A gap the coordinator just closed plays closing once, then the row is in its usual end state.
+  const reduce = useReducedMotion()
+  const [closing, setClosing] = useState(() => {
+    const from = closedGapFor(c.id)
+    return from && !reduce ? { pct: dayPct(from, range), day: Number(from.slice(8)) } : null
+  })
+  useEffect(() => {
+    clearClosedGap(c.id)
+  }, [c.id])
 
   return (
     <li
@@ -232,6 +245,8 @@ function Row({ c, range }: { c: Case; range: TimelineRange }) {
           </span>
         )}
 
+        {closing && <GapClosing fromPct={closing.pct} day={closing.day} toPct={g.endPct} onDone={() => setClosing(null)} />}
+
         {/* Discharge node */}
         <span
           data-testid="discharge"
@@ -257,6 +272,43 @@ function Row({ c, range }: { c: Case; range: TimelineRange }) {
         </span>
       </div>
     </li>
+  )
+}
+
+/**
+ * The gap closing: the dashed red line shortens to nothing as the offer's circle slides onto discharge day
+ * and turns solid, a place rather than an offer. About 500 ms; skipped with prefers-reduced-motion.
+ */
+function GapClosing({ fromPct, toPct, day, onDone }: { fromPct: number; toPct: number; day: number; onDone: () => void }) {
+  const ease = [0.2, 0.8, 0.2, 1] as const
+  return (
+    <>
+      <motion.div
+        data-testid="gap-closing"
+        className="absolute top-1/2 h-0 -translate-y-1/2 border-t-2 border-dashed border-red"
+        style={{ left: `${toPct}%` }}
+        initial={{ width: `${fromPct - toPct}%` }}
+        animate={{ width: '0%' }}
+        transition={{ duration: 0.5, ease }}
+      />
+      <motion.span
+        className="absolute top-1/2 grid size-[28px] -translate-1/2 place-items-center rounded-full border-2 border-dashed border-red bg-surface text-[12.5px] font-bold text-red"
+        initial={{ left: `${fromPct}%` }}
+        animate={{ left: `${toPct}%` }}
+        transition={{ duration: 0.5, ease }}
+        onAnimationComplete={onDone}
+      >
+        {day}
+        <motion.span
+          className="absolute -inset-[2px] grid place-items-center rounded-full border-2 border-green bg-green-tint text-green"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 0.2, delay: 0.3 }}
+        >
+          {day}
+        </motion.span>
+      </motion.span>
+    </>
   )
 }
 

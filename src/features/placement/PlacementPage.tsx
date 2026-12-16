@@ -13,6 +13,7 @@ import type { Case, PlacementOption, PlacementPlan, Step, TrailEntry } from '../
 import { nextActionRoute } from '../../lib/caseLinks'
 import { cn } from '../../lib/cn'
 import { daysUntil, proseDate, weekdayLong } from '../../lib/dates'
+import { noteIfGapClosed } from '../../lib/closedGaps'
 import { setClockOverride, useClockOverride } from '../../lib/demoClock'
 import { permissionLabel, permissionTone } from '../../lib/permissions'
 import { placementOf } from '../../lib/placement'
@@ -107,6 +108,7 @@ function Placement({ c, plan }: { c: Case; plan: PlacementPlan }) {
     approve.mutate(option.id, {
       onSuccess: (updated) => {
         setReviewing(null)
+        noteIfGapClosed(c, updated)
         const last = updated.placement?.trail.at(-1)?.text ?? ''
         setAnnouncement(`Approved: ${option.title}. ${last}`)
       },

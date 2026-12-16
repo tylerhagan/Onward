@@ -28,6 +28,9 @@ export function timelineRange(cases: Case[], now: Date): TimelineRange {
 
 const dayIndex = (iso: ISODate, range: TimelineRange) => daysUntil(iso, range.start)
 
+/** The middle of a day's column, where its node sits. */
+export const dayPct = (iso: ISODate, range: TimelineRange) => Math.min(100, toPct(dayIndex(iso, range) + 0.5, range))
+
 export const toPct = (units: number, range: TimelineRange) => (units / range.days.length) * 100
 
 /** Where the Now line sits: today's column, plus how far through the day it is. */

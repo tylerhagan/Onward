@@ -113,8 +113,32 @@ test('placement: approving an option moves Wagner on in the overview and the tim
   await expect(page.getByRole('row').filter({ hasText: 'M. Wagner' })).toContainText('Placed')
 
   await page.getByRole('link', { name: 'Timeline', exact: true }).click()
+  // The gap plays closing once: the dashed line shortens to nothing and the offer becomes a place.
+  await expect(page.getByTestId('gap-closing')).toBeVisible()
+  await expect(page.getByTestId('gap-closing')).toHaveCount(0)
   const row = page.getByTestId('row-wagner')
   await expect(row.getByTestId('discharge')).toHaveText('17')
   await expect(page.getByTestId('gap-line')).toHaveCount(0)
   await expect(row.getByTestId('offer')).toHaveCount(0)
+})
+
+test.describe('reduced motion: reduce', () => {
+  test.use({ reducedMotion: 'reduce' })
+
+  test('placement: with reduced motion the timeline gap is simply gone', async ({ page }) => {
+    await page.goto('/cases/wagner/placement')
+    await page.getByRole('button', { name: /Review referral →/ }).click()
+    await page
+      .getByRole('dialog')
+      .getByRole('button', { name: /Approve/ })
+      .click()
+    await expect(page.getByRole('heading', { level: 1, name: /Wagner has a place from Thursday/ })).toBeVisible()
+    await page.getByRole('link', { name: 'Timeline', exact: true }).click()
+    const row = page.getByTestId('row-wagner')
+    await expect(row.getByTestId('discharge')).toHaveText('17')
+    expect(await page.getByTestId('gap-closing').count()).toBe(0)
+    await expect(page.getByTestId('gap-line')).toHaveCount(0)
+    await expect(row.getByTestId('offer')).toHaveCount(0)
+    expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([])
+  })
 })
