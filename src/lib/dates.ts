@@ -86,3 +86,9 @@ export const toISODate = (d: Date): ISODate =>
 export function formatTime(d: Date) {
   return `${pad(d.getHours())}:${pad(d.getMinutes())}`
 }
+
+/**
+ * When someone leaves, as people say it: the weekday within the next six days ("Thursday"),
+ * otherwise the date ("22 Dec"), so a weekday never points a week further than it seems.
+ */
+export const whenDay = (date: ISODate, now: Date) => (daysUntil(date, now) <= 6 ? weekdayLong(date) : proseDate(date))

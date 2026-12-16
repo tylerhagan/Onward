@@ -1,5 +1,6 @@
 import { NOW } from '../data/cases'
 import {
+  whenDay,
   daysUntil,
   displayValue,
   formatClock,
@@ -34,6 +35,13 @@ describe('dates', () => {
     expect(scheduleDay('2026-12-17')).toBe('Thu 17')
     expect(scheduleRange(new Date(2026, 11, 14), new Date(2026, 11, 23))).toBe('Mon 14 to Wed 23 December')
     expect(scheduleRange(new Date(2026, 10, 30), new Date(2026, 11, 2))).toBe('Mon 30 November to Wed 2 December')
+  })
+
+  it('says the weekday within the next six days, the date from the seventh', () => {
+    expect(whenDay('2026-12-15', NOW)).toBe('Tuesday') // today
+    expect(whenDay('2026-12-17', NOW)).toBe('Thursday')
+    expect(whenDay('2026-12-21', NOW)).toBe('Monday') // six days on: the last weekday
+    expect(whenDay('2026-12-22', NOW)).toBe('22 Dec') // seven days on: a weekday would read as today
   })
 
   it('keeps the clock in one form', () => {
