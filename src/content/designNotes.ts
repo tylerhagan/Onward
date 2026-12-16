@@ -128,3 +128,16 @@ export const designNotes = {
 } satisfies Record<string, DesignNoteText[]>
 
 export type DesignNoteScreen = keyof typeof designNotes
+
+/**
+ * Notes that only apply in a certain state. Each takes the place of one of the screen's notes,
+ * keeping its number, so a screen never shows more than three.
+ */
+export const stateNotes = {
+  /** The open case has a failed page. Replaces review.groups in full review and focus.defer in focus mode. */
+  failure: {
+    id: 'failure',
+    title: 'A failure never fails the case',
+    text: 'An unreadable page holds only the fields that depend on it. I rejected failing the whole letter, which would block work the agent got right.',
+  },
+} satisfies Record<string, DesignNoteText>

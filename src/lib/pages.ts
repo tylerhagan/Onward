@@ -1,6 +1,9 @@
 import type { Case, ExtractedField, SourceRef } from '../data/types'
 import { decisionsRemaining, fieldCounts } from './decisions'
 
+/** The letter has a page the agent couldn't read, including one the coordinator chose to go on without. */
+export const hasFailedPage = (c: Case) => c.document.unreadablePages.length > 0
+
 /**
  * A failed page never fails the whole case. These pure functions cover what
  * happens next: the agent re-reads the page, the coordinator goes on without

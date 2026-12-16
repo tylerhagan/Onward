@@ -1,3 +1,5 @@
+import { stateNotes } from '../../content/designNotes'
+import { hasFailedPage } from '../../lib/pages'
 import { DesignNote } from '../../components/ui/DesignNote'
 import { useQueryClient, useSuspenseQuery } from '@tanstack/react-query'
 import { getRouteApi, Link, useNavigate } from '@tanstack/react-router'
@@ -342,7 +344,12 @@ function FocusCase({ c, next, stackDepth, announce, onMoveCase, onApprove }: Foc
             </div>
 
             <footer className="relative flex shrink-0 items-center justify-between gap-6 pt-1">
-              <DesignNote screen="focus" id="defer" className="-top-4 right-0" />
+              <DesignNote
+                screen="focus"
+                id="defer"
+                className="-top-4 right-0"
+                replaceWith={hasFailedPage(c) ? stateNotes.failure : undefined}
+              />
               <div className="flex min-w-0 flex-1 flex-col gap-1">
                 {/* The count lives in the progress line above; this says why Approve is locked. Wraps, never runs under the buttons. */}
                 <p id="approve-reason" className="text-[15px] leading-snug text-body">

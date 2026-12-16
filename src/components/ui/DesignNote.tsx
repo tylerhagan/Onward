@@ -1,5 +1,5 @@
 import * as Popover from '@radix-ui/react-popover'
-import { designNotes, type DesignNoteScreen } from '../../content/designNotes'
+import { designNotes, type DesignNoteScreen, type DesignNoteText } from '../../content/designNotes'
 import { cn } from '../../lib/cn'
 import { useDesignNotes } from '../../lib/designNotesState'
 
@@ -8,17 +8,19 @@ interface DesignNoteProps {
   id: string
   /** Where the marker sits on its anchor, which must be positioned (relative). Replaces the default, top-right. */
   className?: string
+  /** A state note (see stateNotes) shown in this note's place, under the same number. */
+  replaceWith?: DesignNoteText
 }
 
 /**
  * A numbered marker for one design note, anchored to the element it describes. Shown only while
  * Design notes are on. Ink, not blue: blue belongs to the agent and to links.
  */
-export function DesignNote({ screen, id, className }: DesignNoteProps) {
+export function DesignNote({ screen, id, className, replaceWith }: DesignNoteProps) {
   const on = useDesignNotes()
   const notes = designNotes[screen]
   const index = notes.findIndex((n) => n.id === id)
-  const note = notes[index]
+  const note = notes[index] && (replaceWith ?? notes[index])
   if (!on || !note) return null
   const n = index + 1
 

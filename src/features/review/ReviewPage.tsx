@@ -1,3 +1,4 @@
+import { stateNotes } from '../../content/designNotes'
 import { DesignNote } from '../../components/ui/DesignNote'
 import { useSuspenseQuery } from '@tanstack/react-query'
 import { getRouteApi, Link } from '@tanstack/react-router'
@@ -20,6 +21,7 @@ import { decisionLabel, decisionsLeftText, decisionsRemaining, needsDecision, se
 import {
   confidentToApprove,
   failedPage,
+  hasFailedPage,
   joinAnd,
   passagesOf,
   readySummary,
@@ -224,7 +226,7 @@ function FieldsView({ c, selectedId, cardFor, registerRow, onSelectRow, onShowPr
 
   return (
     <Tile className="relative flex min-h-0 flex-col overflow-hidden">
-      <DesignNote screen="review" id="groups" />
+      <DesignNote screen="review" id="groups" replaceWith={hasFailedPage(c) ? stateNotes.failure : undefined} />
       <h1 className="sr-only">Full review of {c.patient.name}’s letter</h1>
       <div className="flex min-h-0 flex-1 flex-col gap-6 relative overflow-y-auto px-9 pt-7 pb-6">
         {failed !== undefined && onShowProblem && (
@@ -414,6 +416,8 @@ function ProblemView({ c, page, onReviewReady, onRead, onSkipped }: ProblemViewP
 
   return (
     <Tile className="flex min-h-0 flex-col gap-5 relative overflow-y-auto px-9 pt-7 pb-6 short:gap-4 short:pt-6">
+      {/* The problem view stands in for the field list, so it carries that slot's note. */}
+      <DesignNote screen="review" id="groups" replaceWith={stateNotes.failure} />
       <div className="flex flex-col gap-3.5 rounded-tile bg-red-tint px-8 py-6 short:gap-3 short:py-5">
         <div className="flex items-start justify-between gap-4">
           <h1

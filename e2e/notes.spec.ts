@@ -57,3 +57,29 @@ test('Design notes have no keyboard shortcut; the header button toggles them', a
   await toggle.click()
   await expect(page.getByRole('button', { name: /^Design note 1/ })).toHaveCount(0)
 })
+
+test('a case with a failed page swaps in the failure note, still at most three', async ({ page }) => {
+  const failure = /^Design note \d: A failure never fails the case$/
+  for (const [route, n] of [
+    ['/cases/schmidt/review', 1],
+    ['/cases/schmidt', 3],
+  ] as const) {
+    await page.goto(route)
+    await expect(page.getByRole('heading', { level: 1 }).first()).toBeVisible()
+    await page.getByRole('button', { name: 'Design notes' }).click()
+    const markers = page.getByRole('button', { name: /^Design note \d/ })
+    await expect(page.getByRole('button', { name: failure })).toHaveAccessibleName(
+      `Design note ${n}: A failure never fails the case`,
+    )
+    expect(await markers.count()).toBeLessThanOrEqual(3)
+    await page.getByRole('button', { name: failure }).click()
+    await expect(page.getByRole('dialog', { name: `Design note ${n}` })).toContainText(
+      'An unreadable page holds only the fields that depend on it.',
+    )
+    expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([])
+  }
+  // A case without one keeps the usual note.
+  await page.goto('/cases/muster')
+  await page.getByRole('button', { name: 'Design notes' }).click()
+  await expect(page.getByRole('button', { name: 'Design note 3: Deferring keeps sending locked' })).toBeVisible()
+})
