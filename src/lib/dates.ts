@@ -58,8 +58,6 @@ export const scheduleRange = (first: Date, last: Date) => {
   return `${start} to ${scheduleDay(last)} ${month(last)}`
 }
 
-/** "Thursday" within the coming week, else "24 Dec": how people say when someone leaves. */
-export const whenDay = (date: ISODate, now: Date) => (daysUntil(date, now) <= 6 ? weekdayLong(date) : proseDate(date))
 
 /** "Tue 15 Dec · 14:06", the header clock. */
 export const formatClock = (d: Date) =>

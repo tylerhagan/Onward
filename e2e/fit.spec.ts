@@ -47,6 +47,12 @@ for (const viewport of viewports) {
         if (viewport.width === 1280) {
           expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([])
         }
+        if (route === '/') {
+          // "Places by discharge day" and its big count sit on one line with room between them.
+          const label = await page.getByTestId('places-label').boundingBox()
+          const count = await page.getByTestId('places-count').boundingBox()
+          expect(label && count && count.x - (label.x + label.width)).toBeGreaterThanOrEqual(12)
+        }
       })
     }
 

@@ -67,6 +67,13 @@
     outline: 2px solid var(--color-blue);
     outline-offset: 2px;
   }
+  /* One typeface: key hints and any code-like element stay in Schibsted Grotesk, never a mono fallback. */
+  kbd,
+  code,
+  pre,
+  samp {
+    font-family: inherit;
+  }
   .tabular {
     font-variant-numeric: tabular-nums;
   }

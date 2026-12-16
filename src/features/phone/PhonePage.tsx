@@ -3,6 +3,10 @@ import { Button } from '../../components/ui/Button'
 import { Logo } from '../../components/ui/Logo'
 import { usePageTitle } from '../../lib/usePageTitle'
 
+/** The write-up of this project. The link stays hidden until there is one. */
+export const CASE_STUDY_URL = ''
+const PORTFOLIO_URL = 'https://tylerhagan.co.uk'
+
 /** Optional screen recording. Drop a file at public/demo.mp4 and it appears; without one the slot stays hidden. */
 const DEMO_VIDEO = '/demo.mp4'
 
@@ -89,6 +93,16 @@ export function PhonePage() {
               </>
             )}
           </p>
+          <div className="flex flex-col gap-1.5 border-t border-line pt-4 text-[15px]">
+            {CASE_STUDY_URL && (
+              <a href={CASE_STUDY_URL} className="text-body underline decoration-line-strong underline-offset-4 hover:text-ink hover:decoration-ink">
+                Read the case study
+              </a>
+            )}
+            <a href={PORTFOLIO_URL} className="text-body underline decoration-line-strong underline-offset-4 hover:text-ink hover:decoration-ink">
+              Tyler Hagan, portfolio
+            </a>
+          </div>
         </section>
       </main>
 

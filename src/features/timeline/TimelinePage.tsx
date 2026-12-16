@@ -350,7 +350,7 @@ function Footer({ cases }: { cases: Case[] }) {
             params={{ caseId: urgent.id }}
             className="font-semibold text-blue hover:underline"
           >
-            {p?.kind === 'offer' && p.gapDays > 0 ? 'Find a bridging place →' : 'Find a place →'}
+            {p?.kind === 'offer' && p.gapDays > 0 ? 'Review options →' : 'Find a place →'}
           </Link>
         </p>
       ) : (

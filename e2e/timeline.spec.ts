@@ -80,7 +80,7 @@ test("timeline draws M. Wagner's 2-day gap from discharge to the offer, and only
 
   // The footer names the risk with one action.
   await expect(page.getByText('leaves Thursday, but the only offer starts Saturday.')).toBeVisible()
-  await page.getByRole('link', { name: 'Find a bridging place →' }).click()
+  await page.getByRole('link', { name: 'Review options →' }).click()
   await expect(page).toHaveURL(/\/cases\/wagner\/placement$/)
 })
 

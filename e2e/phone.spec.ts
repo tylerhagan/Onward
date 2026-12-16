@@ -16,6 +16,12 @@ test.describe('below 900px wide', () => {
     ).toBeVisible()
     await expect(page.getByText('The agent proposes, people decide.')).toBeVisible()
     await expect(page.getByRole('heading', { name: 'Best on a desktop' })).toBeVisible()
+    await expect(page.getByRole('link', { name: 'Tyler Hagan, portfolio' })).toHaveAttribute(
+      'href',
+      'https://tylerhagan.co.uk',
+    )
+    // No case study yet, so no link to one.
+    await expect(page.getByRole('link', { name: 'Read the case study' })).toHaveCount(0)
     await expect(page).toHaveTitle('Onward')
 
     // The app itself is not rendered: no navigation, no case.

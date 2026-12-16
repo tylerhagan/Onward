@@ -8,7 +8,6 @@ import {
   scheduleDay,
   scheduleRange,
   shortDate,
-  whenDay,
 } from './dates'
 
 describe('dates', () => {
@@ -37,9 +36,7 @@ describe('dates', () => {
     expect(scheduleRange(new Date(2026, 10, 30), new Date(2026, 11, 2))).toBe('Mon 30 November to Wed 2 December')
   })
 
-  it('says the weekday within a week, the date beyond it, and keeps the clock in one form', () => {
-    expect(whenDay('2026-12-17', NOW)).toBe('Thursday')
-    expect(whenDay('2026-12-22', NOW)).toBe('22 Dec')
+  it('keeps the clock in one form', () => {
     expect(formatClock(NOW)).toBe('Tue 15 Dec · 14:06')
   })
 })

@@ -9,7 +9,7 @@ import { Tile } from '../../components/ui/Tile'
 import { NOW } from '../../data/cases'
 import type { Case } from '../../data/types'
 import { currentStepLabel, nextActionRoute } from '../../lib/caseLinks'
-import { daysUntil, scheduleDay, shortDate, whenDay } from '../../lib/dates'
+import { daysUntil, scheduleDay, shortDate, weekdayLong } from '../../lib/dates'
 import { placementOf } from '../../lib/placement'
 import { byUrgency, caseStatusMeta } from '../../lib/status'
 import { usePageTitle } from '../../lib/usePageTitle'
@@ -82,7 +82,7 @@ export function OverviewPage() {
                 <li key={c.id} className="grid grid-cols-[22px_1fr] gap-2 py-1">
                   <span className="font-bold opacity-70">{i + 1}</span>
                   <span>
-                    <b>{c.patient.name}</b> · leaves {whenDay(c.dischargeOn, NOW)}, {c.summary.toLowerCase()}
+                    <b>{c.patient.name}</b> · leaves {weekdayLong(c.dischargeOn)}, {c.summary.toLowerCase()}
                   </span>
                 </li>
               ))}
@@ -121,9 +121,11 @@ export function OverviewPage() {
       </Tile>
 
       <Tile className="col-span-3 flex flex-col overflow-hidden px-[22px] pt-5 pb-2">
-        <div className="flex items-baseline justify-between pb-2">
-          <span className="text-[13px] font-medium text-muted">Places by discharge day</span>
-          <span className="text-sm text-muted">
+        <div className="flex items-baseline justify-between gap-4 pb-2">
+          <span data-testid="places-label" className="text-[13px] font-medium text-muted">
+            Places by discharge day
+          </span>
+          <span data-testid="places-count" className="text-sm whitespace-nowrap text-muted">
             <b className="text-[22px] tracking-[-0.03em] text-ink">{confirmed}</b> of {cases.length} confirmed
           </span>
         </div>
