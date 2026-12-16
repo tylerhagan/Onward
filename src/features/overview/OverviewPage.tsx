@@ -18,24 +18,24 @@ const placementTag = (c: Case) => {
   const p = placementOf(c)
   if (p.kind === 'confirmed')
     return (
-      <Tag className="py-0.5 text-[12.5px]" tone="green">
+      <Tag className="py-0.5 text-label" tone="green">
         Confirmed
       </Tag>
     )
   if (p.kind === 'offer' && p.gapDays > 0)
     return (
-      <Tag className="py-0.5 text-[12.5px]" tone="red">
+      <Tag className="py-0.5 text-label" tone="red">
         {p.gapDays}-day gap
       </Tag>
     )
   if (p.kind === 'offer')
     return (
-      <Tag className="py-0.5 text-[12.5px]" tone="grey">
+      <Tag className="py-0.5 text-label" tone="grey">
         Offer
       </Tag>
     )
   return (
-    <Tag className="py-0.5 text-[12.5px]" tone="grey">
+    <Tag className="py-0.5 text-label" tone="grey">
       Not sent
     </Tag>
   )
@@ -66,18 +66,18 @@ export function OverviewPage() {
       <Tile className="relative col-span-6 flex flex-col justify-between !bg-blue p-7 text-white">
         <DesignNote screen="overview" id="urgency" />
         <div className="flex items-center justify-between">
-          <span className="text-[15px] font-medium text-white">Good afternoon, Sandra</span>
-          <span className="rounded-tag border border-white/50 px-2.5 py-1 text-sm font-semibold">Needs you</span>
+          <span className="text-body font-medium text-white">Good afternoon, Sandra</span>
+          <span className="rounded-tag border border-white/50 px-2.5 py-1 text-small font-semibold">Needs you</span>
         </div>
         <div className="flex items-end gap-7">
           <span
-            className="text-[184px] leading-[0.76] font-bold tracking-[-0.07em]"
+            className="text-display leading-[0.76] font-bold tracking-[-0.07em]"
             aria-label={`${needsYou.length} cases need you`}
           >
             {needsYou.length}
           </span>
           <div className="flex min-w-0 flex-1 flex-col gap-3 pb-0.5">
-            <ol className="text-[15.5px] leading-snug text-white">
+            <ol className="text-body leading-snug text-white">
               {needsYou.map((c, i) => (
                 <li key={c.id} className="grid grid-cols-[22px_1fr] gap-2 py-1">
                   <span className="font-bold opacity-70">{i + 1}</span>
@@ -98,7 +98,7 @@ export function OverviewPage() {
                     Start with {first.patient.name.split(' ').at(-1)} →
                   </Link>
                 </Button>
-                <span className="text-[13px] text-white">Ordered by discharge risk, then date</span>
+                <span className="text-label text-white">Ordered by discharge risk, then date</span>
               </div>
             )}
           </div>
@@ -107,11 +107,11 @@ export function OverviewPage() {
 
       <Tile className="col-span-3 flex flex-col justify-between px-6 py-7">
         <div className="flex items-center justify-between">
-          <span className="text-[13px] font-medium text-muted">Agent working</span>
+          <span className="text-label font-medium text-muted">Agent working</span>
           <span aria-hidden className="size-2 rounded-full bg-blue shadow-[0_0_0_4px_rgba(31,92,255,.18)]" />
         </div>
-        <span className="text-[96px] leading-[0.8] font-bold tracking-[-0.06em]">{working.length}</span>
-        <ul className="border-t border-line pt-3 text-[15px] leading-snug">
+        <span className="text-display leading-[0.8] font-bold tracking-[-0.06em]">{working.length}</span>
+        <ul className="border-t border-line pt-3 text-body leading-snug">
           {working.map((c) => (
             <li key={c.id}>
               {c.summary.replace('Agent ', '').replace(/^./, (m) => m.toUpperCase())} · {c.patient.name}
@@ -121,19 +121,19 @@ export function OverviewPage() {
       </Tile>
 
       <Tile className="col-span-3 flex flex-col overflow-hidden px-[22px] pt-5 pb-2">
-        <div className="flex items-baseline justify-between gap-4 pb-2">
-          <span data-testid="places-label" className="text-[13px] font-medium text-muted">
+        <div className="flex items-baseline justify-between gap-3 pb-2">
+          <span data-testid="places-label" className="whitespace-nowrap text-label font-medium text-muted">
             Places by discharge day
           </span>
-          <span data-testid="places-count" className="text-sm whitespace-nowrap text-muted">
-            <b className="text-[22px] tracking-[-0.03em] text-ink">{confirmed}</b> of {cases.length} confirmed
+          <span data-testid="places-count" className="text-small whitespace-nowrap text-muted">
+            <b className="text-heading tracking-[-0.03em] text-ink">{confirmed}</b> of {cases.length} confirmed
           </span>
         </div>
         <ul>
           {byDischarge.map((c) => (
             <li
               key={c.id}
-              className="grid grid-cols-[52px_1fr_auto] items-center gap-2.5 border-t border-line py-[5px] text-sm"
+              className="grid grid-cols-[52px_1fr_auto] items-center gap-2.5 border-t border-line py-[5px] text-small"
             >
               <span className="text-muted">{scheduleDay(c.dischargeOn)}</span>
               <span className="font-semibold">{c.patient.name}</span>
@@ -148,11 +148,11 @@ export function OverviewPage() {
         <DesignNote screen="overview" id="tones" />
         <div className="flex items-center justify-between pb-3">
           <h1 className="text-heading font-bold">Discharge queue</h1>
-          <span className="text-[13px] text-muted">Most urgent first · needs you highlighted</span>
+          <span className="text-label text-muted">Most urgent first · needs you highlighted</span>
         </div>
         <table className="w-full border-separate border-spacing-y-1.5 text-left">
           <thead>
-            <tr className="text-[13px] text-muted">
+            <tr className="text-label text-muted">
               <th className="w-10 px-3 py-2 font-medium">No.</th>
               <th className="px-3 py-2 font-medium">Patient</th>
               <th className="w-24 px-3 py-2 font-medium">Discharge</th>
@@ -167,10 +167,10 @@ export function OverviewPage() {
               const meta = caseStatusMeta[c.status]
               return (
                 <tr key={c.id} className={meta.needsYou ? '[&>td]:bg-surface-2' : ''}>
-                  <td className="tabular rounded-l-card px-3 py-[15px] text-[13px] text-subtle">
+                  <td className="tabular rounded-l-card px-3 py-[15px] text-label text-subtle">
                     {String(i + 1).padStart(2, '0')}
                   </td>
-                  <td className="px-3 py-[15px] text-lg font-semibold tracking-[-0.02em]">
+                  <td className="px-3 py-[15px] text-body font-semibold tracking-[-0.02em]">
                     {meta.needsYou ? (
                       <Link to={nextActionRoute(c)} params={{ caseId: c.id }} className="hover:text-blue">
                         {c.patient.name}
@@ -180,14 +180,14 @@ export function OverviewPage() {
                     )}{' '}
                     <span className="font-normal text-muted">{c.patient.age}</span>
                   </td>
-                  <td className="tabular px-3 py-[15px] text-lg tracking-[-0.02em]">{shortDate(c.dischargeOn)}</td>
+                  <td className="tabular px-3 py-[15px] text-body tracking-[-0.02em]">{shortDate(c.dischargeOn)}</td>
                   <td
-                    className={`px-3 py-[15px] text-sm ${c.status === 'atRisk' ? 'font-semibold text-red' : 'text-body'}`}
+                    className={`px-3 py-[15px] text-small ${c.status === 'atRisk' ? 'font-semibold text-red' : 'text-copy'}`}
                   >
                     {leavesIn(c)}
                   </td>
-                  <td className="px-3 py-[15px] text-[15px]">{c.aftercare}</td>
-                  <td className="px-3 py-[15px] text-sm text-body">{currentStepLabel(c)}</td>
+                  <td className="px-3 py-[15px] text-body">{c.aftercare}</td>
+                  <td className="px-3 py-[15px] text-small text-copy">{currentStepLabel(c)}</td>
                   <td className="rounded-r-card px-3 py-[15px]">
                     <Tag tone={meta.tone} live={c.status === 'agent'}>
                       {c.summary}
@@ -205,18 +205,18 @@ export function OverviewPage() {
       <Tile className="relative col-span-3 flex flex-col overflow-hidden p-6" aria-live="polite">
         <DesignNote screen="overview" id="log" />
         <div className="flex items-baseline justify-between pb-3">
-          <h2 className="text-[22px] font-bold tracking-[-0.03em]">Agent log</h2>
-          <span className="rounded-tag bg-blue-tint px-2.5 py-1 text-[13px] font-semibold text-blue">Live</span>
+          <h2 className="text-heading font-bold tracking-[-0.03em]">Agent log</h2>
+          <span className="rounded-tag bg-blue-tint px-2.5 py-1 text-label font-semibold text-blue">Live</span>
         </div>
         <ol>
           {events.slice(0, 5).map((e) => (
             <li key={e.id} className="grid grid-cols-[46px_1fr] gap-2.5 border-t border-line py-3">
-              <span className="tabular text-[13px] text-muted">{e.at}</span>
-              <span className="text-sm leading-snug text-ink">{e.text}</span>
+              <span className="tabular text-label text-muted">{e.at}</span>
+              <span className="text-small leading-snug text-ink">{e.text}</span>
             </li>
           ))}
         </ol>
-        <p className="mt-auto border-t border-line pt-3 text-[13px] leading-normal text-muted">
+        <p className="mt-auto border-t border-line pt-3 text-label leading-normal text-muted">
           Nothing reaches a provider without your approval.
         </p>
       </Tile>

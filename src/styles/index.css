@@ -15,7 +15,7 @@
   /* Neutrals */
   --color-ink: #0b0b0c;
   --color-ink-2: #2a2b30;
-  --color-body: #3d3f45;
+  --color-copy: #3d3f45; /* running text */
   --color-muted: #5c5e66;
   --color-subtle: #6b6d75; /* 4.8:1 on surface-2, 5.2:1 on white */
   --color-line: #e6e7eb;
@@ -53,6 +53,10 @@
   --text-heading: 1.75rem;
   --text-heading--line-height: 1.1;
   --text-heading--letter-spacing: -0.035em;
+  --text-body: 1rem; /* 16px: copy */
+  --text-small: 0.875rem; /* 14px: secondary copy, tables */
+  --text-label: 0.8125rem; /* 13px: labels, tags */
+  --text-caption: 0.75rem; /* 12px: key hints, timestamps in tight spots */
 }
 
 @layer base {

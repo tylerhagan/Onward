@@ -37,10 +37,10 @@ export function FocusQueue({ cases, currentId }: { cases: Case[]; currentId: str
   return (
     <nav aria-labelledby="focus-queue-title" className="flex min-h-0 flex-col">
       <div className="flex items-baseline justify-between px-3 pt-1 pb-4">
-        <h2 id="focus-queue-title" className="text-[26px] font-bold tracking-[-0.035em]">
+        <h2 id="focus-queue-title" className="text-heading font-bold tracking-[-0.035em]">
           Focus queue
         </h2>
-        <span className="text-sm text-muted">{needYou} need you</span>
+        <span className="text-small text-muted">{needYou} need you</span>
       </div>
 
       <ul className="flex flex-col gap-1">
@@ -48,11 +48,11 @@ export function FocusQueue({ cases, currentId }: { cases: Case[]; currentId: str
           const current = c.id === currentId
           const status = queueStatus(c)
           const row = cn(
-            'flex items-center justify-between gap-3 rounded-[14px] px-3 py-3 text-[16px] font-semibold',
+            'flex items-center justify-between gap-3 rounded-[14px] px-3 py-3 text-body font-semibold',
             current ? 'bg-ink text-white' : 'text-ink',
           )
           const tag = current ? (
-            <span className="rounded-tag bg-white/15 px-2.5 py-1 text-[13.5px] font-semibold text-white">
+            <span className="rounded-tag bg-white/15 px-2.5 py-1 text-small font-semibold text-white">
               {status.label}
             </span>
           ) : (
@@ -83,7 +83,7 @@ export function FocusQueue({ cases, currentId }: { cases: Case[]; currentId: str
 
       <dl aria-label="Keyboard shortcuts" className="mt-auto flex flex-col gap-2.5 border-t border-[#c4c8d1] px-2 pt-4">
         {shortcuts.map((s) => (
-          <div key={s.label} className="flex items-center gap-1.5 text-sm text-body">
+          <div key={s.label} className="flex items-center gap-1.5 text-small text-copy">
             <dt className="flex items-center gap-1">
               {s.keys.map((k, i) => (
                 <span key={k} className="flex items-center gap-1">

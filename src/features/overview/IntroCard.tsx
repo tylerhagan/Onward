@@ -32,14 +32,14 @@ export function IntroCard() {
       style={{ left: 'max(32px, calc((100vw - 1440px) / 2 + 32px))' }}
     >
       <div className="flex items-start justify-between gap-3">
-        <h2 id="intro-title" className="pt-1 text-[16px] leading-snug font-semibold">
+        <h2 id="intro-title" className="pt-1 text-body leading-snug font-semibold">
           Onward is a concept: an agent that prepares discharge referrals, so coordinators can decide.
         </h2>
         <button
           type="button"
           aria-label="Close the introduction"
           onClick={() => setIntroOpen(false)}
-          className="-mr-1.5 grid size-8 shrink-0 place-items-center rounded-control text-[18px] text-muted hover:bg-surface-2 hover:text-ink"
+          className="-mr-1.5 grid size-8 shrink-0 place-items-center rounded-control text-body text-muted hover:bg-surface-2 hover:text-ink"
         >
           ×
         </button>
@@ -50,11 +50,11 @@ export function IntroCard() {
             <Link
               to={s.to}
               params={{ caseId: s.caseId }}
-              className="flex items-center gap-2.5 rounded-control px-2 py-1.5 text-[15px] font-medium hover:bg-surface-2"
+              className="flex items-center gap-2.5 rounded-control px-2 py-1.5 text-body font-medium hover:bg-surface-2"
             >
               <span
                 aria-hidden
-                className="grid size-6 shrink-0 place-items-center rounded-md bg-ink text-[12.5px] font-bold text-white"
+                className="grid size-6 shrink-0 place-items-center rounded-md bg-ink text-label font-bold text-white"
               >
                 {i + 1}
               </span>
@@ -64,7 +64,7 @@ export function IntroCard() {
           </li>
         ))}
       </ol>
-      <p className="pt-3 text-[14px] leading-snug text-muted">
+      <p className="pt-3 text-small leading-snug text-muted">
         Design notes, in the header, explain the choices behind each screen.{' '}
         <Link to="/patterns" className="font-semibold text-blue hover:underline">
           How it’s built: patterns

@@ -40,14 +40,14 @@ export function AuditLogDialog({ open, events, cases, onClose }: AuditLogDialogP
         <div className="flex max-h-[calc(100vh-80px)] flex-col gap-4 p-7">
           <div className="flex items-start justify-between gap-6">
             <div className="flex flex-col gap-1">
-              <h2 id={titleId} className="text-[28px] leading-tight font-bold tracking-[-0.035em]">
+              <h2 id={titleId} className="text-heading leading-tight font-bold tracking-[-0.035em]">
                 Audit log
               </h2>
-              <p className="text-[15px] text-body">
+              <p className="text-body text-copy">
                 Everything the agent did today, newest first, and the permission it acted under. {agentCount}{' '}
                 {agentCount === 1 ? 'agent entry' : 'agent entries'}, plus the reasons you gave.
               </p>
-              <p className="text-[14px] text-muted">
+              <p className="text-small text-muted">
                 Reasons are reviewed by the ward lead. They don’t retrain the agent on their own.
               </p>
             </div>
@@ -57,8 +57,8 @@ export function AuditLogDialog({ open, events, cases, onClose }: AuditLogDialogP
           </div>
 
           <div tabIndex={0} aria-label="Audit log entries" className="relative min-h-0 overflow-y-auto rounded-card">
-            <table className="w-full border-collapse text-left text-[14.5px]">
-              <thead className="sticky top-0 bg-surface text-[13px] text-muted">
+            <table className="w-full border-collapse text-left text-small">
+              <thead className="sticky top-0 bg-surface text-label text-muted">
                 <tr>
                   <th scope="col" className="w-[64px] py-2 pr-3 font-medium">
                     Time
@@ -89,7 +89,7 @@ export function AuditLogDialog({ open, events, cases, onClose }: AuditLogDialogP
                       <td className="py-2.5 pr-3 font-semibold">{e.actor}</td>
                       <td className="py-2.5 pr-3 font-semibold whitespace-nowrap">{patient(e.caseId)}</td>
                       <td className="py-2.5 pr-3 leading-snug">{e.text}</td>
-                      <td className="py-2.5 pr-3 text-body">
+                      <td className="py-2.5 pr-3 text-copy">
                         {e.actor === 'Agent' ? e.action : <span className="text-muted">Your decision</span>}
                       </td>
                       <td className="py-2.5">

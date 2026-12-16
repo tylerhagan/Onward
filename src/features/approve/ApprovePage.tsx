@@ -77,22 +77,22 @@ function DecisionsTile({ c }: { c: Case }) {
   return (
     <Tile className="flex min-h-0 flex-col relative overflow-y-auto px-9 pt-8 pb-7 short:pt-6 short:pb-5">
       <DesignNote screen="approve" id="changes" />
-      <span className="text-[15px] text-muted">
+      <span className="text-body text-muted">
         Final review · {sent ? `sent to ${c.providers?.contacted ?? 0} providers` : 'nothing has been sent'}
       </span>
-      <h1 className="pt-2 text-[60px] leading-[0.95] font-bold tracking-[-0.05em] short:text-[52px]">
+      <h1 className="pt-2 text-title leading-[0.95] font-bold tracking-[-0.05em]">
         {open > 0
           ? `${open} ${open === 1 ? 'decision' : 'decisions'} still open.`
           : `${sent ? 'Your' : 'Check your'} ${decidedByYou === 1 ? 'decision' : `${decidedByYou} decisions`}.`}
       </h1>
-      <p className="max-w-[60ch] pt-3 text-[17px] leading-snug text-body short:pt-2 short:text-[16px]">
+      <p className="max-w-[60ch] pt-3 text-body leading-snug text-copy short:pt-2">
         {c.fields.length} fields extracted: {asSuggested.length} approved as suggested,{' '}
         {open > 0 ? `${open} still open.` : `${decidedByYou} decided by you.`} Providers only see the final values.
       </p>
 
       <table className="mt-5 w-full text-left short:mt-3">
         <thead>
-          <tr className="text-[14px] text-muted">
+          <tr className="text-small text-muted">
             <th className="w-[19%] py-2 pr-3 font-medium">Field</th>
             <th className="w-[28%] py-2 pr-3 font-medium">Agent suggested</th>
             <th className="py-2 pr-3 font-medium">You chose</th>
@@ -102,32 +102,32 @@ function DecisionsTile({ c }: { c: Case }) {
         <tbody>
           {rows.map((r) => (
             <tr key={r.field.id} className="border-t border-line">
-              <th scope="row" className="py-4 pr-3 text-[16px] font-semibold short:py-3">
+              <th scope="row" className="py-4 pr-3 text-body font-semibold short:py-3">
                 {r.field.label}
               </th>
-              <td className="py-4 pr-3 text-[16px] text-body short:py-3">{displayValue(r.suggested)}</td>
+              <td className="py-4 pr-3 text-body text-copy short:py-3">{displayValue(r.suggested)}</td>
               <td className="py-4 pr-3 short:py-3">
                 <span className="flex items-center gap-2.5">
                   <span
                     className={cn(
-                      'rounded-tag px-2.5 py-1 text-[15px] font-semibold whitespace-nowrap',
+                      'rounded-tag px-2.5 py-1 text-body font-semibold whitespace-nowrap',
                       outcomeChip[r.outcome],
                     )}
                   >
                     {displayValue(r.chosen)}
                   </span>
-                  <span className="text-[15px] text-muted">
+                  <span className="text-body text-muted">
                     {r.outcome}
                     {r.reason && ` · ${r.reason}`}
                   </span>
                 </span>
               </td>
-              <td className="py-4 text-right text-[15px] whitespace-nowrap text-body short:py-3">{r.basedOn}</td>
+              <td className="py-4 text-right text-body whitespace-nowrap text-copy short:py-3">{r.basedOn}</td>
             </tr>
           ))}
           {open > 0 && (
             <tr className="border-t border-line">
-              <td colSpan={4} className="py-4 text-[15px] text-body">
+              <td colSpan={4} className="py-4 text-body text-copy">
                 {open === 1 ? '1 field is' : `${open} fields are`} still open.{' '}
                 <Link to="/cases/$caseId" params={{ caseId: c.id }} className="font-semibold text-blue hover:underline">
                   Decide in focus mode →
@@ -143,12 +143,12 @@ function DecisionsTile({ c }: { c: Case }) {
           {checks.map((item) => (
             <li
               key={item.text}
-              className="flex items-center gap-3 border-b border-line py-3 text-[16px] last:border-b-0"
+              className="flex items-center gap-3 border-b border-line py-3 text-body last:border-b-0"
             >
               <span
                 aria-hidden
                 className={cn(
-                  'grid size-6 shrink-0 place-items-center rounded-md text-[13px] font-bold',
+                  'grid size-6 shrink-0 place-items-center rounded-md text-label font-bold',
                   item.done ? 'bg-green-tint text-green' : 'border border-line-strong bg-surface',
                 )}
               >
@@ -162,14 +162,14 @@ function DecisionsTile({ c }: { c: Case }) {
           ))}
         </ul>
         <div className="flex flex-col gap-2 rounded-tile bg-surface-2 px-6 py-5">
-          <h2 className="text-[17px] font-semibold">{asSuggested.length} approved as suggested</h2>
-          <p className="text-[15px] leading-relaxed text-body">{listSummary(asSuggested.map((f) => f.label))}</p>
+          <h2 className="text-body font-semibold">{asSuggested.length} approved as suggested</h2>
+          <p className="text-body leading-relaxed text-copy">{listSummary(asSuggested.map((f) => f.label))}</p>
           <button
             type="button"
             aria-expanded={showAll}
             aria-controls={listId}
             onClick={() => setShowAll((v) => !v)}
-            className="mt-auto self-start text-[15px] font-semibold text-blue hover:underline"
+            className="mt-auto self-start text-body font-semibold text-blue hover:underline"
           >
             {showAll ? 'Hide them' : `Show all ${asSuggested.length}`}
           </button>
@@ -177,14 +177,14 @@ function DecisionsTile({ c }: { c: Case }) {
       </div>
 
       <div id={listId} hidden={!showAll} className="mt-4 border-t border-line pt-3">
-        <h2 className="pb-2 text-[15px] font-semibold">Approved as suggested</h2>
+        <h2 className="pb-2 text-body font-semibold">Approved as suggested</h2>
         <dl className="grid grid-cols-3 gap-x-6 gap-y-2.5">
           {asSuggested.map((f) => (
             <div key={f.id} className="flex min-w-0 flex-col">
-              <dt className="text-[13px] text-muted">
+              <dt className="text-label text-muted">
                 {f.label} · page {f.sources[0]?.page}
               </dt>
-              <dd className="truncate text-[14px] text-ink" title={f.value}>
+              <dd className="truncate text-small text-ink" title={f.value}>
                 {f.value}
               </dd>
             </div>
@@ -194,7 +194,7 @@ function DecisionsTile({ c }: { c: Case }) {
 
       {/* A firm bottom edge: the rule and one line say what sending means. */}
       <div className="mt-auto pt-6 short:pt-4">
-        <p className="border-t border-line pt-4 text-[15px] leading-snug text-muted">
+        <p className="border-t border-line pt-4 text-body leading-snug text-muted">
           Only you can send. Each send goes in the audit log, and you can withdraw a referral until a provider replies.
         </p>
       </div>
@@ -225,11 +225,11 @@ function RecipientsPanel({ c }: { c: Case }) {
     return (
       <BluePanel>
         <div role="status" className="flex flex-1 flex-col gap-4">
-          <span className="text-[15px] font-medium">Recipients</span>
-          <h2 ref={confirmRef} tabIndex={-1} className="text-[34px] leading-tight font-bold tracking-[-0.035em]">
+          <span className="text-body font-medium">Recipients</span>
+          <h2 ref={confirmRef} tabIndex={-1} className="text-heading leading-tight font-bold tracking-[-0.035em]">
             Referral sent to {contacted} {contacted === 1 ? 'provider' : 'providers'}.
           </h2>
-          <p className="text-[17px] leading-snug">
+          <p className="text-body leading-snug">
             {replied === 0
               ? 'You can withdraw it until a provider replies.'
               : `${replied} of ${contacted} have replied.`}
@@ -237,7 +237,7 @@ function RecipientsPanel({ c }: { c: Case }) {
         </div>
         <Link
           to="/"
-          className="mt-auto rounded-control border border-ink bg-ink py-4 text-center text-[16px] font-semibold text-white hover:bg-ink-2"
+          className="mt-auto rounded-control border border-ink bg-ink py-4 text-center text-body font-semibold text-white hover:border-ink-2 hover:bg-ink-2"
         >
           Back to the overview
         </Link>
@@ -255,11 +255,11 @@ function RecipientsPanel({ c }: { c: Case }) {
 
   return (
     <BluePanel>
-      <span className="text-[15px] font-medium">Recipients</span>
-      <h2 className="pt-1 text-[32px] leading-tight font-bold tracking-[-0.035em] short:pt-0.5 short:text-[28px]">
+      <span className="text-body font-medium">Recipients</span>
+      <h2 className="pt-1 text-heading leading-tight font-bold tracking-[-0.035em] short:pt-0.5">
         {n} of {recipients.length} matching providers
       </h2>
-      <p className="pt-1.5 text-[16px] leading-snug">
+      <p className="pt-1.5 text-body leading-snug">
         {c.aftercare} within {RADIUS_KM} km that can admit by {proseDate(discharge)}
       </p>
 
@@ -280,15 +280,15 @@ function RecipientsPanel({ c }: { c: Case }) {
                       className="mt-0.5 size-5 shrink-0 accent-ink"
                     />
                     <span className="flex min-w-0 flex-col">
-                      <span className="text-[16px]">
+                      <span className="text-body">
                         <b className="font-semibold">{p.name}</b>
                         <span className="text-muted"> · {p.distanceKm} km</span>
                       </span>
-                      <span className="text-[14px] text-body">
+                      <span className="text-small text-copy">
                         Free from {shortDate(p.availableFrom)} · {p.why.join(' · ')}
                       </span>
                       {daysLate > 0 && (
-                        <span className="text-[14px] font-semibold text-red">{lateReason(daysLate, checked)}</span>
+                        <span className="text-small font-semibold text-red">{lateReason(daysLate, checked)}</span>
                       )}
                     </span>
                   </label>
@@ -299,15 +299,15 @@ function RecipientsPanel({ c }: { c: Case }) {
         </fieldset>
       </div>
 
-      <h3 className="pt-4 text-[15px] font-medium short:pt-3">What they’ll see</h3>
+      <h3 className="pt-4 text-body font-medium short:pt-3">What they’ll see</h3>
       <ul className="flex flex-wrap gap-2 pt-2">
         {sharedFields(c).map((s) => (
-          <li key={s.id} className="rounded-tag border border-white/70 px-2.5 py-0.5 text-[14px] font-semibold">
+          <li key={s.id} className="rounded-tag border border-white/70 px-2.5 py-0.5 text-small font-semibold">
             {s.label}
           </li>
         ))}
       </ul>
-      <p className="pt-2.5 text-[14px] leading-snug">
+      <p className="pt-2.5 text-small leading-snug">
         Not shared: the full letter and contact details, until a provider accepts.
       </p>
 
@@ -315,11 +315,11 @@ function RecipientsPanel({ c }: { c: Case }) {
         <DesignNote screen="approve" id="gate" className="-top-3 -right-3" />
         {blocker ? (
           <div className="flex items-center justify-between gap-4 rounded-control bg-ink py-2.5 pr-2.5 pl-4">
-            <p className="text-[15px] leading-snug font-semibold text-white">Sending is locked. {blocker}</p>
+            <p className="text-body leading-snug font-semibold text-white">Sending is locked. {blocker}</p>
             <Link
               to="/cases/$caseId"
               params={{ caseId: c.id }}
-              className="shrink-0 rounded-control border border-white bg-white px-4 py-2.5 text-[15px] font-semibold whitespace-nowrap text-ink hover:bg-blue-tint"
+              className="shrink-0 rounded-control border border-white bg-white px-4 py-2.5 text-body font-semibold whitespace-nowrap text-ink hover:bg-blue-tint"
             >
               Back to focus mode
             </Link>
@@ -327,12 +327,12 @@ function RecipientsPanel({ c }: { c: Case }) {
         ) : (
           <>
             {n === 0 && (
-              <p id={reasonId} className="text-[15px] font-semibold">
+              <p id={reasonId} className="text-body font-semibold">
                 Tick at least one provider to send.
               </p>
             )}
             {approve.isError && (
-              <p role="alert" className="rounded-control bg-surface px-4 py-2.5 text-[15px] font-semibold text-red">
+              <p role="alert" className="rounded-control bg-surface px-4 py-2.5 text-body font-semibold text-red">
                 Not sent. {approve.error.message}
               </p>
             )}
@@ -342,14 +342,14 @@ function RecipientsPanel({ c }: { c: Case }) {
                 disabled={n === 0 || approve.isPending}
                 aria-describedby={n === 0 ? reasonId : undefined}
                 onClick={() => approve.mutate([...ticked])}
-                className="rounded-control border border-ink bg-ink py-3.5 text-[16px] font-semibold text-white transition-colors hover:bg-ink-2 disabled:opacity-60 short:flex-1"
+                className="rounded-control border border-ink bg-ink py-3.5 text-body font-semibold text-white transition-colors hover:border-ink-2 hover:bg-ink-2 disabled:opacity-60 short:flex-1"
               >
                 {approve.isPending ? 'Sending…' : sendLabel(n)}
               </button>
               <Link
                 to="/cases/$caseId"
                 params={{ caseId: c.id }}
-                className="rounded-control border border-white/80 py-3 text-center text-[16px] font-semibold whitespace-nowrap text-white hover:bg-white/10 short:px-5 short:py-3.5"
+                className="rounded-control border border-white/80 py-3 text-center text-body font-semibold whitespace-nowrap text-white hover:bg-white/10 short:px-5 short:py-3.5"
               >
                 Back to review
               </Link>

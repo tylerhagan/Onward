@@ -23,7 +23,7 @@ export function Tag({ tone, children, live, className }: TagProps) {
   return (
     <span
       className={cn(
-        'inline-flex items-center gap-1.5 rounded-tag px-2.5 py-1 text-[13.5px] font-semibold whitespace-nowrap',
+        'inline-flex items-center gap-1.5 rounded-tag px-2.5 py-1 text-small font-semibold whitespace-nowrap',
         tones[tone],
         className,
       )}

@@ -14,11 +14,11 @@ export function CaseBar({ c }: { c: Case }) {
           </Link>
         </Button>
         <div className="flex flex-col gap-0.5">
-          <p className="text-[26px] leading-tight font-bold tracking-[-0.035em]">
+          <p className="text-heading leading-tight font-bold tracking-[-0.035em]">
             {c.patient.name}
             <span className="font-normal text-muted">, {c.patient.age}</span>
           </p>
-          <span className="text-[13px] text-muted">
+          <span className="text-label text-muted">
             {c.aftercare} · {c.patient.department} · Case {c.reference}
           </span>
         </div>

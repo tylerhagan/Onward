@@ -84,15 +84,15 @@ export function FieldCard({
       )}
     >
       <div className="flex items-center justify-between gap-4">
-        <h2 id={titleId} className="text-[22px] leading-tight font-bold tracking-[-0.03em]">
+        <h2 id={titleId} className="text-heading leading-tight font-bold tracking-[-0.03em]">
           {field.label}
         </h2>
-        <Tag tone={tag.tone} className="text-[14px]">
+        <Tag tone={tag.tone} className="text-small">
           {tag.label}
         </Tag>
       </div>
 
-      <p className="text-[15px] leading-normal text-body">
+      <p className="text-body leading-normal text-copy">
         {lead && <b className="font-semibold text-ink">{lead} </b>}
         {reason}
       </p>
@@ -113,7 +113,7 @@ export function FieldCard({
               onMouseEnter={() => source && onPreviewSource(source)}
               onMouseLeave={() => source && onPreviewSource(null)}
               className={cn(
-                'flex items-center gap-2.5 rounded-control border bg-surface py-2 pr-3.5 text-[15px] font-medium text-ink transition-colors',
+                'flex items-center gap-2.5 rounded-control border bg-surface py-2 pr-3.5 text-body font-medium text-ink transition-colors',
                 review ? 'pl-3.5' : 'pl-2.5',
                 chosen ? 'border-blue ring-1 ring-blue' : 'border-line-strong hover:border-ink',
               )}
@@ -122,7 +122,7 @@ export function FieldCard({
                 <kbd
                   aria-hidden
                   className={cn(
-                    'inline-flex h-[22px] min-w-[22px] items-center justify-center rounded-md border px-1.5 font-sans text-[12.5px] font-semibold',
+                    'inline-flex h-[22px] min-w-[22px] items-center justify-center rounded-md border px-1.5 font-sans text-label font-semibold',
                     chosen ? 'border-blue text-blue' : 'border-[#c9cbd1] text-ink',
                   )}
                 >
@@ -131,7 +131,7 @@ export function FieldCard({
               )}
               {a.label}
               {a.kind === 'decide' && a.suggested && (
-                <span className="rounded-md bg-blue-tint px-1.5 py-0.5 text-[13px] font-semibold text-blue">
+                <span className="rounded-md bg-blue-tint px-1.5 py-0.5 text-label font-semibold text-blue">
                   Suggested
                 </span>
               )}
@@ -171,7 +171,7 @@ export function ReasonRow({
   const labelId = useId()
   return (
     <div role="group" aria-labelledby={labelId} className="flex flex-wrap items-center gap-1.5 pt-1">
-      <span id={labelId} className="pr-1 text-[13.5px] text-muted">
+      <span id={labelId} className="pr-1 text-small text-muted">
         Why the change? Optional
       </span>
       {OVERRIDE_REASONS.map((r) => (
@@ -181,7 +181,7 @@ export function ReasonRow({
           aria-pressed={chosen === r}
           onClick={() => onReason(r)}
           className={cn(
-            'rounded-tag border px-2.5 py-1 text-[13.5px] font-medium transition-colors',
+            'rounded-tag border px-2.5 py-1 text-small font-medium transition-colors',
             chosen === r ? 'border-ink bg-ink text-white' : 'border-line-strong bg-surface text-ink hover:border-ink',
           )}
         >
@@ -215,7 +215,7 @@ function ValueForm({
       }}
     >
       <div className="flex min-w-64 flex-1 flex-col gap-1.5">
-        <label htmlFor={inputId} className="text-sm font-medium text-muted">
+        <label htmlFor={inputId} className="text-small font-medium text-muted">
           {label}
         </label>
         <input
@@ -229,7 +229,7 @@ function ValueForm({
               onCancel()
             }
           }}
-          className="rounded-control border border-line-strong bg-surface px-3.5 py-2.5 text-[16px] text-ink"
+          className="rounded-control border border-line-strong bg-surface px-3.5 py-2.5 text-body text-ink"
         />
       </div>
       <Button type="submit" variant="primary" disabled={!value.trim()}>

@@ -58,7 +58,7 @@ export function PlacementPage() {
         <CaseBar c={c} />
         <Tile className="flex flex-col items-start gap-4 p-10">
           <h1 className="text-heading font-bold">{c.patient.name} has no placement problem</h1>
-          <p className="text-[16px] text-body">{c.summary}.</p>
+          <p className="text-body text-copy">{c.summary}.</p>
           <Button asChild>
             <Link to={nextActionRoute(c)} params={{ caseId: c.id }}>
               Go to the next step
@@ -155,7 +155,7 @@ function Placement({ c, plan }: { c: Case; plan: PlacementPlan }) {
           {plan.state !== 'decided' && (
             <>
               {plan.state === 'withdrawn' ? (
-                <h2 className="pt-3 pb-2.5 text-[22px] font-bold tracking-[-0.03em] short:pt-2.5 short:pb-2 short:text-[20px]">
+                <h2 className="pt-3 pb-2.5 text-heading font-bold tracking-[-0.03em] short:pt-2.5 short:pb-2 short:text-body">
                   New options
                 </h2>
               ) : (
@@ -176,7 +176,7 @@ function Placement({ c, plan }: { c: Case; plan: PlacementPlan }) {
                         initial={{ opacity: 0 }}
                         animate={{ opacity: 1 }}
                         exit={{ opacity: 0, transition: { duration: 0.15 } }}
-                        className="flex items-center gap-3 rounded-tile border-2 border-dashed border-blue bg-blue-tint px-6 py-6 text-[17px] font-semibold text-blue"
+                        className="flex items-center gap-3 rounded-tile border-2 border-dashed border-blue bg-blue-tint px-6 py-6 text-body font-semibold text-blue"
                       >
                         <span aria-hidden className="size-2.5 animate-pulse rounded-full bg-blue" />
                         Re-checking providers…
@@ -314,7 +314,7 @@ function GapHeader({
       <h1
         ref={headingRef}
         tabIndex={-1}
-        className="pt-3 text-[44px] leading-[1.02] font-bold tracking-[-0.045em] focus:outline-none"
+        className="pt-3 text-title leading-[1.02] font-bold tracking-[-0.045em] focus:outline-none"
       >
         {surname(c)} leaves {weekdayLong(c.dischargeOn)}.
         {p.kind === 'offer' && (
@@ -324,7 +324,7 @@ function GapHeader({
           </>
         )}
       </h1>
-      <p className="max-w-[66ch] pt-3 text-[16px] leading-snug text-body">
+      <p className="max-w-[66ch] pt-3 text-body leading-snug text-copy">
         The agent spotted a {p.kind === 'offer' ? `${p.gapDays}-day gap` : 'gap'} while checking provider replies, and
         has prepared {words(optionCount)} ways to close it. Nothing has been sent or booked.
       </p>
@@ -338,13 +338,13 @@ function WithdrawnHeader({ c, plan, headingRef }: { c: Case; plan: PlacementPlan
   return (
     <>
       <div className="flex flex-col items-start gap-1.5 rounded-tile bg-red-tint px-8 py-4 short:flex-row short:items-center short:gap-3.5 short:py-3.5">
-        <span className="shrink-0 rounded-tag bg-surface/70 px-2.5 py-1 text-[14px] font-semibold whitespace-nowrap text-red">
+        <span className="shrink-0 rounded-tag bg-surface/70 px-2.5 py-1 text-small font-semibold whitespace-nowrap text-red">
           Plan changed · {w?.at}
         </span>
         <h1
           ref={headingRef}
           tabIndex={-1}
-          className="text-[36px] leading-tight font-bold tracking-[-0.04em] focus:outline-none short:text-[28px] short:whitespace-nowrap"
+          className="text-heading leading-tight font-bold tracking-[-0.04em] focus:outline-none short:whitespace-nowrap"
         >
           {surname(c)}’s rehab offer was withdrawn.
         </h1>
@@ -352,7 +352,7 @@ function WithdrawnHeader({ c, plan, headingRef }: { c: Case; plan: PlacementPlan
 
       {/* One compact row, so the options below stay in view while the agent re-ranks them. */}
       <section aria-labelledby="changes-title" className="pt-3 short:pt-2.5">
-        <p className="text-[15px] leading-snug text-body short:text-[14px]">
+        <p className="text-body leading-snug text-copy short:text-small">
           <b id="changes-title" className="font-semibold text-ink">
             What changed.
           </b>{' '}
@@ -364,7 +364,7 @@ function WithdrawnHeader({ c, plan, headingRef }: { c: Case; plan: PlacementPlan
             <li
               key={ch.label}
               aria-label={ch.label}
-              className="flex flex-col gap-0.5 rounded-card bg-surface-2 px-4 py-2.5 text-[14px] leading-snug short:py-2 short:text-[13.5px]"
+              className="flex flex-col gap-0.5 rounded-card bg-surface-2 px-4 py-2.5 text-small leading-snug short:py-2"
             >
               <span className="font-semibold text-ink">{ch.label}</span>
               <span className="text-muted">
@@ -395,17 +395,17 @@ function DecidedHeader({
   return (
     <>
       <div className="flex flex-col items-start gap-1.5 rounded-tile bg-green-tint px-8 py-5">
-        <span className="rounded-tag bg-surface/70 px-2.5 py-1 text-[14px] font-semibold text-green">
+        <span className="rounded-tag bg-surface/70 px-2.5 py-1 text-small font-semibold text-green">
           Place confirmed · {plan.decided?.at}
         </span>
         <h1
           ref={headingRef}
           tabIndex={-1}
-          className="text-[36px] leading-tight font-bold tracking-[-0.04em] focus:outline-none"
+          className="text-heading leading-tight font-bold tracking-[-0.04em] focus:outline-none"
         >
           {surname(c)} has a place from {first ? weekdayLong(first.admitOn) : 'discharge day'}.
         </h1>
-        <p className="text-[17px] text-body">
+        <p className="text-body text-copy">
           You approved “{option.title}”.{' '}
           {(option.places ?? []).map((p) => `${p.provider} confirmed ${proseDate(p.admitOn)}.`).join(' ')} The agent
           sent nothing else.
@@ -413,10 +413,10 @@ function DecidedHeader({
       </div>
       <ul aria-label="What you approved" className="flex flex-col gap-2 pt-5">
         {option.steps.map((s) => (
-          <li key={s.text} className="flex items-center gap-3 text-[16px]">
+          <li key={s.text} className="flex items-center gap-3 text-body">
             <span
               aria-hidden
-              className="grid size-6 place-items-center rounded-md bg-green-tint text-[13px] font-bold text-green"
+              className="grid size-6 place-items-center rounded-md bg-green-tint text-label font-bold text-green"
             >
               ✓
             </span>
@@ -477,9 +477,9 @@ function AgentColumn({
   return (
     <Tile className="flex min-h-0 flex-col relative overflow-y-auto px-7 pt-7 pb-6">
       <DesignNote screen="placement" id="drafts" />
-      <h2 className="text-[24px] font-bold tracking-[-0.03em]">What the agent did</h2>
+      <h2 className="text-heading font-bold tracking-[-0.03em]">What the agent did</h2>
       {earlier.length > 0 && (
-        <details className="pt-2 text-[14px] text-muted">
+        <details className="pt-2 text-small text-muted">
           <summary className="cursor-pointer">
             {earlier.length} earlier {earlier.length === 1 ? 'step' : 'steps'}
           </summary>
@@ -490,8 +490,8 @@ function AgentColumn({
 
       {plan.state === 'withdrawn' ? (
         <section className="mt-5 rounded-tile bg-surface-2 px-6 py-5">
-          <h3 className="text-[17px] font-semibold">How it ranked them</h3>
-          <p className="pt-2 text-[15px] leading-relaxed text-body">
+          <h3 className="text-body font-semibold">How it ranked them</h3>
+          <p className="pt-2 text-body leading-relaxed text-copy">
             Covers discharge day first, then fewest moves for the patient, then distance from home. Options that depend
             on someone else’s answer come last.
           </p>
@@ -499,8 +499,8 @@ function AgentColumn({
       ) : (
         <section className="mt-5 rounded-tile bg-surface-2 px-5 py-4">
           <div className="flex items-baseline justify-between gap-3">
-            <h3 className="text-[16px] font-semibold">What it may do on this case</h3>
-            <Link to="/agent" className="text-[14px] font-semibold whitespace-nowrap text-blue hover:underline">
+            <h3 className="text-body font-semibold">What it may do on this case</h3>
+            <Link to="/agent" className="text-small font-semibold whitespace-nowrap text-blue hover:underline">
               See all →
             </Link>
           </div>
@@ -510,7 +510,7 @@ function AgentColumn({
                 <dt>
                   <PermissionTag level={row.level} />
                 </dt>
-                <dd className="text-[14px] leading-snug text-body">{listText(row.actions)}</dd>
+                <dd className="text-small leading-snug text-copy">{listText(row.actions)}</dd>
               </div>
             ))}
           </dl>
@@ -520,7 +520,7 @@ function AgentColumn({
       <div className="mt-auto flex flex-col gap-2.5 pt-4">
         {plan.state === 'gap' ? (
           <>
-            <p className="text-[14px] leading-snug text-muted">
+            <p className="text-small leading-snug text-muted">
               {capitalise(weekdayLong(c.dischargeOn))} is {daysLeft} {daysLeft === 1 ? 'day' : 'days'} away. Providers
               usually reply within a working day.
             </p>
@@ -528,9 +528,9 @@ function AgentColumn({
               aria-label="Demo controls"
               className="flex flex-col gap-2 rounded-card border-2 border-dashed border-line-strong px-4 py-3"
             >
-              <span className="text-[13px] font-semibold text-muted">Demo, not part of the product</span>
+              <span className="text-label font-semibold text-muted">Demo, not part of the product</span>
               <div className="flex items-center justify-between gap-3">
-                <span className="text-[14px] text-body">Jump to 15:20, later that day.</span>
+                <span className="text-small text-copy">Jump to 15:20, later that day.</span>
                 <Button size="sm" disabled={simulating} onClick={onSimulate} className="whitespace-nowrap">
                   {simulating ? 'Simulating…' : 'Simulate: offer withdrawn'}
                 </Button>
@@ -538,7 +538,7 @@ function AgentColumn({
             </section>
           </>
         ) : (
-          <p className="text-[15px] leading-snug text-muted">
+          <p className="text-body leading-snug text-muted">
             The agent reacts on its own, but it never replaces your decision. It only prepares the next one.
           </p>
         )}
@@ -552,9 +552,9 @@ function Trail({ entries }: { entries: TrailEntry[] }) {
     <ol className="flex flex-col gap-2.5 pt-3">
       {entries.map((t, i) => (
         <li key={`${t.at}-${i}`} className="grid grid-cols-[44px_10px_minmax(0,1fr)] items-baseline gap-2.5">
-          <span className="tabular text-[14px] text-muted">{t.at}</span>
+          <span className="tabular text-small text-muted">{t.at}</span>
           <span aria-hidden className={cn('size-2 -translate-y-0.5 rounded-full', dotTone[t.tone])} />
-          <span className="text-[15px] leading-snug text-ink">{t.text}</span>
+          <span className="text-body leading-snug text-ink">{t.text}</span>
         </li>
       ))}
     </ol>

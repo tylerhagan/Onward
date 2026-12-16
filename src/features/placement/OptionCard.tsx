@@ -65,7 +65,7 @@ export function OptionCard({
       <span
         aria-hidden
         className={cn(
-          'mt-0.5 grid size-9 place-items-center rounded-control text-[15px] font-bold',
+          'mt-0.5 grid size-9 place-items-center rounded-control text-body font-bold',
           suggested ? 'bg-blue text-white' : 'bg-surface-2 text-ink',
         )}
       >
@@ -76,18 +76,18 @@ export function OptionCard({
           id={titleId}
           tabIndex={focusTarget ? -1 : undefined}
           data-focus-target={focusTarget ? option.id : undefined}
-          className="flex items-center gap-2.5 text-[20px] leading-tight font-bold tracking-[-0.03em]">
+          className="flex items-center gap-2.5 text-body leading-tight font-bold tracking-[-0.03em]">
           <span>
             <span className="sr-only">Option {rank}: </span>
             {option.title}
           </span>
           {withdrawn && (
-            <Tag tone="red" className="py-0.5 text-[13px] tracking-normal">
+            <Tag tone="red" className="py-0.5 text-label tracking-normal">
               Withdrawn
             </Tag>
           )}
           {suggested && (
-            <span className="rounded-md bg-blue-tint px-1.5 py-0.5 text-[13px] font-semibold tracking-normal text-blue">
+            <span className="rounded-md bg-blue-tint px-1.5 py-0.5 text-label font-semibold tracking-normal text-blue">
               Suggested
             </span>
           )}
@@ -95,14 +95,14 @@ export function OptionCard({
         <ul aria-label="Outcome" className="flex flex-wrap gap-1.5 pt-0.5">
           {optionOutcome(option).map((t) => (
             <li key={t.label}>
-              <Tag tone={t.tone} className="py-0.5 text-[13px]">
+              <Tag tone={t.tone} className="py-0.5 text-label">
                 {t.label}
               </Tag>
             </li>
           ))}
         </ul>
-        <p className="pt-0.5 text-[14px] leading-snug text-body">{option.detail}</p>
-        <p className="text-[13.5px] leading-snug text-muted">
+        <p className="pt-0.5 text-small leading-snug text-copy">{option.detail}</p>
+        <p className="text-small leading-snug text-muted">
           {option.cost} <b className="font-semibold text-ink">{option.needs}</b>
         </p>
       </div>

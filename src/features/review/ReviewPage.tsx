@@ -232,7 +232,7 @@ function FieldsView({ c, selectedId, cardFor, registerRow, onSelectRow, onShowPr
       <div className="flex min-h-0 flex-1 flex-col gap-6 relative overflow-y-auto px-9 pt-7 pb-6">
         {failed !== undefined && onShowProblem && (
           <div className="flex items-center justify-between gap-4 rounded-card bg-red-tint px-5 py-3.5">
-            <p className="text-[15px] text-ink">
+            <p className="text-body text-ink">
               <b className="font-semibold">Page {failed} couldn’t be read.</b> {onHold.length} fields are on hold.
             </p>
             <Button size="sm" onClick={onShowProblem} className="whitespace-nowrap">
@@ -285,21 +285,21 @@ function FieldsView({ c, selectedId, cardFor, registerRow, onSelectRow, onShowPr
                 key={f.id}
                 ref={(el) => registerRow(f.id, el)}
                 className={cn(
-                  'grid grid-cols-[28px_180px_minmax(0,1fr)_auto] items-center gap-3 rounded-control border-t border-line px-2 py-2.5 text-[15px]',
+                  'grid grid-cols-[28px_180px_minmax(0,1fr)_auto] items-center gap-3 rounded-control border-t border-line px-2 py-2.5 text-body',
                   f.id === selectedId && 'border-transparent bg-surface-2',
                 )}
               >
                 <span
                   aria-hidden
                   className={cn(
-                    'grid size-6 place-items-center rounded-md text-[13px] font-bold',
+                    'grid size-6 place-items-center rounded-md text-label font-bold',
                     f.decision ? 'bg-green text-white' : 'bg-green-tint text-green',
                   )}
                 >
                   ✓
                 </span>
                 <span className="font-semibold">{f.label}</span>
-                <span className="truncate text-body">
+                <span className="truncate text-copy">
                   {f.value}
                   {f.decision && <span className="sr-only"> (approved)</span>}
                 </span>
@@ -315,7 +315,7 @@ function FieldsView({ c, selectedId, cardFor, registerRow, onSelectRow, onShowPr
       <div className="relative flex shrink-0 items-center justify-between gap-6 border-t border-line px-9 py-4">
         <DesignNote screen="review" id="modes" className="top-2 left-1.5" />
         <div className="flex flex-col gap-2">
-          <p id={footId} className="text-[15px] text-body">
+          <p id={footId} className="text-body text-copy">
             <b className="font-semibold text-ink">
               {remaining === 0
                 ? 'All decided.'
@@ -373,11 +373,11 @@ function Section({
   return (
     <section aria-labelledby={id} className="flex flex-col gap-3">
       <div className="flex items-center justify-between gap-4">
-        <h2 id={id} className="text-[24px] font-bold tracking-[-0.03em]">
+        <h2 id={id} className="text-heading font-bold tracking-[-0.03em]">
           {title}
         </h2>
         <div className="flex items-center gap-3">
-          <span className="text-[15px] text-muted">{note}</span>
+          <span className="text-body text-muted">{note}</span>
           {action}
         </div>
       </div>
@@ -417,7 +417,7 @@ function ProblemView({ c, page, onReviewReady, onRead, onSkipped }: ProblemViewP
           <h1
             ref={headingRef}
             tabIndex={-1}
-            className="text-[44px] leading-[1.02] font-bold tracking-[-0.045em] focus:outline-none short:text-[38px]"
+            className="text-title leading-[1.02] font-bold tracking-[-0.045em] focus:outline-none short:text-heading"
           >
             Page {page} couldn’t be read.
           </h1>
@@ -431,7 +431,7 @@ function ProblemView({ c, page, onReviewReady, onRead, onSkipped }: ProblemViewP
             </Tag>
           )}
         </div>
-        <p className="max-w-[62ch] text-[17px] leading-normal text-body">
+        <p className="max-w-[62ch] text-body leading-normal text-copy">
           Pages {joinAnd(readPages)} were extracted. {onHold.length} fields may depend on page {page}, so they’re on
           hold rather than guessed. Everything else can be reviewed now.
         </p>
@@ -455,16 +455,16 @@ function ProblemView({ c, page, onReviewReady, onRead, onSkipped }: ProblemViewP
             Continue without it
           </Button>
         </div>
-        <p className="text-[14px] text-muted">
+        <p className="text-small text-muted">
           Demo: uploading isn’t built, and a retry always succeeds so you can see the held fields come back.
         </p>
         {uploadNote && (
-          <p role="status" className="text-[15px] text-ink">
+          <p role="status" className="text-body text-ink">
             Uploading isn’t part of this demo. Try “Retry page {page}” to see a successful read.
           </p>
         )}
         {error && (
-          <p role="alert" className="text-[15px] font-semibold text-red">
+          <p role="alert" className="text-body font-semibold text-red">
             {error.message}
           </p>
         )}
@@ -472,12 +472,12 @@ function ProblemView({ c, page, onReviewReady, onRead, onSkipped }: ProblemViewP
 
       <section aria-labelledby="on-hold-title" className="flex flex-col">
         <div className="flex items-baseline justify-between pb-2">
-          <h2 id="on-hold-title" className="text-[24px] font-bold tracking-[-0.03em]">
+          <h2 id="on-hold-title" className="text-heading font-bold tracking-[-0.03em]">
             On hold
           </h2>
-          <span className="text-[15px] text-muted">{onHold.length} fields</span>
+          <span className="text-body text-muted">{onHold.length} fields</span>
         </div>
-        <table className="w-full text-left text-[15.5px]">
+        <table className="w-full text-left text-body">
           <thead className="sr-only">
             <tr>
               <th scope="col">Field</th>
@@ -491,7 +491,7 @@ function ProblemView({ c, page, onReviewReady, onRead, onSkipped }: ProblemViewP
                 <th scope="row" className="w-[26%] py-2.5 pr-4 font-semibold">
                   {f.label}
                 </th>
-                <td className="py-2.5 pr-4 text-body">{f.reason}</td>
+                <td className="py-2.5 pr-4 text-copy">{f.reason}</td>
                 <td className="py-2.5 text-right">
                   <Tag tone="grey" className="whitespace-nowrap">
                     Waiting on page {page}
@@ -504,7 +504,7 @@ function ProblemView({ c, page, onReviewReady, onRead, onSkipped }: ProblemViewP
       </section>
 
       <div className="flex items-center justify-between gap-6 rounded-tile bg-surface-2 px-6 py-5">
-        <p className="text-[16px] text-body">
+        <p className="text-body text-copy">
           <b className="font-semibold text-ink">
             {ready.length} {ready.length === 1 ? 'field is' : 'fields are'} ready.
           </b>{' '}
@@ -515,7 +515,7 @@ function ProblemView({ c, page, onReviewReady, onRead, onSkipped }: ProblemViewP
         </Button>
       </div>
 
-      <p className="mt-auto text-[15px] leading-relaxed text-muted">
+      <p className="mt-auto text-body leading-relaxed text-muted">
         A failed page never fails the whole case. Keep working on what’s solid; the gap stays visible until it’s fixed
         or knowingly skipped.
       </p>

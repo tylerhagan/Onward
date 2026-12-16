@@ -20,15 +20,15 @@ export function StepChips({ steps }: { steps: Step[] }) {
             <span
               aria-hidden
               className={cn(
-                'grid size-[26px] place-items-center rounded-lg text-xs font-bold',
+                'grid size-[26px] place-items-center rounded-lg text-caption font-bold',
                 current ? 'bg-blue text-white' : 'bg-surface',
               )}
             >
               {step.state === 'done' ? '✓' : blocked ? '×' : i + 1}
             </span>
             <span className="flex flex-col leading-tight">
-              <span className="text-sm font-semibold">{step.label}</span>
-              <span className={cn('text-xs', current ? 'text-white/75' : blocked ? 'text-red' : 'text-muted')}>
+              <span className="text-small font-semibold">{step.label}</span>
+              <span className={cn('text-caption', current ? 'text-white/75' : blocked ? 'text-red' : 'text-muted')}>
                 {step.detail}
               </span>
             </span>

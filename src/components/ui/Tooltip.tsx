@@ -12,7 +12,7 @@ export function Tooltip({ content, children }: { content: ReactNode; children: R
             side="bottom"
             align="start"
             sideOffset={8}
-            className="z-50 max-w-[440px] rounded-control bg-ink px-3 py-2 text-[13px] leading-snug text-white shadow-[0_8px_24px_rgba(11,11,12,0.18)]"
+            className="z-50 max-w-[440px] rounded-control bg-ink px-3 py-2 text-label leading-snug text-white shadow-[0_8px_24px_rgba(11,11,12,0.18)]"
           >
             {content}
             <RadixTooltip.Arrow className="fill-ink" />

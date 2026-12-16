@@ -55,7 +55,7 @@ export function LetterPanel({ c, page, passages, selected, onPage, onSelectPassa
     >
       <DesignNote screen="review" id="source" />
       <div className="flex items-center justify-between gap-4">
-        <h2 id="letter-title" className="text-[17px] font-semibold">
+        <h2 id="letter-title" className="text-body font-semibold">
           {doc.name}{' '}
           <span className="font-normal text-muted">
             · page {page} of {doc.pages}
@@ -72,7 +72,7 @@ export function LetterPanel({ c, page, passages, selected, onPage, onSelectPassa
                 aria-label={bad ? `Page ${p}, unreadable` : `Page ${p}`}
                 onClick={() => onPage(p)}
                 className={cn(
-                  'grid h-9 min-w-9 place-items-center rounded-full px-2.5 text-[15px] font-semibold transition-colors',
+                  'grid h-9 min-w-9 place-items-center rounded-full px-2.5 text-body font-semibold transition-colors',
                   p === page ? 'bg-ink text-white' : 'bg-surface-2 text-ink hover:bg-line',
                 )}
               >
@@ -92,11 +92,11 @@ export function LetterPanel({ c, page, passages, selected, onPage, onSelectPassa
         <div className="relative flex min-h-full flex-col gap-2.5 rounded-[12px] bg-surface px-9 py-8 shadow-[0_1px_2px_rgba(11,11,12,0.06)]">
           {page === 1 && !unreadable && (
             <div className="flex flex-col gap-4 pb-3">
-              <div className="flex justify-between text-[12.5px] text-muted">
+              <div className="flex justify-between text-label text-muted">
                 <span>Klinikum Musterstadt · {c.patient.department}</span>
                 <span>Page 1</span>
               </div>
-              <p lang="de" className="text-[22px] font-bold tracking-[-0.02em]">
+              <p lang="de" className="text-heading font-bold tracking-[-0.02em]">
                 Entlassbrief
               </p>
             </div>
@@ -111,7 +111,7 @@ export function LetterPanel({ c, page, passages, selected, onPage, onSelectPassa
               </div>
               <div className="absolute inset-x-8 top-1/2 flex -translate-y-1/2 flex-col items-start gap-2.5 rounded-card bg-surface p-5 shadow-[0_8px_30px_rgba(11,11,12,0.12)]">
                 <Tag tone="red">Unreadable</Tag>
-                <p className="text-[15px] leading-snug text-body">
+                <p className="text-body leading-snug text-copy">
                   {doc.unreadableReason ?? 'Too faint to extract anything safely.'}
                   {skipped && ' You chose to go on without it.'}
                 </p>
@@ -137,7 +137,7 @@ export function LetterPanel({ c, page, passages, selected, onPage, onSelectPassa
                       aria-pressed={isSelected}
                       onClick={() => onSelectPassage(p)}
                       className={cn(
-                        'relative my-2 rounded-[10px] border px-4 py-2.5 text-left text-[15px] leading-snug text-ink transition-colors',
+                        'relative my-2 rounded-[10px] border px-4 py-2.5 text-left text-body leading-snug text-ink transition-colors',
                         isSelected
                           ? 'border-blue bg-surface ring-1 ring-blue'
                           : unsure
@@ -148,7 +148,7 @@ export function LetterPanel({ c, page, passages, selected, onPage, onSelectPassa
                       <span
                         aria-hidden
                         className={cn(
-                          'absolute -top-2.5 right-3 bg-surface px-1.5 text-[12.5px] leading-none font-semibold',
+                          'absolute -top-2.5 right-3 bg-surface px-1.5 text-label leading-none font-semibold',
                           isSelected ? 'text-blue' : 'text-muted',
                         )}
                       >

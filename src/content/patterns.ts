@@ -20,8 +20,8 @@ export const patterns = [
   {
     id: 'button',
     name: 'Button',
-    use: 'Use for actions, named for what they do. Black for the one primary action.',
-    dont: 'Don’t use black for anything that isn’t your action.',
+    use: 'Use for actions, named for what they do. Black for the one primary action, a shade lighter on hover.',
+    dont: 'Don’t turn it blue on hover; blue means the agent.',
   },
   {
     id: 'tile',
@@ -32,7 +32,7 @@ export const patterns = [
   {
     id: 'steps',
     name: 'Step chips',
-    use: 'Use to show where the agent is with a case.',
+    use: 'Use to show where a case is in the referral.',
     dont: 'Don’t use for your own progress; that’s the decisions count.',
   },
   {

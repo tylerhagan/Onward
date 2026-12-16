@@ -6,17 +6,17 @@ type Variant = 'primary' | 'secondary' | 'ghost' | 'quiet'
 type Size = 'sm' | 'md' | 'lg'
 
 const variants: Record<Variant, string> = {
-  // Black by default, blue on hover: black means "your action".
-  primary: 'bg-ink text-white border-ink hover:bg-blue hover:border-blue',
+  // Black means "your action". Hover is a shade lighter, never blue: blue means the agent.
+  primary: 'bg-ink text-white border-ink hover:bg-ink-2 hover:border-ink-2',
   secondary: 'bg-surface text-ink border-line-strong hover:border-ink',
   ghost: 'bg-canvas text-ink border-canvas hover:border-line-strong',
   quiet: 'bg-transparent text-blue border-transparent hover:bg-blue-tint',
 }
 
 const sizes: Record<Size, string> = {
-  sm: 'px-3 py-1.5 text-[13.5px]',
-  md: 'px-4 py-2.5 text-sm',
-  lg: 'px-5 py-3.5 text-[15px]',
+  sm: 'px-3 py-1.5 text-small',
+  md: 'px-4 py-2.5 text-small',
+  lg: 'px-5 py-3.5 text-body',
 }
 
 interface ButtonProps extends ComponentProps<'button'> {

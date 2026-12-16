@@ -15,14 +15,14 @@ export function SourcePanel({ c, field, source }: { c: Case; field: ExtractedFie
     <aside aria-label="Source" className="relative flex flex-col gap-5 bg-surface-2 px-9 py-11">
       <DesignNote screen="focus" id="evidence" className="top-3 right-3" />
       <div className="flex items-center justify-between">
-        <span className="text-[15px] font-medium text-muted">Source</span>
+        <span className="text-body font-medium text-muted">Source</span>
         {source && (
-          <span className="rounded-tag bg-blue-tint px-2.5 py-1 text-[15px] font-semibold text-blue">
+          <span className="rounded-tag bg-blue-tint px-2.5 py-1 text-body font-semibold text-blue">
             Page {source.page}
           </span>
         )}
         {unreadable && (
-          <span className="rounded-tag bg-red-tint px-2.5 py-1 text-[15px] font-semibold text-red">
+          <span className="rounded-tag bg-red-tint px-2.5 py-1 text-body font-semibold text-red">
             Page {unreadable} unreadable
           </span>
         )}
@@ -35,12 +35,12 @@ export function SourcePanel({ c, field, source }: { c: Case; field: ExtractedFie
         {source ? (
           <blockquote
             lang="de"
-            className="my-1.5 rounded-[10px] border-2 border-blue bg-surface px-3 py-2 text-[14px] leading-snug text-ink"
+            className="my-1.5 rounded-[10px] border-2 border-blue bg-surface px-3 py-2 text-small leading-snug text-ink"
           >
             {source.quote}
           </blockquote>
         ) : (
-          <p className="my-1.5 rounded-[10px] border-2 border-dashed border-line-strong px-3 py-2 text-[14px] leading-snug text-body">
+          <p className="my-1.5 rounded-[10px] border-2 border-dashed border-line-strong px-3 py-2 text-small leading-snug text-copy">
             {unreadable
               ? `Page ${unreadable} could not be read. This field waits on it.`
               : `Not found on any of the ${c.document.pages} pages.`}
@@ -51,7 +51,7 @@ export function SourcePanel({ c, field, source }: { c: Case; field: ExtractedFie
         ))}
       </div>
 
-      <p className="text-[15px] leading-relaxed text-body">
+      <p className="text-body leading-relaxed text-copy">
         The source follows the field you’re on, so checking never means hunting through the PDF.
       </p>
     </aside>

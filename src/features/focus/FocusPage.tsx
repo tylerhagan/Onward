@@ -106,7 +106,7 @@ export function FocusPage() {
       ) : (
         <Tile className="flex flex-col items-start gap-4 self-start p-10">
           <h1 className="text-heading font-bold">{current.patient.name} has no fields to review</h1>
-          <p className="max-w-[56ch] text-[16px] text-body">
+          <p className="max-w-[56ch] text-body text-copy">
             {current.summary}. Focus mode is for checking a discharge letter field by field.
           </p>
           {current.status !== 'atRisk' ? (
@@ -259,7 +259,7 @@ function FocusCase({ c, next, stackDepth, announce, onMoveCase, onApprove }: Foc
 
   return (
     <div className="flex min-h-0 min-w-0 flex-col gap-3">
-      <div className="flex shrink-0 items-center justify-between gap-6 px-1 text-[15px] text-muted">
+      <div className="flex shrink-0 items-center justify-between gap-6 px-1 text-body text-muted">
         <div className="flex items-center gap-4">
           <span id="decided-count">
             Field decisions · {decided} of {fields.length} decided
@@ -297,20 +297,20 @@ function FocusCase({ c, next, stackDepth, announce, onMoveCase, onApprove }: Foc
           <div className="flex min-h-0 min-w-0 flex-col gap-3 px-7 pt-6 pb-5 short:pt-5 short:pb-4">
             <header className="flex shrink-0 items-start justify-between gap-6">
               <div className="flex flex-col gap-1.5">
-                <span className="text-[15px] text-muted">
+                <span className="text-body text-muted">
                   {c.aftercare} · Case {c.reference}
                 </span>
                 <h1
                   id="focus-case-title"
-                  className="text-[60px] leading-[0.95] font-bold tracking-[-0.055em] short:text-[52px]"
+                  className="text-title leading-[0.95] font-bold tracking-[-0.055em]"
                 >
                   {c.patient.name}
                   <span className="font-normal text-muted">, {c.patient.age}</span>
                 </h1>
               </div>
               <div className="flex flex-col items-end rounded-tile bg-surface-2 px-5 pt-3 pb-3.5">
-                <span className="text-[15px] text-muted">Leaves in</span>
-                <span className="text-[40px] leading-none font-bold tracking-[-0.045em]">
+                <span className="text-body text-muted">Leaves in</span>
+                <span className="text-title leading-none font-bold tracking-[-0.045em]">
                   {leavesIn === 1 ? '1 day' : `${leavesIn} days`}
                 </span>
               </div>
@@ -352,7 +352,7 @@ function FocusCase({ c, next, stackDepth, announce, onMoveCase, onApprove }: Foc
               />
               <div className="flex min-w-0 flex-1 flex-col gap-1">
                 {/* The count lives in the progress line above; this says why Approve is locked. Wraps, never runs under the buttons. */}
-                <p id="approve-reason" className="text-[15px] leading-snug text-body">
+                <p id="approve-reason" className="text-body leading-snug text-copy">
                   {remaining === 0 ? (
                     <>
                       <b className="font-semibold text-ink">All decided.</b> The other {counts.confident} fields are
@@ -363,7 +363,7 @@ function FocusCase({ c, next, stackDepth, announce, onMoveCase, onApprove }: Foc
                   )}
                 </p>
                 {decide.isError && (
-                  <p role="alert" className="text-sm font-medium text-red">
+                  <p role="alert" className="text-small font-medium text-red">
                     That decision wasn’t saved. Try again.
                   </p>
                 )}
@@ -386,7 +386,7 @@ function FocusCase({ c, next, stackDepth, announce, onMoveCase, onApprove }: Foc
                   {next ? 'Approve and next' : 'Approve and go to final review'}
                   <kbd
                     aria-hidden
-                    className="inline-flex h-[22px] min-w-[24px] items-center justify-center rounded-md border border-white/60 px-1 font-sans text-[13px]"
+                    className="inline-flex h-[22px] min-w-[24px] items-center justify-center rounded-md border border-white/60 px-1 font-sans text-label"
                   >
                     ↵
                   </kbd>

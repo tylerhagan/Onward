@@ -7,7 +7,7 @@ export function SourceLink({ label, source, onSelect }: { label: string; source:
       type="button"
       onClick={onSelect}
       aria-label={`${label}: show the passage on page ${source.page}`}
-      className="text-[14.5px] font-medium whitespace-nowrap text-blue hover:underline"
+      className="text-small font-medium whitespace-nowrap text-blue hover:underline"
     >
       Page {source.page}
     </button>

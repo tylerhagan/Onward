@@ -35,14 +35,14 @@ export function AgentPermissionsPage() {
       <Tile className="relative flex shrink-0 items-center justify-between gap-12 px-8 py-7 short:py-3">
         <DesignNote screen="agent" id="levels" />
         <div className="flex flex-col gap-1">
-          <p className="text-[14px] text-muted">
+          <p className="text-small text-muted">
             Ward 4B settings · set by the ward lead, reviewed with data protection
           </p>
-          <h1 className="text-[60px] leading-[0.95] font-bold tracking-[-0.05em] whitespace-nowrap short:text-[48px]">
+          <h1 className="text-title leading-[0.95] font-bold tracking-[-0.05em] whitespace-nowrap">
             What the agent may do.
           </h1>
         </div>
-        <p className="max-w-[520px] text-[17px] leading-normal text-body short:text-[16px]">
+        <p className="max-w-[520px] text-body leading-normal text-copy">
           The rule of thumb: the agent prepares, people decide. It works alone only where a mistake is cheap to undo and
           no data leaves the hospital.
         </p>
@@ -58,26 +58,26 @@ export function AgentPermissionsPage() {
             {level === 'never' && <DesignNote screen="agent" id="never" />}
             <h2
               id={`level-${level}`}
-              className="flex items-center gap-3 text-[26px] leading-tight font-bold tracking-[-0.035em] short:text-[23px]"
+              className="flex items-center gap-3 text-heading leading-tight font-bold tracking-[-0.035em]"
             >
               <span aria-hidden className={cn('size-3 shrink-0 rounded-[3px]', marker[level])} />
               {title}
             </h2>
-            <p className="pt-3 pb-4 text-[15px] leading-snug text-body short:pt-1.5 short:pb-2.5">{intro}</p>
+            <p className="pt-3 pb-4 text-body leading-snug text-copy short:pt-1 short:pb-2">{intro}</p>
             <ul className="flex flex-col">
               {actionsAt(level).map((p) => (
-                <li key={p.action} className="flex flex-col gap-0.5 border-t border-line py-3 short:py-1.5">
-                  <span className="text-[16px] font-semibold">{p.action}</span>
-                  <span className="text-[14.5px] text-muted short:text-[14px]">{p.why}</span>
+                <li key={p.action} className="flex flex-col gap-0.5 border-t border-line py-3 leading-snug short:gap-0 short:py-1.5">
+                  <span className="text-body font-semibold">{p.action}</span>
+                  <span className="text-small text-muted">{p.why}</span>
                 </li>
               ))}
             </ul>
             <div className="mt-auto pt-4 short:pt-2">
-              <p className="border-t-2 border-ink pt-3 text-[15px] font-medium text-ink short:pt-2">
+              <p className="border-t-2 border-ink pt-3 text-body font-medium text-ink short:pt-2">
                 {closing[level](actionsAt(level).length)}
               </p>
               {level === 'ask' && (
-                <p className="pt-1.5 text-[13px] leading-snug text-muted">
+                <p className="pt-1.5 text-label leading-snug text-muted">
                   A ward lead can move one to On its own after four weeks with almost no drafts changed. Never can’t
                   move.
                 </p>
@@ -89,7 +89,7 @@ export function AgentPermissionsPage() {
 
       <Tile className="relative flex shrink-0 items-center justify-between gap-6 px-6 py-3.5" aria-label="Audit log">
         <DesignNote screen="agent" id="log" className="-top-2 -left-2" />
-        <p className="text-[15px] text-body">
+        <p className="text-body text-copy">
           <b className="font-semibold text-ink">Every action is logged.</b>{' '}
           {latest ? `Latest: ${latest.at}, the agent ${lowerFirst(latest.text)}` : 'Nothing logged yet today.'}
         </p>

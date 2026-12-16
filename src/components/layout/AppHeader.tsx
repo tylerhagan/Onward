@@ -46,13 +46,13 @@ export function AppHeader() {
               setIntroOpen(true)
               void navigate({ to: '/' })
             }}
-            className="rounded-tag bg-grey-tint px-2 py-0.5 text-[12.5px] font-semibold text-ink-2 hover:bg-line"
+            className="rounded-tag bg-grey-tint px-2 py-0.5 text-label font-semibold text-ink-2 hover:bg-line"
           >
             Concept
           </button>
         </Tooltip>
         {divider}
-        <span className="text-sm text-muted">Ward 4B</span>
+        <span className="text-small text-muted">Ward 4B</span>
       </div>
       <nav aria-label="Main" className="flex gap-0.5">
         {nav.map((item) => (
@@ -60,7 +60,7 @@ export function AppHeader() {
             key={item.to}
             to={item.to}
             activeOptions={{ exact: item.to === '/' }}
-            className="rounded-[10px] px-4 py-2 text-sm font-medium text-ink hover:bg-surface-2"
+            className="rounded-[10px] px-4 py-2 text-small font-medium text-ink hover:bg-surface-2"
             activeProps={{ className: 'bg-ink !text-white font-semibold hover:!bg-ink', 'aria-current': 'page' }}
           >
             {item.label}
@@ -73,7 +73,7 @@ export function AppHeader() {
           aria-pressed={notesOn}
           onClick={toggleDesignNotes}
           className={cn(
-            'flex items-center rounded-control border px-2.5 py-1.5 text-[13px] font-semibold',
+            'flex items-center rounded-control border px-2.5 py-1.5 text-label font-semibold',
             notesOn ? 'border-ink bg-ink text-white' : 'border-line-strong text-ink hover:border-ink',
           )}
         >
@@ -82,15 +82,15 @@ export function AppHeader() {
         <button
           type="button"
           onClick={() => void resetDemo()}
-          className="rounded-md px-1.5 py-1 text-[13px] text-muted underline decoration-line-strong underline-offset-4 hover:text-ink hover:decoration-ink"
+          className="rounded-md px-1.5 py-1 text-label text-muted underline decoration-line-strong underline-offset-4 hover:text-ink hover:decoration-ink"
         >
           Reset demo
         </button>
         {divider}
-        <span className="tabular text-sm text-muted">{formatClock(clockOverride ? atTime(clockOverride) : demoNow(cases))}</span>
+        <span className="tabular text-small text-muted">{formatClock(clockOverride ? atTime(clockOverride) : demoNow(cases))}</span>
         <span
           aria-label="Signed in as S. Keller"
-          className="grid size-[38px] place-items-center rounded-full bg-ink text-xs font-bold text-white"
+          className="grid size-[38px] place-items-center rounded-full bg-ink text-caption font-bold text-white"
         >
           SK
         </span>

@@ -29,7 +29,7 @@ export function DesignNote({ screen, id, className, replaceWith }: DesignNotePro
       <Popover.Trigger
         aria-label={`Design note ${n}: ${note.title}`}
         className={cn(
-          'absolute z-10 grid size-7 place-items-center rounded-full bg-ink text-[13px] font-bold text-white shadow-[0_0_0_3px_#fff] hover:bg-ink-2 data-[state=open]:bg-ink-2',
+          'absolute z-10 grid size-7 place-items-center rounded-full bg-ink text-label font-bold text-white shadow-[0_0_0_3px_#fff] hover:bg-ink-2 data-[state=open]:bg-ink-2',
           className ?? 'top-2 right-2',
         )}
       >
@@ -44,9 +44,9 @@ export function DesignNote({ screen, id, className, replaceWith }: DesignNotePro
           aria-label={`Design note ${n}`}
           className="z-50 w-[340px] rounded-card bg-ink px-5 pt-4 pb-5 text-white shadow-[0_18px_48px_-20px_rgba(11,11,12,.45)]"
         >
-          <p className="text-[13px] text-white">Design note {n}</p>
-          <p className="pt-1 text-[16px] leading-snug font-semibold">{note.title}</p>
-          <p className="pt-2 text-[14.5px] leading-relaxed text-white">{note.text}</p>
+          <p className="text-label text-white">Design note {n}</p>
+          <p className="pt-1 text-body leading-snug font-semibold">{note.title}</p>
+          <p className="pt-2 text-small leading-relaxed text-white">{note.text}</p>
         </Popover.Content>
       </Popover.Portal>
     </Popover.Root>

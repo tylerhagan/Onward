@@ -71,11 +71,13 @@ e2e/            Playwright specs
 
 **Shape language:** soft rounded rectangles. Tiles 20px, cards 16px, controls 12px, tags 8px. Buttons are rounded rectangles, not pills.
 
-**Type:** Schibsted Grotesk. Large, tight headlines and big numbers carry the editorial character; small labels are calm, sentence case, medium weight. No uppercase micro-labels.
+**Tiles and cards:** tiles are the white panels the page is built from; content inside a panel is a card.
 
-**Colour use:** flat surfaces. No pale blue-to-white gradients. Solid blue (`#1f5cff`) is used once per screen as an emphasis block (the overview hero, the approval panel). One black tile (the agent log) for contrast. The rest of the product stays light; dark mode was rejected for hospital use.
+**Type:** Schibsted Grotesk. Large, tight headlines and big numbers carry the editorial character; small labels are calm, sentence case, medium weight. No uppercase micro-labels. Font sizes come from the type tokens only (display 104, title 52, heading 28, body 16, small 14, label 13, caption 12); no fixed pixel sizes. A size that fits no token rounds to the nearest one.
 
-**Primary action:** black, turning blue on hover.
+**Colour use:** flat surfaces. No pale blue-to-white gradients. Solid blue (`#1f5cff`) is used once per screen as an emphasis block (the overview hero, the approval panel). Black is for primary actions and the selected nav item; every tile, the agent log included, is white. The rest of the product stays light; dark mode was rejected for hospital use.
+
+**Primary action:** black, a shade lighter on hover (`ink-2`, about 85% ink). Never blue on hover: blue means the agent. Focus keeps the visible ring.
 
 **Logo:** `src/components/ui/Logo.tsx` (mark + wordmark, designed by Tyler; the source SVGs are in the repo root). The mark alone is the favicon. Brand blue is `#245FFF` (`--color-blue`), matching the logo.
 

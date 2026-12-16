@@ -35,21 +35,21 @@ export function PhonePage() {
     <div className="mx-auto flex min-h-dvh max-w-[520px] flex-col gap-3 px-4 pt-5 pb-6">
       <header className="flex items-center gap-2.5 px-2 pb-1">
         <Logo height={26} />
-        <span className="rounded-tag bg-grey-tint px-2 py-0.5 text-[12.5px] font-semibold text-ink-2">Concept</span>
+        <span className="rounded-tag bg-grey-tint px-2 py-0.5 text-label font-semibold text-ink-2">Concept</span>
       </header>
 
       <main className="flex flex-col gap-3">
         <section className="rounded-tile bg-surface px-6 pt-6 pb-7">
-          <p className="text-[15px] text-muted">Prototype · hospital discharge management</p>
-          <h1 className="pt-2 text-[30px] leading-[1.05] font-bold tracking-[-0.04em]">
+          <p className="text-body text-muted">Prototype · hospital discharge management</p>
+          <h1 className="pt-2 text-heading leading-[1.05] font-bold tracking-[-0.04em]">
             An agent that prepares discharge referrals, so coordinators can decide.
           </h1>
         </section>
 
         {/* The one blue emphasis block on this screen. Text on it is full white. */}
         <section aria-label="The core idea" className="rounded-tile bg-blue px-6 pt-6 pb-7 text-white">
-          <p className="text-[42px] leading-[0.98] font-bold tracking-[-0.05em]">The agent proposes, people decide.</p>
-          <p className="pt-4 text-[16px] leading-snug">
+          <p className="text-title leading-[0.98] font-bold tracking-[-0.05em]">The agent proposes, people decide.</p>
+          <p className="pt-4 text-body leading-snug">
             It reads the letter, flags what it isn’t sure of and drafts the referral. Nothing reaches a provider until
             the coordinator approves it.
           </p>
@@ -68,16 +68,16 @@ export function PhonePage() {
               onError={() => setVideo('missing')}
               className="block aspect-video w-full"
             />
-            <figcaption className="px-5 py-3 text-[14px] text-white">A short walk through the prototype.</figcaption>
+            <figcaption className="px-5 py-3 text-small text-white">A short walk through the prototype.</figcaption>
           </figure>
         )}
 
         <section aria-labelledby="desktop-title" className="flex flex-col gap-4 rounded-tile bg-surface px-6 pt-6 pb-6">
           <div className="flex flex-col gap-2">
-            <h2 id="desktop-title" className="text-[24px] leading-tight font-bold tracking-[-0.03em]">
+            <h2 id="desktop-title" className="text-heading leading-tight font-bold tracking-[-0.03em]">
               Best on a desktop
             </h2>
-            <p className="text-[16px] leading-snug text-body">
+            <p className="text-body leading-snug text-copy">
               Onward puts the discharge letter beside the decisions it needs, which takes a wide screen. Open this link
               on a laptop or desktop to try it.
             </p>
@@ -85,7 +85,7 @@ export function PhonePage() {
           <Button variant="primary" size="lg" onClick={copyLink} className="w-full justify-center">
             {copy === 'copied' ? 'Link copied' : 'Copy link'}
           </Button>
-          <p role="status" className="text-[14px] leading-snug text-muted empty:hidden">
+          <p role="status" className="text-small leading-snug text-muted empty:hidden">
             {copy === 'copied' && 'Paste it into an email or message to yourself.'}
             {copy === 'failed' && (
               <>
@@ -93,20 +93,20 @@ export function PhonePage() {
               </>
             )}
           </p>
-          <div className="flex flex-col gap-1.5 border-t border-line pt-4 text-[15px]">
+          <div className="flex flex-col gap-1.5 border-t border-line pt-4 text-body">
             {CASE_STUDY_URL && (
-              <a href={CASE_STUDY_URL} className="text-body underline decoration-line-strong underline-offset-4 hover:text-ink hover:decoration-ink">
+              <a href={CASE_STUDY_URL} className="text-copy underline decoration-line-strong underline-offset-4 hover:text-ink hover:decoration-ink">
                 Read the case study
               </a>
             )}
-            <a href={PORTFOLIO_URL} className="text-body underline decoration-line-strong underline-offset-4 hover:text-ink hover:decoration-ink">
+            <a href={PORTFOLIO_URL} className="text-copy underline decoration-line-strong underline-offset-4 hover:text-ink hover:decoration-ink">
               Tyler Hagan, portfolio
             </a>
           </div>
         </section>
       </main>
 
-      <footer className="px-2 pt-1 text-[13.5px] text-muted">Concept by Tyler Hagan · fictional data</footer>
+      <footer className="px-2 pt-1 text-small text-muted">Concept by Tyler Hagan · fictional data</footer>
     </div>
   )
 }

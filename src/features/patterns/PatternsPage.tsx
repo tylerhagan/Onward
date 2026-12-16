@@ -39,8 +39,10 @@ const TYPE_SCALE = [
   { name: 'Display', token: '--text-display', sample: '14', weight: 'font-bold' },
   { name: 'Title', token: '--text-title', sample: 'Check 3.', weight: 'font-bold' },
   { name: 'Heading', token: '--text-heading', sample: 'Mobility', weight: 'font-bold' },
-  { name: 'Body', token: '--text-base', sample: 'Page 3 was written later.', weight: '' },
-  { name: 'Label', token: '--text-sm', sample: 'Places by discharge day', weight: 'font-medium' },
+  { name: 'Body', token: '--text-body', sample: 'Page 3 was written later.', weight: '' },
+  { name: 'Small', token: '--text-small', sample: 'Bed confirmed free at 15:19.', weight: '' },
+  { name: 'Label', token: '--text-label', sample: 'Places by discharge day', weight: 'font-medium' },
+  { name: 'Caption', token: '--text-caption', sample: 'Ward 4B settings', weight: '' },
 ] as const
 
 /** A token's value as the stylesheet defines it, so this page can't drift from index.css. */
@@ -58,10 +60,10 @@ export function PatternsPage() {
     <div className="flex min-h-0 flex-1 flex-col gap-3.5">
       <Tile className="flex shrink-0 items-end justify-between gap-12 px-8 py-6 short:py-4">
         <div className="flex flex-col gap-1">
-          <p className="text-[14px] text-muted">How it’s built</p>
-          <h1 className="text-[52px] leading-[0.95] font-bold tracking-[-0.05em] short:text-[44px]">Patterns.</h1>
+          <p className="text-small text-muted">How it’s built</p>
+          <h1 className="text-title leading-[0.95] font-bold tracking-[-0.05em]">Patterns.</h1>
         </div>
-        <p className="max-w-[560px] text-[16px] leading-normal text-body">
+        <p className="max-w-[560px] text-body leading-normal text-copy">
           The tokens, components and rules every screen is made from. Each component below is the real one, with real
           example data.
         </p>
@@ -70,7 +72,7 @@ export function PatternsPage() {
       <div className="grid min-h-0 flex-1 grid-cols-[340px_minmax(0,1fr)] grid-rows-[minmax(0,1fr)] gap-3.5">
         <Tokens />
         <Tile aria-labelledby="components-title" className="relative flex min-h-0 flex-col overflow-y-auto px-8 pt-6 pb-8">
-          <h2 id="components-title" className="text-[26px] font-bold tracking-[-0.035em]">
+          <h2 id="components-title" className="text-heading font-bold tracking-[-0.035em]">
             Components
           </h2>
           <div className="grid grid-cols-2 gap-x-8">
@@ -84,11 +86,11 @@ export function PatternsPage() {
                   (p.id === 'decision' || p.id === 'option') && 'col-span-2',
                 )}
               >
-                <h3 id={`pattern-${p.id}`} className="text-[18px] font-semibold">
+                <h3 id={`pattern-${p.id}`} className="text-body font-semibold">
                   {p.name}
                 </h3>
                 <div className="flex flex-col items-start gap-2 py-1">{demos[p.id]()}</div>
-                <p className="text-[14px] leading-snug text-body">
+                <p className="text-small leading-snug text-copy">
                   {p.use}
                   <br />
                   <span className="text-muted">{p.dont}</span>
@@ -98,10 +100,10 @@ export function PatternsPage() {
           </div>
 
           <section aria-labelledby="rules-title" className="mt-6 rounded-card bg-surface-2 px-6 py-5">
-            <h2 id="rules-title" className="text-[20px] font-bold tracking-[-0.03em]">
+            <h2 id="rules-title" className="text-body font-bold tracking-[-0.03em]">
               Everywhere
             </h2>
-            <ul className="flex flex-col gap-1.5 pt-2 text-[15px] leading-snug text-ink">
+            <ul className="flex flex-col gap-1.5 pt-2 text-body leading-snug text-ink">
               {everywhereRules.map((r) => (
                 <li key={r} className="flex gap-2.5">
                   <span aria-hidden className="mt-2 size-1.5 shrink-0 rounded-full bg-ink" />
@@ -119,14 +121,14 @@ export function PatternsPage() {
 function Tokens() {
   return (
     <Tile aria-labelledby="tokens-title" className="relative flex min-h-0 flex-col gap-5 overflow-y-auto px-7 pt-6 pb-7">
-      <h2 id="tokens-title" className="text-[26px] font-bold tracking-[-0.035em]">
+      <h2 id="tokens-title" className="text-heading font-bold tracking-[-0.035em]">
         Tokens
       </h2>
 
-      <TokenGroup title="Status: four tones, one meaning each">
+      <TokenGroup title="Four tones, plus neutral">
         <ul className="flex flex-col gap-2">
           {TONES.map(({ tone, meaning }) => (
-            <li key={tone} className="grid grid-cols-[96px_1fr] items-center gap-3 text-[14px] text-body">
+            <li key={tone} className="grid grid-cols-[96px_1fr] items-center gap-3 text-small text-copy">
               <span>
                 <Tag tone={tone}>{exampleLabel(tone)}</Tag>
               </span>
@@ -139,7 +141,7 @@ function Tokens() {
       <TokenGroup title="Black is for primary actions only">
         <div className="flex items-center gap-3">
           <Button variant="primary">Send referral</Button>
-          <span className="text-[14px] text-body">Turns blue on hover.</span>
+          <span className="text-small text-copy">A shade lighter on hover, never blue.</span>
         </div>
       </TokenGroup>
 
@@ -148,7 +150,7 @@ function Tokens() {
           {RADII.map((r) => {
             const value = readToken(`--radius-${r}`)
             return (
-              <li key={r} className="flex flex-col items-center gap-1.5 text-[13px] text-body">
+              <li key={r} className="flex flex-col items-center gap-1.5 text-label text-copy">
                 <span
                   aria-hidden
                   className="size-12 border-2 border-ink bg-surface-2"
@@ -168,7 +170,7 @@ function Tokens() {
         <ul className="flex flex-col gap-2">
           {TYPE_SCALE.map((t) => (
             <li key={t.name} className="flex flex-col">
-              <span className="text-[13px] text-muted">
+              <span className="text-label text-muted">
                 {t.name} · {asPx(readToken(t.token))}
               </span>
               <span
@@ -188,7 +190,7 @@ function Tokens() {
 function TokenGroup({ title, children }: { title: string; children: ReactNode }) {
   return (
     <section className="flex flex-col gap-2.5 border-t border-line pt-4">
-      <h3 className="text-[15px] font-semibold">{title}</h3>
+      <h3 className="text-body font-semibold">{title}</h3>
       {children}
     </section>
   )
@@ -230,7 +232,7 @@ function OptionDemo() {
         <OptionCard option={topOption} rank={1} suggested still onOpen={() => setOpened(true)} />
       </ol>
       {opened && (
-        <p role="status" className="text-[14px] text-muted">
+        <p role="status" className="text-small text-muted">
           On its screen, this opens exactly what approval will do.
         </p>
       )}
@@ -247,11 +249,11 @@ function SourceDemo() {
   const [shown, setShown] = useState(false)
   if (!confidentField?.sources[0]) return null
   return (
-    <p className="flex items-baseline gap-3 text-[15px]">
+    <p className="flex items-baseline gap-3 text-body">
       <span className="font-semibold">{confidentField.label}</span>
-      <span className="text-body">{confidentField.value}</span>
+      <span className="text-copy">{confidentField.value}</span>
       <SourceLink label={confidentField.label} source={confidentField.sources[0]} onSelect={() => setShown((s) => !s)} />
-      {shown && <span className="text-[14px] text-muted">On its screen, the letter scrolls to this passage.</span>}
+      {shown && <span className="text-small text-muted">On its screen, the letter scrolls to this passage.</span>}
     </p>
   )
 }
@@ -276,7 +278,7 @@ const demos: Record<PatternId, () => ReactNode> = {
   ),
   tile: () => (
     <div className="w-full rounded-card bg-canvas p-3">
-      <Tile className="px-5 py-4 text-[15px] text-body">A tile on the canvas: flat white, no shadow.</Tile>
+      <Tile className="px-5 py-4 text-body text-copy">A tile on the canvas: flat white, no shadow.</Tile>
     </div>
   ),
   steps: () => (muster ? <StepChips steps={muster.steps.slice(0, 3)} /> : null),

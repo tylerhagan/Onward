@@ -38,35 +38,35 @@ export function ReviewDialog({ option, pending, error, onApprove, onClose }: Rev
       {option && (
         <div className="flex flex-col gap-4 p-7">
           <div className="flex flex-col gap-1">
-            <span className="text-[14px] text-muted">Review before anything is sent</span>
-            <h2 id={titleId} className="text-[28px] leading-tight font-bold tracking-[-0.035em]">
+            <span className="text-small text-muted">Review before anything is sent</span>
+            <h2 id={titleId} className="text-heading leading-tight font-bold tracking-[-0.035em]">
               {option.title}
             </h2>
-            <p className="text-[15px] text-body">{option.detail}</p>
+            <p className="text-body text-copy">{option.detail}</p>
           </div>
 
           <div className="flex flex-col gap-2">
-            <h3 className="text-[15px] font-semibold">Approving this will</h3>
+            <h3 className="text-body font-semibold">Approving this will</h3>
             <ul className="flex flex-col gap-2">
               {option.steps.map((s) => (
                 <li
                   key={s.text}
-                  className="flex items-start justify-between gap-4 rounded-control bg-surface-2 px-4 py-3 text-[15px]"
+                  className="flex items-start justify-between gap-4 rounded-control bg-surface-2 px-4 py-3 text-body"
                 >
                   <span>{s.text}</span>
-                  <Tag tone="ink" className="text-[13px]">
+                  <Tag tone="ink" className="text-label">
                     {permissionLabel[permissionFor(s.action)]}
                   </Tag>
                 </li>
               ))}
             </ul>
-            <p className="text-[14px] text-muted">
+            <p className="text-small text-muted">
               {option.cost} The agent does only what is listed; everything else stays a draft.
             </p>
           </div>
 
           {error && (
-            <p role="alert" className="rounded-control bg-red-tint px-4 py-2.5 text-[15px] font-semibold text-red">
+            <p role="alert" className="rounded-control bg-red-tint px-4 py-2.5 text-body font-semibold text-red">
               Not approved. {error}
             </p>
           )}

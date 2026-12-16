@@ -42,9 +42,9 @@ test('needs a decision uses the ink treatment, and the footer stays on one line'
 
   const items = page.getByRole('list', { name: 'Key' }).getByRole('listitem')
   await expect(items).toHaveCount(4)
-  // One line of 15px text is under 24px tall; a wrapped item would be about twice that.
+  // One line of 16px text is 24px tall; a wrapped item would be about twice that.
   for (const item of await items.all())
-    expect(await item.evaluate((el) => el.getBoundingClientRect().height)).toBeLessThan(24)
+    expect(await item.evaluate((el) => el.getBoundingClientRect().height)).toBeLessThan(32)
   expect(await singleLine(page.getByTestId('risk-callout'))).toBe(true)
 
   // Nothing pushed past the edge either.

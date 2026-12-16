@@ -94,10 +94,10 @@ export function TimelinePage() {
     <Tile className="flex min-h-0 flex-1 flex-col px-7 pt-6 pb-5 short:pt-5 short:pb-4">
       <header className="flex items-start justify-between gap-8 pb-5 short:pb-3">
         <div className="flex flex-col gap-1">
-          <span className="text-[15px] text-muted">
+          <span className="text-body text-muted">
             {rangeLabel} · {cases.length} patients
           </span>
-          <h1 className="text-[72px] leading-[0.95] font-bold tracking-[-0.055em] short:text-[60px]">
+          <h1 className="text-title leading-[0.95] font-bold tracking-[-0.055em]">
             Who leaves when<span className="text-blue">.</span>
           </h1>
         </div>
@@ -118,8 +118,8 @@ export function TimelinePage() {
 function CountTile({ label, value, className }: { label: string; value: number; className: string }) {
   return (
     <div className={cn('flex min-w-[128px] flex-col gap-1 rounded-tile px-4 pt-3 pb-3.5', className)}>
-      <dt className="text-[14px] font-medium">{label}</dt>
-      <dd className="text-[44px] leading-none font-bold tracking-[-0.04em] short:text-[36px]">{value}</dd>
+      <dt className="text-small font-medium">{label}</dt>
+      <dd className="text-title leading-none font-bold tracking-[-0.04em] short:text-heading">{value}</dd>
     </div>
   )
 }
@@ -132,7 +132,7 @@ function Chart({ cases, range }: { cases: Case[]; range: TimelineRange }) {
     <div className="flex min-h-0 flex-1 flex-col">
       {/* Day header */}
       <div className={cn('grid rounded-card bg-surface-2', PATIENT_COL)}>
-        <span className="px-6 pt-3.5 text-[14px] text-muted short:pt-2.5">Patient</span>
+        <span className="px-6 pt-3.5 text-small text-muted short:pt-2.5">Patient</span>
         <div className="relative flex">
           {range.days.map((d) => {
             const isToday = d.toDateString() === today
@@ -141,13 +141,13 @@ function Chart({ cases, range }: { cases: Case[]; range: TimelineRange }) {
                 key={d.toISOString()}
                 className={cn('flex-1 px-2.5 pt-3.5 pb-3 short:pt-2.5 short:pb-2', isToday ? 'text-blue' : '')}
               >
-                <div className={cn('text-[14px]', isToday ? 'font-medium' : 'text-muted')}>{weekdayShort(d)}</div>
-                <div className="text-[22px] leading-tight font-medium tracking-[-0.02em]">{dayOfMonth(d)}</div>
+                <div className={cn('text-small', isToday ? 'font-medium' : 'text-muted')}>{weekdayShort(d)}</div>
+                <div className="text-heading leading-tight font-medium tracking-[-0.02em]">{dayOfMonth(d)}</div>
               </div>
             )
           })}
           <span
-            className="absolute bottom-0 -translate-x-1/2 translate-y-1/3 rounded-md bg-blue px-1.5 py-0.5 text-[11px] font-semibold text-white"
+            className="absolute bottom-0 -translate-x-1/2 translate-y-1/3 rounded-md bg-blue px-1.5 py-0.5 text-caption font-semibold text-white"
             style={{ left: `${nowPct}%` }}
           >
             Now
@@ -199,14 +199,14 @@ function Row({ c, range }: { c: Case; range: TimelineRange }) {
         <Link
           to={nextActionRoute(c)}
           params={{ caseId: c.id }}
-          className="text-[19px] leading-tight font-semibold tracking-[-0.02em] after:absolute after:inset-0 after:rounded-card hover:text-blue focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:outline-blue"
+          className="text-body leading-tight font-semibold tracking-[-0.02em] after:absolute after:inset-0 after:rounded-card hover:text-blue focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:outline-blue"
         >
           <span aria-hidden>
             {c.patient.name} <span className="font-normal text-muted">{c.patient.age}</span>
           </span>
           <span className="sr-only">{describe(c, g)}</span>
         </Link>
-        <span aria-hidden className="truncate text-[14px] text-muted">
+        <span aria-hidden className="truncate text-small text-muted">
           {c.aftercare} · {currentStepLabel(c)}
         </span>
       </div>
@@ -215,7 +215,7 @@ function Row({ c, range }: { c: Case; range: TimelineRange }) {
         {/* Time so far */}
         <div
           className={cn(
-            'absolute top-1/2 flex h-[22px] -translate-y-1/2 items-center bg-ink pl-2.5 text-[12.5px] font-semibold whitespace-nowrap text-white',
+            'absolute top-1/2 flex h-[22px] -translate-y-1/2 items-center bg-ink pl-2.5 text-label font-semibold whitespace-nowrap text-white',
             !g.clipped && 'rounded-l-full',
           )}
           style={{ left: `${g.startPct}%`, width: `${g.nowPct - g.startPct}%` }}
@@ -238,7 +238,7 @@ function Row({ c, range }: { c: Case; range: TimelineRange }) {
         {g.offer && (
           <span
             data-testid="offer"
-            className="absolute top-1/2 grid size-[28px] -translate-1/2 place-items-center rounded-full border-2 border-dashed border-red bg-surface text-[12.5px] font-bold text-red"
+            className="absolute top-1/2 grid size-[28px] -translate-1/2 place-items-center rounded-full border-2 border-dashed border-red bg-surface text-label font-bold text-red"
             style={{ left: `${g.offer.pct}%` }}
           >
             {Number(g.offer.admitOn.slice(8))}
@@ -251,7 +251,7 @@ function Row({ c, range }: { c: Case; range: TimelineRange }) {
         <span
           data-testid="discharge"
           className={cn(
-            'absolute top-1/2 grid size-[32px] -translate-1/2 place-items-center rounded-full border-2 text-[13.5px] font-bold',
+            'absolute top-1/2 grid size-[32px] -translate-1/2 place-items-center rounded-full border-2 text-small font-bold',
             risk ? 'border-red bg-red text-white' : nodeTone[tone],
           )}
           style={{ left: `${g.endPct}%` }}
@@ -266,7 +266,7 @@ function Row({ c, range }: { c: Case; range: TimelineRange }) {
             left: `calc(${g.offer && !g.labelBefore ? Math.max(g.endPct, g.offer.pct) : g.endPct}% ${g.labelBefore ? '- 24px' : '+ 24px'})`,
           }}
         >
-          <Tag tone={label.tone} className="text-[15px]">
+          <Tag tone={label.tone} className="text-body">
             {label.text}
           </Tag>
         </span>
@@ -292,7 +292,7 @@ function GapClosing({ fromPct, toPct, day, onDone }: { fromPct: number; toPct: n
         transition={{ duration: 0.5, ease }}
       />
       <motion.span
-        className="absolute top-1/2 grid size-[28px] -translate-1/2 place-items-center rounded-full border-2 border-dashed border-red bg-surface text-[12.5px] font-bold text-red"
+        className="absolute top-1/2 grid size-[28px] -translate-1/2 place-items-center rounded-full border-2 border-dashed border-red bg-surface text-label font-bold text-red"
         initial={{ left: `${fromPct}%` }}
         animate={{ left: `${toPct}%` }}
         transition={{ duration: 0.5, ease }}
@@ -318,7 +318,7 @@ function Footer({ cases }: { cases: Case[] }) {
   const offers = urgent?.providers?.offers.filter((o) => !o.confirmed).length ?? 0
 
   return (
-    <footer className="relative flex flex-wrap items-center justify-between gap-x-5 gap-y-2 pt-4 text-[15px] text-body">
+    <footer className="relative flex flex-wrap items-center justify-between gap-x-5 gap-y-2 pt-4 text-body text-copy">
       <DesignNote screen="timeline" id="one-action" className="-top-3 -left-3" />
       <ul aria-label="Key" className="flex shrink-0 items-center gap-5 whitespace-nowrap">
         <li className="flex shrink-0 items-center gap-2">
