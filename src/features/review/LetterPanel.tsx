@@ -96,7 +96,7 @@ export function LetterPanel({ c, page, passages, selected, onPage, onSelectPassa
                 <span>Klinikum Musterstadt · {c.patient.department}</span>
                 <span>Page 1</span>
               </div>
-              <p lang="de" className="text-heading font-bold tracking-[-0.02em]">
+              <p lang="de" className="text-subheading font-bold tracking-[-0.02em]">
                 Entlassbrief
               </p>
             </div>

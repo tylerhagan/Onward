@@ -49,6 +49,11 @@ for (const viewport of viewports) {
           expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([])
         }
         if (route === '/') {
+          // Each line of the hero list stays on one row: one line of 16px text is 22px tall at leading-snug.
+          const lines = page.getByTestId('hero-line')
+          await expect(lines).toHaveCount(3)
+          for (const line of await lines.all())
+            expect(await line.locator('span').nth(1).evaluate((el) => el.getBoundingClientRect().height)).toBeLessThan(30)
           // "Places by discharge day" and its big count sit on one line with room between them.
           const label = await page.getByTestId('places-label').boundingBox()
           const count = await page.getByTestId('places-count').boundingBox()

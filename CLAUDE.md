@@ -73,7 +73,7 @@ e2e/            Playwright specs
 
 **Tiles and cards:** tiles are the white panels the page is built from; content inside a panel is a card.
 
-**Type:** Schibsted Grotesk. Large, tight headlines and big numbers carry the editorial character; small labels are calm, sentence case, medium weight. No uppercase micro-labels. Font sizes come from the type tokens only (display 104, title 52, heading 28, body 16, small 14, label 13, caption 12); no fixed pixel sizes. A size that fits no token rounds to the nearest one.
+**Type:** Schibsted Grotesk. Large, tight headlines and big numbers carry the editorial character; small labels are calm, sentence case, medium weight. No uppercase micro-labels. Font sizes come from the type tokens only: hero 184 (the one big number per screen, at most), display 104, title 52, heading 28 (page-level headings), subheading 22 (section and card titles), body 16, small 14, label 13, caption 12. No fixed pixel sizes. A size that fits no token rounds to the nearest one.
 
 **Colour use:** flat surfaces. No pale blue-to-white gradients. Solid blue (`#1f5cff`) is used once per screen as an emphasis block (the overview hero, the approval panel). Black is for primary actions and the selected nav item; every tile, the agent log included, is white. The rest of the product stays light; dark mode was rejected for hospital use.
 

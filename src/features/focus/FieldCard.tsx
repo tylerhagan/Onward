@@ -84,7 +84,7 @@ export function FieldCard({
       )}
     >
       <div className="flex items-center justify-between gap-4">
-        <h2 id={titleId} className="text-heading leading-tight font-bold tracking-[-0.03em]">
+        <h2 id={titleId} className="text-subheading leading-tight font-bold tracking-[-0.03em]">
           {field.label}
         </h2>
         <Tag tone={tag.tone} className="text-small">

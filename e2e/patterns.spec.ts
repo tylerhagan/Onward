@@ -23,7 +23,7 @@ test('patterns: tokens, every component live with when to use it, and the rules'
   // Tokens come from the stylesheet, not copies.
   const tokens = page.getByRole('region', { name: 'Tokens' })
   for (const r of ['20px', '16px', '12px', '8px']) await expect(tokens).toContainText(r)
-  for (const size of ['Display · 104px', 'Title · 52px', 'Heading · 28px', 'Body · 16px', 'Small · 14px', 'Label · 13px', 'Caption · 12px'])
+  for (const size of ['Hero · 184px. One per screen, at most.', 'Display · 104px', 'Title · 52px', 'Heading · 28px', 'Subheading · 22px', 'Body · 16px', 'Small · 14px', 'Label · 13px', 'Caption · 12px'])
     await expect(tokens).toContainText(size)
   await expect(tokens).toContainText('Needs you')
 

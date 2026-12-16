@@ -155,7 +155,7 @@ function Placement({ c, plan }: { c: Case; plan: PlacementPlan }) {
           {plan.state !== 'decided' && (
             <>
               {plan.state === 'withdrawn' ? (
-                <h2 className="pt-3 pb-2.5 text-heading font-bold tracking-[-0.03em] short:pt-2.5 short:pb-2 short:text-body">
+                <h2 className="pt-3 pb-2.5 text-subheading font-bold tracking-[-0.03em] short:pt-2.5 short:pb-2">
                   New options
                 </h2>
               ) : (

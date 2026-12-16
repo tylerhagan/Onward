@@ -36,9 +36,11 @@ const exampleLabel = (tone: Tone) => Object.values(caseStatusMeta).find((m) => m
 
 const RADII = ['tile', 'card', 'control', 'tag'] as const
 const TYPE_SCALE = [
+  { name: 'Hero', token: '--text-hero', sample: '3', weight: 'font-bold', note: 'One per screen, at most.' },
   { name: 'Display', token: '--text-display', sample: '14', weight: 'font-bold' },
   { name: 'Title', token: '--text-title', sample: 'Check 3.', weight: 'font-bold' },
-  { name: 'Heading', token: '--text-heading', sample: 'Mobility', weight: 'font-bold' },
+  { name: 'Heading', token: '--text-heading', sample: 'Discharge queue', weight: 'font-bold' },
+  { name: 'Subheading', token: '--text-subheading', sample: 'Mobility', weight: 'font-bold' },
   { name: 'Body', token: '--text-body', sample: 'Page 3 was written later.', weight: '' },
   { name: 'Small', token: '--text-small', sample: 'Bed confirmed free at 15:19.', weight: '' },
   { name: 'Label', token: '--text-label', sample: 'Places by discharge day', weight: 'font-medium' },
@@ -172,6 +174,7 @@ function Tokens() {
             <li key={t.name} className="flex flex-col">
               <span className="text-label text-muted">
                 {t.name} · {asPx(readToken(t.token))}
+                {'note' in t && `. ${t.note}`}
               </span>
               <span
                 className={`truncate leading-[1.05] tracking-[-0.03em] ${t.weight}`}

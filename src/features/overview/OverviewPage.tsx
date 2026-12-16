@@ -14,6 +14,14 @@ import { placementOf } from '../../lib/placement'
 import { byUrgency, caseStatusMeta } from '../../lib/status'
 import { usePageTitle } from '../../lib/usePageTitle'
 
+/** Why a case is in the hero list, short enough to keep each line to one row: "2-day gap", "offer withdrawn". */
+function heroReason(c: Case) {
+  if (c.placement?.state === 'withdrawn') return 'offer withdrawn'
+  const p = placementOf(c)
+  if (p.kind === 'offer' && p.gapDays > 0) return `${p.gapDays}-day gap`
+  return c.summary.toLowerCase()
+}
+
 const placementTag = (c: Case) => {
   const p = placementOf(c)
   if (p.kind === 'confirmed')
@@ -71,7 +79,7 @@ export function OverviewPage() {
         </div>
         <div className="flex items-end gap-7">
           <span
-            className="text-display leading-[0.76] font-bold tracking-[-0.07em]"
+            className="text-hero leading-[0.76] font-bold tracking-[-0.07em]"
             aria-label={`${needsYou.length} cases need you`}
           >
             {needsYou.length}
@@ -79,10 +87,10 @@ export function OverviewPage() {
           <div className="flex min-w-0 flex-1 flex-col gap-3 pb-0.5">
             <ol className="text-body leading-snug text-white">
               {needsYou.map((c, i) => (
-                <li key={c.id} className="grid grid-cols-[22px_1fr] gap-2 py-1">
+                <li key={c.id} data-testid="hero-line" className="grid grid-cols-[22px_1fr] gap-2 py-1">
                   <span className="font-bold opacity-70">{i + 1}</span>
                   <span>
-                    <b>{c.patient.name}</b> · leaves {whenDay(c.dischargeOn, NOW)}, {c.summary.toLowerCase()}
+                    <b>{c.patient.name}</b> · leaves {whenDay(c.dischargeOn, NOW)}, {heroReason(c)}
                   </span>
                 </li>
               ))}
@@ -126,7 +134,7 @@ export function OverviewPage() {
             Places by discharge day
           </span>
           <span data-testid="places-count" className="text-small whitespace-nowrap text-muted">
-            <b className="text-heading tracking-[-0.03em] text-ink">{confirmed}</b> of {cases.length} confirmed
+            <b className="text-subheading tracking-[-0.03em] text-ink">{confirmed}</b> of {cases.length} confirmed
           </span>
         </div>
         <ul>
@@ -205,7 +213,7 @@ export function OverviewPage() {
       <Tile className="relative col-span-3 flex flex-col overflow-hidden p-6" aria-live="polite">
         <DesignNote screen="overview" id="log" />
         <div className="flex items-baseline justify-between pb-3">
-          <h2 className="text-heading font-bold tracking-[-0.03em]">Agent log</h2>
+          <h2 className="text-subheading font-bold tracking-[-0.03em]">Agent log</h2>
           <span className="rounded-tag bg-blue-tint px-2.5 py-1 text-label font-semibold text-blue">Live</span>
         </div>
         <ol>

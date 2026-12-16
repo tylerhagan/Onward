@@ -142,7 +142,7 @@ function Chart({ cases, range }: { cases: Case[]; range: TimelineRange }) {
                 className={cn('flex-1 px-2.5 pt-3.5 pb-3 short:pt-2.5 short:pb-2', isToday ? 'text-blue' : '')}
               >
                 <div className={cn('text-small', isToday ? 'font-medium' : 'text-muted')}>{weekdayShort(d)}</div>
-                <div className="text-heading leading-tight font-medium tracking-[-0.02em]">{dayOfMonth(d)}</div>
+                <div className="text-subheading leading-tight font-medium tracking-[-0.02em]">{dayOfMonth(d)}</div>
               </div>
             )
           })}
