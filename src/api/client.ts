@@ -73,7 +73,7 @@ let state = load()
 /** Add entries to the audit log, newest first. */
 function log(entries: NewAgentEvent[]) {
   const n = state.events.length
-  const added = entries.map((e, i) => ({ ...e, id: `e${n + i + 1}` }))
+  const added = entries.map((e, i): AgentEvent => ({ ...e, id: `e${n + i + 1}` }))
   state.events = [...added.reverse(), ...state.events]
 }
 
@@ -153,6 +153,7 @@ export const api = {
       {
         at: formatTime(demoNow(state.cases)),
         caseId,
+        actor: 'Agent',
         action: 'Send a referral',
         text: `Sent ${c.patient.name}'s referral to ${n} ${n === 1 ? 'provider' : 'providers'}. You approved.`,
       },
@@ -193,6 +194,7 @@ export const api = {
         {
           at: formatTime(demoNow(state.cases)),
           caseId,
+          actor: 'Agent',
           action: 'Read discharge letters',
           text: `Re-read page ${page} of ${c.patient.name}'s letter. ${back.length} held fields are back, ${open} for you to decide.`,
         },

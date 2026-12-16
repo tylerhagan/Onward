@@ -34,8 +34,8 @@ export function withOverrideReason(
     event: {
       at,
       caseId: c.id,
-      action: 'Extract and check fields',
-      text: `Logged your change to ${c.patient.name}’s ${field.label.toLowerCase()}: ${d.value}. Reason: ${reason.toLowerCase()}.`,
+      actor: 'You',
+      text: `Changed ${c.patient.name}’s ${field.label.toLowerCase()} to ${d.value}. Reason: ${reason.toLowerCase()}.`,
     },
   }
 }

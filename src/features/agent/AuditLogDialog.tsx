@@ -19,6 +19,7 @@ interface AuditLogDialogProps {
 export function AuditLogDialog({ open, events, cases, onClose }: AuditLogDialogProps) {
   const ref = useRef<HTMLDialogElement>(null)
   const titleId = useId()
+  const agentCount = events.filter((e) => e.actor === 'Agent').length
   const patient = (caseId: string) => cases.find((c) => c.id === caseId)?.patient.name ?? caseId
 
   useEffect(() => {
@@ -43,8 +44,8 @@ export function AuditLogDialog({ open, events, cases, onClose }: AuditLogDialogP
                 Audit log
               </h2>
               <p className="text-[15px] text-body">
-                Everything the agent did today, newest first, and the permission it acted under. {events.length}{' '}
-                {events.length === 1 ? 'entry' : 'entries'}.
+                Everything the agent did today, newest first, and the permission it acted under. {agentCount}{' '}
+                {agentCount === 1 ? 'agent entry' : 'agent entries'}, plus the reasons you gave.
               </p>
               <p className="text-[14px] text-muted">
                 Reasons are reviewed by the ward lead. They don’t retrain the agent on their own.
@@ -62,11 +63,14 @@ export function AuditLogDialog({ open, events, cases, onClose }: AuditLogDialogP
                   <th scope="col" className="w-[64px] py-2 pr-3 font-medium">
                     Time
                   </th>
+                  <th scope="col" className="w-[72px] py-2 pr-3 font-medium">
+                    Who
+                  </th>
                   <th scope="col" className="w-[110px] py-2 pr-3 font-medium">
                     Case
                   </th>
                   <th scope="col" className="py-2 pr-3 font-medium">
-                    What the agent did
+                    What happened
                   </th>
                   <th scope="col" className="w-[230px] py-2 pr-3 font-medium">
                     Action
@@ -78,17 +82,22 @@ export function AuditLogDialog({ open, events, cases, onClose }: AuditLogDialogP
               </thead>
               <tbody>
                 {events.map((e) => {
-                  const level = permissionFor(e.action)
+                  const level = e.actor === 'Agent' ? permissionFor(e.action) : null
                   return (
                     <tr key={e.id} className="border-t border-line align-baseline">
                       <td className="tabular py-2.5 pr-3 text-muted">{e.at}</td>
+                      <td className="py-2.5 pr-3 font-semibold">{e.actor}</td>
                       <td className="py-2.5 pr-3 font-semibold whitespace-nowrap">{patient(e.caseId)}</td>
                       <td className="py-2.5 pr-3 leading-snug">{e.text}</td>
-                      <td className="py-2.5 pr-3 text-body">{e.action}</td>
+                      <td className="py-2.5 pr-3 text-body">
+                        {e.actor === 'Agent' ? e.action : <span className="text-muted">Your decision</span>}
+                      </td>
                       <td className="py-2.5">
-                        <Tag tone={permissionTone[level]} className="whitespace-nowrap">
-                          {permissionLabel[level]}
-                        </Tag>
+                        {level && (
+                          <Tag tone={permissionTone[level]} className="whitespace-nowrap">
+                            {permissionLabel[level]}
+                          </Tag>
+                        )}
                       </td>
                     </tr>
                   )

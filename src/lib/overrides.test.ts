@@ -41,8 +41,8 @@ describe('override reason', () => {
     expect(result?.event).toEqual({
       at: '14:06',
       caseId: 'muster',
-      action: 'Extract and check fields',
-      text: 'Logged your change to H. Muster’s mobility: With assistance. Reason: newer info by phone.',
+      actor: 'You',
+      text: 'Changed H. Muster’s mobility to With assistance. Reason: newer info by phone.',
     })
     // Skipping the reason is fine: the decision is already final either way.
     const rowWithout = decisionRows(before).find((r) => r.field.id === 'mobility')

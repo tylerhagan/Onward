@@ -27,7 +27,8 @@ export function AgentPermissionsPage() {
   const { data: cases } = useSuspenseQuery(casesQuery())
   usePageTitle('What the agent may do')
   const [logOpen, setLogOpen] = useState(false)
-  const latest = events[0]
+  const agentEntries = events.filter((e) => e.actor === 'Agent')
+  const latest = agentEntries[0]
 
   return (
     <div className="flex min-h-0 flex-1 flex-col gap-3.5">

@@ -1,6 +1,6 @@
 import { proseDate, shortDate } from '../lib/dates'
 import { wagnerPlacement } from './placement'
-import type { AgentEvent, Case, ExtractedField, Step } from './types'
+import type { AgentLogEntry, Case, ExtractedField, Step } from './types'
 
 /**
  * Fictional example data. The "current time" in the prototype is fixed to
@@ -478,11 +478,12 @@ export const cases: Case[] = [
 ]
 
 /** The agent's work so far today, newest first. Every entry names the action it took (see AGENT_PERMISSIONS). */
-export const agentEvents: AgentEvent[] = [
+export const agentEvents: AgentLogEntry[] = [
   {
     id: 'e12',
     at: '14:05',
     caseId: 'wagner',
+    actor: 'Agent',
     action: 'Draft referrals and questions',
     text: 'Ranked 4 options for M. Wagner. It waits for your decision.',
   },
@@ -490,6 +491,7 @@ export const agentEvents: AgentEvent[] = [
     id: 'e11',
     at: '14:04',
     caseId: 'wagner',
+    actor: 'Agent',
     action: 'Search providers within 30 km',
     text: 'Checked 12 providers within 30 km for M. Wagner: 2 can cover discharge day.',
   },
@@ -497,6 +499,7 @@ export const agentEvents: AgentEvent[] = [
     id: 'e10',
     at: '14:04',
     caseId: 'wagner',
+    actor: 'Agent',
     action: 'Watch for changes',
     text: 'Flagged M. Wagner: the only offer starts 2 days after discharge.',
   },
@@ -504,6 +507,7 @@ export const agentEvents: AgentEvent[] = [
     id: 'e9',
     at: '14:02',
     caseId: 'muster',
+    actor: 'Agent',
     action: 'Extract and check fields',
     text: "Extracted 14 fields from H. Muster's letter. 3 need you.",
   },
@@ -511,6 +515,7 @@ export const agentEvents: AgentEvent[] = [
     id: 'e8',
     at: '14:01',
     caseId: 'yilmaz',
+    actor: 'Agent',
     action: 'Read discharge letters',
     text: "Started reading K. Yilmaz's letter, page 2 of 3.",
   },
@@ -518,6 +523,7 @@ export const agentEvents: AgentEvent[] = [
     id: 'e7',
     at: '13:58',
     caseId: 'becker',
+    actor: 'Agent',
     action: 'Extract and check fields',
     text: "Started extracting fields from L. Becker's letter.",
   },
@@ -525,6 +531,7 @@ export const agentEvents: AgentEvent[] = [
     id: 'e6',
     at: '13:55',
     caseId: 'schmidt',
+    actor: 'Agent',
     action: 'Read discharge letters',
     text: "Could not read page 3 of E. Schmidt's letter. Paused the 4 fields that depend on it.",
   },
@@ -532,6 +539,7 @@ export const agentEvents: AgentEvent[] = [
     id: 'e5',
     at: '13:48',
     caseId: 'muster',
+    actor: 'Agent',
     action: 'Read discharge letters',
     text: "Read all 4 pages of H. Muster's letter.",
   },
@@ -539,6 +547,7 @@ export const agentEvents: AgentEvent[] = [
     id: 'e4',
     at: '13:40',
     caseId: 'wagner',
+    actor: 'Agent',
     action: 'Watch for changes',
     text: `Logged an offer for M. Wagner from Herzreha Ost, starting ${proseDate('2026-12-19')}.`,
   },
@@ -546,6 +555,7 @@ export const agentEvents: AgentEvent[] = [
     id: 'e3',
     at: '13:12',
     caseId: 'nowak',
+    actor: 'Agent',
     action: 'Accept or decline an offer',
     text: "Accepted R. Nowak's short-term care place. You approved.",
   },
@@ -553,6 +563,7 @@ export const agentEvents: AgentEvent[] = [
     id: 'e2',
     at: '10:20',
     caseId: 'wagner',
+    actor: 'Agent',
     action: 'Send a referral',
     text: "Sent M. Wagner's referral to 5 providers. You approved.",
   },
@@ -560,6 +571,7 @@ export const agentEvents: AgentEvent[] = [
     id: 'e1',
     at: '09:15',
     caseId: 'nowak',
+    actor: 'Agent',
     action: 'Send a referral',
     text: "Sent R. Nowak's referral to 4 providers. You approved.",
   },

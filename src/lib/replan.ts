@@ -1,5 +1,5 @@
 import { NOW } from '../data/cases'
-import type { AgentEvent, Case, PlacementOption, PlacementPlan, TrailEntry } from '../data/types'
+import type { AgentLogEntry, YourLogEntry, Case, PlacementOption, PlacementPlan, TrailEntry } from '../data/types'
 import { proseDate, shortDate } from './dates'
 import { permissionFor, type AgentAction, type Permission } from './permissions'
 import { isAtRisk, placementOf } from './placement'
@@ -57,7 +57,9 @@ const planOf = (c: Case): PlacementPlan => {
 }
 
 /** An audit-log entry before the store gives it an id. */
-export type NewAgentEvent = Omit<AgentEvent, 'id'>
+export type NewAgentEvent = Omit<AgentLogEntry, 'id'> | Omit<YourLogEntry, 'id'>
+/** An entry the agent itself made. */
+export type NewAgentEntry = Omit<AgentLogEntry, 'id'>
 
 /** Refuse anything the agent may not do at this level, so the code can't drift from AGENT_PERMISSIONS. */
 function assertLevel(action: AgentAction, level: Permission) {
@@ -93,16 +95,17 @@ export function casePermissions(plan: PlacementPlan): { level: Permission; actio
  * What the agent logs when the offer is withdrawn. It does all of this on its
  * own, so every action must be one it may take without asking.
  */
-export function withdrawalEvents(c: Case): NewAgentEvent[] {
+export function withdrawalEvents(c: Case): NewAgentEntry[] {
   const plan = planOf(c)
   const w = plan.withdrawal
   if (!w) return []
   const name = c.patient.name
   const drafts = plan.options.filter((o) => o.reliesOn === w.provider && o.draft).length
-  const events: NewAgentEvent[] = [
+  const events: NewAgentEntry[] = [
     {
       at: w.at,
       caseId: c.id,
+      actor: 'Agent',
       action: 'Watch for changes',
       text: `Noticed ${w.provider} withdrew its offer for ${name}.`,
     },
@@ -111,6 +114,7 @@ export function withdrawalEvents(c: Case): NewAgentEvent[] {
           {
             at: w.at,
             caseId: c.id,
+            actor: 'Agent' as const,
             action: 'Draft referrals and questions' as const,
             text: `Cancelled ${drafts} ${drafts === 1 ? 'draft' : 'drafts'} for ${name}. Nothing had been sent.`,
           },
@@ -119,6 +123,7 @@ export function withdrawalEvents(c: Case): NewAgentEvent[] {
     {
       at: w.recheckedAt,
       caseId: c.id,
+      actor: 'Agent',
       action: 'Search providers within 30 km',
       text: `Re-checked ${w.rechecked} providers for ${name} and ranked ${replanned(plan, w).length} options. It waits for your decision.`,
     },
@@ -128,7 +133,7 @@ export function withdrawalEvents(c: Case): NewAgentEvent[] {
 }
 
 /** What the agent logs when it carries out an option you approved: one entry per step, each one it had to ask about. */
-export function approvalEvents(c: Case, optionId: string): NewAgentEvent[] {
+export function approvalEvents(c: Case, optionId: string): NewAgentEntry[] {
   const plan = planOf(c)
   const option = plan.options.find((o) => o.id === optionId)
   if (!option) return []
@@ -137,6 +142,7 @@ export function approvalEvents(c: Case, optionId: string): NewAgentEvent[] {
     return {
       at: plan.clock,
       caseId: c.id,
+      actor: 'Agent' as const,
       action: s.action,
       text: `Acted on your approval for ${c.patient.name}: ${lowerFirst(s.text.replace(/\.$/, ''))}.`,
     }

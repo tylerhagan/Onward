@@ -97,3 +97,20 @@ test('final review: opened with decisions still open, it shows why and links bac
   await panel.getByRole('link', { name: 'Back to focus mode' }).click()
   await expect(page).toHaveURL(/\/cases\/muster$/)
 })
+
+test('an override reason is logged as yours, apart from what the agent did', async ({ page }) => {
+  await decideMusterInFocusMode(page)
+  await page.getByRole('link', { name: 'Agent', exact: true }).click()
+  // The summary line counts only the agent's own entries.
+  await expect(page.getByText(/Latest: 14:05, the agent ranked 4 options/)).toBeVisible()
+  await page.getByRole('button', { name: 'Open the audit log' }).click()
+  const log = page.getByRole('dialog', { name: 'Audit log' })
+  await expect(log).toContainText('12 agent entries, plus the reasons you gave.')
+  const mine = log.getByRole('row').nth(1)
+  await expect(mine).toContainText('You')
+  await expect(mine).toContainText('Changed H. Muster’s mobility to With assistance. Reason: ward told me.')
+  await expect(mine).toContainText('Your decision')
+  await expect(mine).not.toContainText('On its own')
+  await expect(log.getByRole('row').nth(2)).toContainText('Agent')
+  expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([])
+})

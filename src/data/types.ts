@@ -238,13 +238,25 @@ export interface PlacementOffer {
   confirmed: boolean
 }
 
-/** One entry in the audit log: something the agent did, on which case, under which permission. */
-export interface AgentEvent {
+interface LogEntryBase {
   id: string
   at: string // HH:MM
   caseId: string
-  /** What it did, by name, so the log can show the permission it acted under. */
-  action: AgentAction
-  /** One sentence in the agent's voice, starting with the verb: "Ranked 4 options for M. Wagner." */
+  /** One sentence, starting with the verb: "Ranked 4 options for M. Wagner." */
   text: string
 }
+
+/** Something the agent did, on which case, under which permission. */
+export interface AgentLogEntry extends LogEntryBase {
+  actor: 'Agent'
+  /** What it did, by name, so the log can show the permission it acted under. */
+  action: AgentAction
+}
+
+/** Something the coordinator recorded, such as why they went against a suggestion. Names no agent action. */
+export interface YourLogEntry extends LogEntryBase {
+  actor: 'You'
+}
+
+/** One entry in the audit log. Only Agent entries count towards what the agent may do. */
+export type AgentEvent = AgentLogEntry | YourLogEntry
