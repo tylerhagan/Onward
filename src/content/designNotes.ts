@@ -1,7 +1,7 @@
 /**
  * Design notes: the choices behind each screen, in one place so the wording can be edited here.
  * Each note says what was decided and what was rejected, in one or two sentences.
- * Turn them on with "Design notes" in the header, or N. Up to three per screen, numbered in this order.
+ * Turn them on with "Design notes" in the header. Up to three per screen, numbered in this order.
  */
 
 export interface DesignNoteText {
@@ -20,12 +20,12 @@ export const designNotes = {
     {
       id: 'tones',
       title: 'Four tones, no amber',
-      text: 'Black means it needs you, red blocked or at risk, blue the agent, green done. I rejected amber: on a ward it reads as a generic warning and gets ignored.',
+      text: 'A grey tag with a black dot means it needs you, red blocked or at risk, blue the agent, green done. I rejected amber: it reads as a generic warning, not as your turn.',
     },
     {
       id: 'log',
       title: 'The agent works in the open',
-      text: 'Everything the agent does lands in one log, the only black tile. I rejected a silent background agent: trust comes from seeing what it did.',
+      text: 'Everything the agent does lands in one log, here and in full on the permissions page. I rejected a silent background agent: trust comes from seeing what it did.',
     },
   ],
   timeline: [
@@ -66,12 +66,12 @@ export const designNotes = {
     {
       id: 'source',
       title: 'Every value points to its passage',
-      text: 'Each field links to the numbered passage it came from, and the passage links back. I rejected a summary without sources: a coordinator signs off on the letter, not on the agent.',
+      text: 'Each field links to the numbered passage it came from, and the passage links back. The coordinator is accountable for what’s sent, so they need to see where every value came from.',
     },
     {
-      id: 'button',
-      title: 'Buttons say what they do',
-      text: 'This screen’s action is “Continue to final review”, and it says why it’s locked. I rejected a generic Approve here: sending only happens on the next screen.',
+      id: 'modes',
+      title: 'Two modes, one state',
+      text: 'Focus mode for experienced coordinators, full review for cautious ones, and a decision in either shows in both. I rejected forcing one level of oversight on everyone.',
     },
   ],
   approve: [

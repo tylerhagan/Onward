@@ -1,6 +1,5 @@
 import { Link } from '@tanstack/react-router'
 import { useEffect, useRef } from 'react'
-import { Kbd } from '../../components/ui/Kbd'
 import { setIntroOpen, takeFocusRequest, useIntroOpen } from '../../lib/introCard'
 
 const steps = [
@@ -66,7 +65,7 @@ export function IntroCard() {
         ))}
       </ol>
       <p className="pt-3 text-[14px] leading-snug text-muted">
-        Design notes, in the header or with <Kbd>N</Kbd>, explain the choices behind each screen.
+        Design notes, in the header, explain the choices behind each screen.
       </p>
     </aside>
   )

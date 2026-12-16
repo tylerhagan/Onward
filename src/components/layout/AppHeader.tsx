@@ -6,7 +6,6 @@ import { formatClock } from '../../lib/dates'
 import { demoNow } from '../../lib/demoClock'
 import { setIntroOpen } from '../../lib/introCard'
 import { toggleDesignNotes, useDesignNotes } from '../../lib/designNotesState'
-import { useEffect } from 'react'
 import { cn } from '../../lib/cn'
 import { Logo } from '../ui/Logo'
 import { Tooltip } from '../ui/Tooltip'
@@ -25,21 +24,6 @@ export function AppHeader() {
   const navigate = useNavigate()
   const { data: cases } = useQuery(casesQuery())
   const notesOn = useDesignNotes()
-
-  // N toggles Design notes, unless a screen used the key first (focus mode: N is "None needed").
-  useEffect(() => {
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key.toLowerCase() !== 'n' || e.metaKey || e.ctrlKey || e.altKey || e.repeat) return
-      if (e.target instanceof HTMLElement && e.target.closest('input, textarea, select, [contenteditable="true"]'))
-        return
-      // Runs after every other keydown handler, so a screen that claims N wins.
-      queueMicrotask(() => {
-        if (!e.defaultPrevented) toggleDesignNotes()
-      })
-    }
-    window.addEventListener('keydown', onKey)
-    return () => window.removeEventListener('keydown', onKey)
-  }, [])
 
   /** Back to the example data: clears the saved demo state and every cached query. */
   const resetDemo = async () => {
@@ -86,23 +70,13 @@ export function AppHeader() {
         <button
           type="button"
           aria-pressed={notesOn}
-          aria-keyshortcuts="N"
           onClick={toggleDesignNotes}
           className={cn(
-            'flex items-center gap-2 rounded-control border px-2.5 py-1.5 text-[13px] font-semibold',
+            'flex items-center rounded-control border px-2.5 py-1.5 text-[13px] font-semibold',
             notesOn ? 'border-ink bg-ink text-white' : 'border-line-strong text-ink hover:border-ink',
           )}
         >
           Design notes
-          <kbd
-            aria-hidden
-            className={cn(
-              'grid h-5 min-w-5 place-items-center rounded-md border px-1 font-sans text-[11.5px]',
-              notesOn ? 'border-white/60' : 'border-line-strong text-muted',
-            )}
-          >
-            N
-          </kbd>
         </button>
         <button
           type="button"

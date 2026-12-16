@@ -317,7 +317,7 @@ function FieldsView({ c, selectedId, cardFor, registerRow, onSelectRow, onShowPr
       </div>
 
       <div className="relative flex shrink-0 items-center justify-between gap-6 border-t border-line px-9 py-4">
-        <DesignNote screen="review" id="button" className="top-2 left-1.5" />
+        <DesignNote screen="review" id="modes" className="top-2 left-1.5" />
         <div className="flex flex-col gap-2">
           <p id={footId} className="text-[15px] text-body">
             <b className="font-semibold text-ink">

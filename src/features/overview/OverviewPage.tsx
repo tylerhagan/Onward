@@ -200,21 +200,21 @@ export function OverviewPage() {
       </Tile>
 
       {/* Agent log */}
-      <Tile className="relative col-span-3 flex flex-col overflow-hidden !bg-ink p-6 text-white" aria-live="polite">
+      <Tile className="relative col-span-3 flex flex-col overflow-hidden p-6" aria-live="polite">
         <DesignNote screen="overview" id="log" />
         <div className="flex items-baseline justify-between pb-3">
           <h2 className="text-[22px] font-bold tracking-[-0.03em]">Agent log</h2>
-          <span className="rounded-tag bg-[#8fb2ff]/15 px-2.5 py-1 text-[13px] font-semibold text-[#a9c3ff]">Live</span>
+          <span className="rounded-tag bg-blue-tint px-2.5 py-1 text-[13px] font-semibold text-blue">Live</span>
         </div>
         <ol>
           {events.slice(0, 5).map((e) => (
-            <li key={e.id} className="grid grid-cols-[46px_1fr] gap-2.5 border-t border-white/15 py-3">
-              <span className="tabular text-[13px] text-[#9a9ca3]">{e.at}</span>
-              <span className="text-sm leading-snug text-[#eceef1]">{e.text}</span>
+            <li key={e.id} className="grid grid-cols-[46px_1fr] gap-2.5 border-t border-line py-3">
+              <span className="tabular text-[13px] text-muted">{e.at}</span>
+              <span className="text-sm leading-snug text-ink">{e.text}</span>
             </li>
           ))}
         </ol>
-        <p className="mt-auto border-t border-white/15 pt-3 text-[13px] leading-normal text-[#9a9ca3]">
+        <p className="mt-auto border-t border-line pt-3 text-[13px] leading-normal text-muted">
           Nothing reaches a provider without your approval.
         </p>
       </Tile>

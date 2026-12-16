@@ -45,11 +45,15 @@ test.describe('design notes on', () => {
   }
 })
 
-test('N toggles design notes; in focus mode a field that offers None needed keeps the key', async ({ page }) => {
+test('Design notes have no keyboard shortcut; the header button toggles them', async ({ page }) => {
   await page.goto('/')
   await expect(page.getByRole('heading', { level: 1 }).first()).toBeVisible()
   await page.keyboard.press('n')
+  await expect(page.getByRole('button', { name: /^Design note 1/ })).toHaveCount(0)
+  const toggle = page.getByRole('button', { name: 'Design notes' })
+  await expect(toggle).not.toHaveAttribute('aria-keyshortcuts')
+  await toggle.click()
   await expect(page.getByRole('button', { name: /^Design note 1/ })).toBeVisible()
-  await page.keyboard.press('n')
+  await toggle.click()
   await expect(page.getByRole('button', { name: /^Design note 1/ })).toHaveCount(0)
 })
